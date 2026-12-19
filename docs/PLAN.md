@@ -1,0 +1,250 @@
+# Build Plan — Version 1
+
+Based on [PRD.md](PRD.md) · 2026-12-20
+
+This plan splits version 1 into small milestones. Each milestone ends with:
+- **Try it:** something a person can open and use on a phone.
+- **Commit:** one commit with all the work for that milestone.
+
+Tick the box when the milestone is tried and committed.
+
+## 1. How the pieces fit
+
+| Part | Tool | What it does |
+|---|---|---|
+| Phone app | React Native + Expo, TypeScript | One code base for iPhone and Android |
+| Screens and navigation | Expo Router | One file per screen in `app/` |
+| Testing on a phone | Expo Go, then a development build | Open the app on the owner's phone while we build |
+| Local database | expo-sqlite, encrypted with SQLCipher | Stores the health record on the phone only |
+| Secret keys on the phone | expo-secure-store | Holds the database key and the lock code hash |
+| App state | Zustand | One store that every screen reads, so all screens stay in step |
+| Languages | i18next + expo-localization | Arabic and English, right-to-left and left-to-right |
+| Lock | expo-local-authentication | Fingerprint, face or code |
+| Reminders | expo-notifications (local only) | Scheduled on the phone, no server |
+| Doctor report | expo-print + expo-sharing | Makes a PDF and opens the share menu |
+| Backup file | expo-file-system, expo-document-picker, @noble ciphers and hashes | Password-encrypted file she saves herself |
+| Rule tests | Jest (jest-expo) | Checks prediction, make-up days and health limits |
+| AI helper server | Small Node.js function on Vercel | Holds the OpenRouter key and calls Claude Haiku 5.5 |
+| AI | OpenRouter, Claude Haiku 5.5, web search | Answers general questions with sources |
+| Store builds | EAS Build (cloud) | Builds the iPhone and Android apps without a Mac |
+
+### Folder layout (one repo)
+```
+woman b/
+├─ src/                 all app code (Expo SDK 58 layout; `@/` points here)
+│ ├─ app/               screens (Expo Router)
+│ │  ├─ (onboarding)/     welcome, privacy, first questions
+│ │  ├─ (tabs)/           home, calendar, make-up days, helper, settings
+│ │  └─ ...               log, history, report, reminders, backup, unlock
+│ ├─ components/
+│ │  ├─ ui/               reusable parts: Button, Card, Field, Screen, Text, Chip, StateView
+│ │  └─ ...               feature parts: CycleRing, DayCell, SymptomPicker
+│ ├─ lib/
+│ │  ├─ rules/            pure logic + tests: prediction, makeup, health, dates
+│ │  ├─ db/               schema, migrations, one repository file per table
+│ │  ├─ store/            Zustand store
+│ │  ├─ i18n/             ar.json, en.json, setup
+│ │  ├─ theme/            colours, spacing, type sizes, responsive helpers
+│ │  └─ services/         notifications, lock, backup, report, ai client
+├─ server/              AI helper function for Vercel (no health record here)
+├─ assets/              fonts, icons
+└─ docs/                PRD.md, PLAN.md
+```
+
+### Rules for the whole build
+- **Reusable components:** screens are built only from `components/ui`. No one-off buttons or cards inside a screen.
+- **Responsive design:** sizes come from `lib/theme`. Test on a small phone, a large phone and a tablet, with large system text.
+- **State:** the database is the source of truth. Screens read the Zustand store and change data only through store actions. Every screen that loads data uses `StateView` for loading, empty, error and success.
+- **Maintenance:** rules in `lib/rules` are pure functions with no screen code, and every rule has tests. Each table has one repository file.
+- **Languages:** every text the user sees is in `ar.json` and `en.json`. Use `start` and `end` in styles, never `left` and `right`. Changing language reloads the app so the direction changes.
+- **Colours:** only the five approved colours plus dark purple #4A2B45, from `lib/theme`.
+- **Dates:** stored as `YYYY-MM-DD` text with no time zone. Ramadan dates come from a checked list in `lib/rules/ramadan-dates.ts`.
+- **Privacy:** the health record never leaves the phone. Never put health data in logs, crash reports or analytics. The only network call is the AI helper, and it sends only the question she typed.
+- **Secrets:** the OpenRouter key lives only in `.env.local` and Vercel settings. Never in the phone app, in git or in chat.
+- **Undecided third parties:** the AI helper starts with a fake answer service until its milestone.
+- **Undecided numbers:** limits (AI questions per day, reminder days, health limits) live in one settings file, `lib/rules/limits.ts`.
+- **Test data:** made-up cycles only. A "fill with sample data" button exists in development builds only.
+- **Expo versions change:** read the current docs at docs.expo.dev before using any Expo API.
+- **Folder path:** the project path has Arabic letters and a space, and sits in OneDrive. We use Expo Go and EAS cloud builds, not local Android builds, to avoid path problems.
+
+## 2. Milestones
+
+### Phase A — Foundations
+
+- [x] **M1. Project setup and look**
+  - Create the Expo app with TypeScript and Expo Router, Jest and a code checker (ESLint).
+  - Theme: five colours, dark purple text, spacing, Arabic font.
+  - First reusable parts: `Screen`, `Text`, `Button`, `Card`.
+  - **Try it:** open the app in Expo Go on your phone. A cream screen shows "Woman B" and a pink card. Run the tests: one sample test passes.
+  - **Commit:** `Set up Expo app with theme and base components`
+
+- [ ] **M2. Languages and direction**
+  - Arabic and English texts, language choice, right-to-left switch.
+  - Responsive helpers for phone and tablet sizes.
+  - **Try it:** switch to English and back. The layout flips, nothing is cut off, also with the largest system text.
+  - **Commit:** `Add Arabic and English with direction switch`
+
+- [ ] **M3. Local database and app state**
+  - SQLite tables, migrations with a data version, repository files, the Zustand store, `StateView`.
+  - Tables: `profile`, `app_setting`
+  - **Try it:** change a setting, close the app fully, open it again. The setting is still there.
+  - **Commit:** `Add local database and app store`
+
+### Phase B — Tracking the cycle
+
+- [ ] **M4. First open**
+  - Welcome, age group, privacy page, first questions with "I don't know".
+  - **Try it:** choose "under 13": the app stops kindly. Choose 13–17: it continues.
+  - **Commit:** `Add onboarding with age check`
+
+- [ ] **M5. Periods and calendar**
+  - Mark start and end, edit past periods, month calendar.
+  - Tables: `period`
+  - **Try it:** add three periods. Try a future date and two overlapping periods: both are refused with a clear message.
+  - **Commit:** `Add period logging and calendar`
+
+- [ ] **M6. Daily log**
+  - Bleeding, pain, symptoms, mood, medicine, notes.
+  - Tables: `daily_log`
+  - **Try it:** log a day, edit it, clear it. Calendar dots update at once.
+  - **Commit:** `Add daily symptom log`
+
+- [ ] **M7. Prediction and home screen**
+  - Prediction rule with a range and "early estimate". Home screen.
+  - **Try it:** with 1 period the home says "early estimate". With 6 regular periods the range is narrow; with irregular ones it is wider. Tests cover both.
+  - **Commit:** `Add cycle prediction and home screen`
+
+- [ ] **M8. Pregnancy pause**
+  - Tables: `pregnancy_pause`
+  - **Try it:** start a pause: predictions and late messages stop. End it: the long gap does not count as a cycle.
+  - **Commit:** `Add pregnancy pause`
+
+- [ ] **M9. History and charts**
+  - Cycle lengths, period lengths, common symptoms.
+  - **Try it:** with sample data, numbers on the chart match the calendar.
+  - **Commit:** `Add history and charts`
+
+### Phase C — Ramadan and health
+
+- [ ] **M10. Make-up days counter**
+  - Ramadan dates list, the counting rules from the PRD table, first-day and last-day questions, manual days, older years first.
+  - Tables: `ramadan_year`, `makeup_day`
+  - **Try it:** a period from Ramadan day 10 to 16, started before Maghrib, ended after Fajr, gives 7. Bleeding for 12 days stops and asks her. "I made up a day" never goes below zero. Tests cover each PRD case.
+  - **Commit:** `Add Ramadan make-up days counter`
+
+- [ ] **M11. Health advice**
+  - Health limit rules, calm messages, 30-day pause between the same advice. Claude checks each limit against medical sources and writes them in `limits.ts`.
+  - Tables: `advice_shown`
+  - **Try it:** sample data with an 8-day period shows the advice once, and not again the next day.
+  - **Commit:** `Add health advice rules`
+
+### Phase D — Reminders and report
+
+- [ ] **M12. Reminders**
+  - Five reminders, at most 2 a day, notice about the locked screen. Rescheduled after every change.
+  - Tables: `reminder_setting`
+  - **Try it:** set the daily reminder for 2 minutes from now and lock the phone. It arrives with the clear text.
+  - **Commit:** `Add local reminders`
+
+- [ ] **M13. Doctor report**
+  - PDF for 3, 6 or 12 months, preview, warning before sharing.
+  - **Try it:** make a 3-month report. Notes are missing until you tick them. Make-up days never appear.
+  - **Commit:** `Add doctor report PDF`
+
+### Phase E — Privacy and safety
+
+- [ ] **M14. App lock**
+  - Code and fingerprint or face, lock after 1 minute in the background, short wait after 5 wrong codes.
+  - **Try it:** enter 5 wrong codes: the app waits, and no data is lost.
+  - **Commit:** `Add app lock`
+
+- [ ] **M15. Encrypted storage**
+  - Move to a development build (needs a free Expo account, made by the owner). Turn on SQLCipher. Keep app data out of phone cloud backups.
+  - **Try it:** install the development build on your phone. All old data is still there after the switch.
+  - **Commit:** `Encrypt the local database`
+
+- [ ] **M16. Backup and restore**
+  - Password-encrypted file, monthly reminder, restore with warning.
+  - **Try it:** save a backup, delete all data, restore. Everything is back. A wrong password changes nothing.
+  - **Commit:** `Add encrypted backup and restore`
+
+- [ ] **M17. Settings and delete all data**
+  - Settings screen, delete all data with a clear warning, privacy policy and terms pages.
+  - **Try it:** delete all data: the app returns to the welcome screen and old data is gone.
+  - **Commit:** `Add settings and delete all data`
+
+### Phase F — AI helper
+
+- [ ] **M18. AI helper screens with a fake service**
+  - Agreement page, questions and answers, sources, warning line, danger-sign message, 20 a day limit, offline message, delete history.
+  - Tables: `ai_message`, `ai_agreement`
+  - **Try it:** without agreeing, no question can be sent. Question 21 in a day is refused. With flight mode on, the helper says it needs internet.
+  - **Commit:** `Add AI helper screens with fake answers`
+
+- [ ] **M19. Real AI helper** (ask the owner first)
+  - Server function on Vercel, OpenRouter with Claude Haiku 5.5, web search, Zero Data Retention, monthly spending limit on the key.
+  - **Try it:** ask in Arabic "متى أراجع الطبيبة بسبب ألم الدورة؟". The answer is in Arabic, has source links and the warning line. The server keeps no question.
+  - **Commit:** `Connect AI helper to OpenRouter`
+
+### Phase G — Launch
+
+- [ ] **M20. Final checks**
+  - Screen reader labels, tablets, both languages, every text checked. Health limits and make-up rules checked again against sources. Privacy policy and terms reviewed by the owner.
+  - **Try it:** use the whole app in English on a tablet, then in Arabic on a small phone, with large text.
+  - **Commit:** `Final checks before launch`
+
+- [ ] **M21. Store preparation** (owner makes the store accounts)
+  - App icon, store texts and pictures, privacy answers for both stores, EAS builds.
+  - **Try it:** install the store test build from TestFlight and from Google Play testing.
+  - **Commit:** `Prepare store release`
+
+- [ ] **M22. Pilot**
+  - 5 to 10 women use the app for one month. Fix what they report. Google may require a closed test with a minimum number of testers before a new personal account can publish.
+  - **Try it:** each tester logs one full period and one reminder works for her.
+  - **Commit:** `Fixes from pilot`
+
+## 3. Tables (on the phone, SQLite)
+All tables have `id`, `created_at` and `updated_at`. Dates are `YYYY-MM-DD` text.
+
+### Profile and settings
+| Table | What it stores |
+|---|---|
+| `profile` | Language, age group, usual cycle and period length |
+| `app_setting` | Lock on or off, last backup date, data version |
+| `reminder_setting` | Reminder type, on or off, time |
+
+### Cycle
+| Table | What it stores |
+|---|---|
+| `period` | Start and end date |
+| `daily_log` | One row per day: bleeding, pain, symptoms, mood, medicine, notes |
+| `pregnancy_pause` | Start and end date |
+| `advice_shown` | Which health advice was shown and when |
+
+### Ramadan
+| Table | What it stores |
+|---|---|
+| `ramadan_year` | Hijri year, dates, first-day and last-day answers, suggested, confirmed and manual days |
+| `makeup_day` | Each made-up day and its year |
+
+### AI helper
+| Table | What it stores |
+|---|---|
+| `ai_message` | Question, answer, source links, date |
+| `ai_agreement` | Date she agreed and the text version |
+
+The lock code hash and the database key are kept in expo-secure-store, not in a table.
+
+## 4. Decisions needed before certain milestones
+| Before | Decision |
+|---|---|
+| M15 | Owner makes a free Expo account. Keep data out of cloud backups (PRD question 4) |
+| M18 | Daily question limit (PRD question 2) |
+| M19 | Owner's OK to connect Vercel and OpenRouter. Check Claude Haiku 5.5's price. Monthly spending limit (PRD questions 2, 13, 14) |
+| M20 | Logo. Is the name free to use (PRD question 6) |
+| M21 | Store accounts, who pays the fees, support address, first countries (PRD questions 9–12) |
+
+**Assumptions**
+- The owner's phone can run Expo Go during Phases A to D.
+- Ramadan dates follow the Umm al-Qura calendar, and she can move them by one day.
+- The AI helper's daily limit is counted on the phone. The hard cost cap is the monthly limit on the OpenRouter key.
