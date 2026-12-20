@@ -74,8 +74,12 @@ export async function handleAsk(body: unknown, deps: AskDeps): Promise<AskRespon
   } catch {
     return { status: 502, body: { error: 'failed' } };
   }
-  if (res.status === 429) return { status: 429, body: { error: 'busy' } };
-  if (!res.ok) return { status: 502, body: { error: 'failed' } };
+  if (!res.ok) {
+    // Only the service's own error text, never the question.
+    const detail = await res.text().catch(() => '');
+    console.warn('openrouter', res.status, detail.slice(0, 300));
+    return res.status === 429 ? { status: 429, body: { error: 'busy' } } : { status: 502, body: { error: 'failed' } };
+  }
 
   try {
     const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
