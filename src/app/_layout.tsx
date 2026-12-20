@@ -59,6 +59,9 @@ function Routes() {
           <Stack.Screen name="report" />
           <Stack.Screen name="lock" />
           <Stack.Screen name="backup" />
+          <Stack.Screen name="settings" />
+          <Stack.Screen name="policy" />
+          <Stack.Screen name="terms" />
         </Stack.Protected>
         <Stack.Protected guard={!onboarded}>
           <Stack.Screen name="(onboarding)" />

@@ -341,3 +341,29 @@ describe('backup and restore', () => {
     await expect(store.getState().restoreBackup({ ...payload, dataVersion: 999 })).rejects.toThrow();
   });
 });
+
+describe('delete all data', () => {
+  it('deletes everything, and the app starts again from the welcome screen', async () => {
+    const db = await readyDb();
+    const store = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await store.getState().load();
+    await store.getState().setAgeGroup('adult');
+    await store.getState().completeOnboarding({ lastPeriodStart: '2026-01-01', cycleLength: null, periodLength: null }, '2026-03-01');
+    await store.getState().addPeriod({ start: '2026-01-01', end: '2026-01-05' }, '2026-03-01');
+    await store.getState().saveDailyLog({ date: '2026-01-02', bleeding: 'light', pain: null, symptoms: [], mood: null, medicine: '', notes: 'n' }, '2026-03-01');
+    await store.getState().setLockEnabled(true);
+    await store.getState().saveReminderSetting('periodSoon', { enabled: false });
+    expect(store.getState().profile?.onboardedAt).not.toBeNull();
+
+    expect(await store.getState().eraseAllData()).toBe(true);
+    const reopened = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await reopened.getState().load();
+    for (const s of [store.getState(), reopened.getState()]) {
+      expect(s.profile?.onboardedAt).toBeNull();
+      expect(s.periods).toEqual([]);
+      expect(s.dailyLogs).toEqual([]);
+      expect(s.settings?.lockEnabled).toBe(false);
+      expect(s.reminderSettings.find((r) => r.kind === 'periodSoon')?.enabled).toBe(true); // back to the defaults
+    }
+  });
+});

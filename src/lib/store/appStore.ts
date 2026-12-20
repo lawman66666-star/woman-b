@@ -3,6 +3,7 @@ import { createStore } from 'zustand/vanilla';
 import {
   adviceRepository,
   backupRepository,
+  eraseAll,
   latestVersion,
   reminderRepository,
   appSettingsRepository,
@@ -92,6 +93,8 @@ export type AppState = {
   markBackupSaved: (today: IsoDate) => Promise<boolean>;
   // Replaces her record with a backup, all or nothing. Throws BackupError('newer') for a newer app's file.
   restoreBackup: (payload: BackupPayload) => Promise<boolean>;
+  // Deletes her whole record. The app goes back to the welcome screen.
+  eraseAllData: () => Promise<boolean>;
   clearSaveError: () => void;
 };
 
@@ -339,6 +342,12 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
           return readAll(db);
         });
       },
+
+      eraseAllData: () =>
+        save(async (db) => {
+          await eraseAll(db, now);
+          return readAll(db);
+        }),
 
       clearSaveError: () => set({ saveError: null }),
     };

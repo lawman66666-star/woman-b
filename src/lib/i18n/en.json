@@ -121,7 +121,8 @@
     "reminders": "Reminders",
     "report": "Report for your doctor",
     "lock": "App lock",
-    "backup": "Backup"
+    "backup": "Backup",
+    "settings": "Settings"
   },
   "periods": {
     "title": "Periods",
@@ -542,6 +543,97 @@
       "damaged": "The file is damaged. Nothing in your data changed.",
       "restored": "Your data is restored from the backup.",
       "failed": "Could not restore. Nothing in your data changed."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "updated": "Last updated: {{date}}",
+    "erase": {
+      "sectionTitle": "Delete all data",
+      "intro": "Deletes everything in the app on this phone, and the app starts again as on the first day.",
+      "button": "Delete all my data",
+      "title": "Delete all your data?",
+      "periods_zero": "There are no periods logged.",
+      "periods_one": "1 period will be deleted.",
+      "periods_other": "{{count}} periods will be deleted.",
+      "logs_zero": "There are no days in the daily log.",
+      "logs_one": "1 day of the daily log will be deleted.",
+      "logs_other": "{{count}} days of the daily log will be deleted.",
+      "also": "Also deleted: your first answers, pregnancy pauses, make-up days, reminders, and the app lock and its code.",
+      "kept": "Nothing stays in the app. Backup files you saved outside the app stay, and you can restore from them later.",
+      "noUndo": "This cannot be undone.",
+      "backupFirst": "Save a backup first",
+      "confirm": "Yes, delete all my data",
+      "cancel": "Cancel",
+      "failed": "Could not delete. Nothing in your data changed. Please try again."
+    }
+  },
+  "policy": {
+    "title": "Privacy policy",
+    "updated": "20 December 2026",
+    "stored": {
+      "title": "What do we keep?",
+      "body": "Only what you enter yourself: period dates, symptoms, mood, medicine, notes, make-up days and your settings. We do not ask for your name, email or phone number."
+    },
+    "leaves": {
+      "title": "What leaves the phone?",
+      "body": "Your health record never leaves the phone, and we have no copy of it. The only exception is the AI helper: if you use it, only the question you type is sent to the AI service (OpenRouter) and a search engine, after you agree, without your name or record. We do not keep questions or answers."
+    },
+    "noTracking": {
+      "title": "No account, no ads, no tracking",
+      "body": "The app needs no account, shows no ads, collects no usage statistics, and sells no data."
+    },
+    "reminders": {
+      "title": "Reminders",
+      "body": "Reminders are set up on your phone itself, without the internet. Their text may show on the locked screen, and you can turn any reminder off."
+    },
+    "files": {
+      "title": "Report and backup",
+      "body": "The doctor report and the backup file are made on your phone, and you choose where to keep them or who to share them with. Once a file leaves the app, the app cannot protect it. The backup is locked with a password we do not know."
+    },
+    "delete": {
+      "title": "Deleting your data",
+      "body": "You can delete all your data at any time from Settings, and deleting the app from the phone deletes it too. Because we have no copy, nobody can bring it back except from a backup file you saved."
+    },
+    "teens": {
+      "title": "Girls aged 13 to 17",
+      "body": "The app can be used from age 13. The data is handled the same way: it stays on the phone only."
+    },
+    "changes": {
+      "title": "Changes to this policy",
+      "body": "If we change this policy, the new version will show here with its update date."
+    }
+  },
+  "terms": {
+    "title": "Terms of use",
+    "updated": "20 December 2026",
+    "use": {
+      "title": "Using the app",
+      "body": "Woman B is a free app for personal use, for people aged 13 and over."
+    },
+    "medical": {
+      "title": "Not a replacement for a doctor",
+      "body": "Predictions in the app are estimates only. They are not a way to prevent pregnancy, and they do not diagnose any illness. If something about your health worries you, see a doctor, and in an emergency call emergency services at once."
+    },
+    "religious": {
+      "title": "Make-up days",
+      "body": "The make-up days counter only helps you count, and it is general information. For your own case, ask a scholar."
+    },
+    "ai": {
+      "title": "AI helper",
+      "body": "The helper's answers are general information from AI and may be wrong. They are not a doctor's opinion or a fatwa."
+    },
+    "yours": {
+      "title": "Your part",
+      "body": "You keep your phone, your lock code and your backup password safe. We cannot recover any of them, or your data."
+    },
+    "asIs": {
+      "title": "The app as it is",
+      "body": "We work to keep the app correct, but it is provided as it is, without a promise that it has no mistakes. We are not responsible for a decision based on it alone, as far as the law allows."
+    },
+    "changes": {
+      "title": "Changes to these terms",
+      "body": "If we change these terms, the new version will show here with its update date."
     }
   }
 }

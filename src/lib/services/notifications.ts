@@ -89,3 +89,14 @@ export async function sendTestReminder(title: string, body: string, channelName:
     trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: 60, channelId },
   });
 }
+
+// Removes every reminder the app has planned on the phone, when she deletes all her data.
+export function cancelAllReminders(): Promise<void> {
+  const run = queue.then(async () => {
+    if (!remindersSupported) return;
+    await Notifications.cancelAllScheduledNotificationsAsync();
+    lastPlan = '';
+  });
+  queue = run.catch(() => undefined);
+  return run;
+}
