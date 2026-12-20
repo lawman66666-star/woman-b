@@ -79,3 +79,7 @@ export const reminderPlanDays = 30;
 export const reminderDefaultTime = { hour: 9, minute: 0 };
 export const reminderDailyDefaultTime = { hour: 21, minute: 0 }; // shown when she first picks a time
 export const reminderMinuteStep = 5;
+
+// Doctor report (PRD "Doctor report").
+export const reportMonths = [3, 6, 12] as const;
+export const reportPage = { width: 595, height: 842 }; // A4 in points (72 per inch)

@@ -12,7 +12,11 @@ export type SymptomCount = { symptom: Symptom; days: number };
 
 // Full cycles from logged periods, oldest first, the last 12.
 // Same rule as the prediction: gaps outside 15–60 days or touching a pause are left out.
-export function cycleHistory(periods: readonly PeriodDates[], pauses: readonly PauseDates[] = []): CycleRow[] {
+export function cycleHistory(
+  periods: readonly PeriodDates[],
+  pauses: readonly PauseDates[] = [],
+  limit: number = historyItems,
+): CycleRow[] {
   const starts = [...new Set(periods.map((p) => p.start))].sort();
   const rows: CycleRow[] = [];
   for (let i = 1; i < starts.length; i++) {
@@ -21,16 +25,16 @@ export function cycleHistory(periods: readonly PeriodDates[], pauses: readonly P
     if (gapTouchesPause(starts[i - 1], starts[i], pauses)) continue;
     rows.push({ start: starts[i - 1], end: addDays(starts[i], -1), length });
   }
-  return rows.slice(-historyItems);
+  return rows.slice(-limit);
 }
 
 // Ended periods, oldest first, the last 12. An open period is not finished, so it is left out.
-export function periodHistory(periods: readonly PeriodDates[]): PeriodRow[] {
+export function periodHistory(periods: readonly PeriodDates[], limit: number = historyItems): PeriodRow[] {
   return periods
     .filter((p): p is { start: IsoDate; end: IsoDate } => p.end !== null)
     .sort((a, b) => (a.start < b.start ? -1 : 1))
     .map((p) => ({ start: p.start, end: p.end, length: periodLength(p, p.end) }))
-    .slice(-historyItems);
+    .slice(-limit);
 }
 
 // On how many logged days each symptom was chosen. Most common first; symptoms never chosen are left out.

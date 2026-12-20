@@ -118,7 +118,8 @@
     "pause": "Pause predictions during pregnancy",
     "history": "History and charts",
     "makeup": "Ramadan make-up days",
-    "reminders": "Reminders"
+    "reminders": "Reminders",
+    "report": "Report for your doctor"
   },
   "periods": {
     "title": "Periods",
@@ -415,5 +416,44 @@
       "noon": "PM (noon)",
       "pm": "PM"
     }
+  },
+  "report": {
+    "title": "Report for your doctor",
+    "intro": "A PDF with your period dates, lengths, bleeding and symptoms, to show your doctor. Make-up days are never in it.",
+    "months": "Time span",
+    "monthsChoice_one": "1 month",
+    "monthsChoice_other": "{{count}} months",
+    "addTitle": "Add to the report (optional)",
+    "addHint": "These are left out unless you choose them.",
+    "add": {
+      "notes": "Notes",
+      "medicine": "Medicine",
+      "mood": "Mood"
+    },
+    "preview": "Report preview",
+    "fileTitle": "Period report",
+    "range": "From {{from}} to {{to}}",
+    "periods": "Periods",
+    "periodLine": "{{start}} to {{end}}: {{days}}",
+    "cycles": "Cycle lengths",
+    "cycleLine": "From {{start}}: {{days}}",
+    "averageCycle": "Average cycle length: {{days}}",
+    "averagePeriod": "Average bleeding days: {{days}}",
+    "daily": "Daily log",
+    "loggedDays": "Days logged: {{days}}",
+    "countLine": "{{label}}: {{days}}",
+    "extras": "What you chose to add",
+    "none": "Nothing in this time span.",
+    "footer": "Made in the Woman B app from her own log. It is a personal record, not a diagnosis.",
+    "make": "Make a PDF and share it",
+    "warnTitle": "Before you share",
+    "warnBody": "Once you share the file or save it outside the app, the app no longer protects it. Anyone who gets it can read it.",
+    "warnOk": "I understand, make the file",
+    "cancel": "Cancel",
+    "phoneOnly": "The PDF works in the phone app only. You can see the preview here.",
+    "done": "The file is ready and the share menu is open.",
+    "failed": "Could not make or share the file. Please try again.",
+    "noLogs": "No days logged in this time span.",
+    "periodOngoing": "From {{start}}, still going today: {{days}}"
   }
 }
