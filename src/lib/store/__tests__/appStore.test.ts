@@ -212,3 +212,35 @@ describe('pregnancy pause in the store', () => {
     expect(store.getState().pauses).toEqual([]);
   });
 });
+
+describe('Ramadan make-up days in the store', () => {
+  it('saves her numbers, pays back the oldest year first, and never goes below zero', async () => {
+    const db = await readyDb();
+    const store = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await store.getState().load();
+    const today = '2026-12-20';
+
+    expect((await store.getState().saveRamadanYear(1440, (y) => ({ ...y, manualDays: 1 }))).saved).toBe(true);
+    expect((await store.getState().saveRamadanYear(1447, (y) => ({ ...y, confirmedDays: 1 }))).saved).toBe(true);
+    expect(await store.getState().saveRamadanYear(1447, (y) => ({ ...y, confirmedDays: 31 }))).toEqual({
+      saved: false,
+      problems: ['moreThanRamadan'],
+    });
+
+    expect((await store.getState().addMakeupDay('2026-12-01', today)).saved).toBe(true);
+    expect(store.getState().makeupDays[0].hijriYear).toBe(1440);
+    expect((await store.getState().addMakeupDay('2026-12-02', today)).saved).toBe(true);
+    expect(store.getState().makeupDays[0].hijriYear).toBe(1447);
+    expect(await store.getState().addMakeupDay('2026-12-03', today)).toEqual({ saved: false, problems: ['nothingLeft'] });
+
+    // Undo, then the reopened app still has the rest.
+    await store.getState().undoMakeupDay(store.getState().makeupDays[0].id);
+    const reopened = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await reopened.getState().load();
+    expect(reopened.getState().makeupDays.map((d) => d.date)).toEqual(['2026-12-01']);
+    expect(reopened.getState().ramadanYears.map((y) => [y.hijriYear, y.confirmedDays, y.manualDays])).toEqual([
+      [1440, null, 1],
+      [1447, 1, 0],
+    ]);
+  });
+});

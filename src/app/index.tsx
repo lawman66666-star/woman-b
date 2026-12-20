@@ -86,6 +86,7 @@ export default function Home() {
         />
         <Button label={t('nav.calendar')} variant="secondary" onPress={() => router.push('/calendar')} />
         <Button label={t('nav.history')} variant="secondary" onPress={() => router.push('/history')} />
+        <Button label={t('nav.makeup')} variant="secondary" onPress={() => router.push('/makeup')} />
         {next.kind !== 'paused' ? (
           <Button label={t('nav.pause')} variant="secondary" onPress={() => router.push('/pause')} />
         ) : null}

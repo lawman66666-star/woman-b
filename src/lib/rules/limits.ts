@@ -36,3 +36,14 @@ export const notesMaxLength = 1000;
 
 // History screen: how many recent cycles and periods the charts show.
 export const historyItems = 12;
+
+// Ramadan make-up days (PRD "Ramadan make-up days counter").
+// Bleeding longer than this stops adding days: schools of law differ (10 or 15 days),
+// so the app asks her to check with a scholar and set the number herself.
+export const makeupMaxBleedingDays = 10;
+// Most days one Ramadan can give: a month has 29 or 30 days.
+export const ramadanMaxDays = 30;
+// She can move the Ramadan start or end by this many days, to match her country.
+export const ramadanShiftMax = 1;
+// How many older years she can add days for by hand.
+export const makeupOlderYears = 15;

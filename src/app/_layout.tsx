@@ -43,6 +43,7 @@ function Routes() {
         <Stack.Screen name="log/[date]" />
         <Stack.Screen name="pause" />
         <Stack.Screen name="history" />
+        <Stack.Screen name="makeup" />
       </Stack.Protected>
       <Stack.Protected guard={!onboarded}>
         <Stack.Screen name="(onboarding)" />

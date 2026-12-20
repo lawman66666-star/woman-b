@@ -116,7 +116,8 @@
   "nav": {
     "calendar": "Calendar and periods",
     "pause": "Pause predictions during pregnancy",
-    "history": "History and charts"
+    "history": "History and charts",
+    "makeup": "Ramadan make-up days"
   },
   "periods": {
     "title": "Periods",
@@ -253,5 +254,68 @@
     "symptoms": "Most common symptoms",
     "symptomsEmpty": "Log your symptoms in the daily log to see them here.",
     "average": "Average: {{value}}"
+  },
+  "makeup": {
+    "title": "Ramadan make-up days",
+    "owed": "Owed",
+    "done": "Done",
+    "left": "Left",
+    "madeUp": "I made up a day on {{date}}",
+    "otherDay": "I made it up on another day",
+    "nothingLeftNote": "No days are left now. If you owe days, add them to the right year below.",
+    "recent": "Days you made up lately",
+    "recentDay": "{{date}}, for Ramadan {{year}}",
+    "undo": "Undo this day",
+    "yearTitle": "Ramadan {{year}} AH",
+    "addedByHand": "You added the days for this year yourself.",
+    "yearLine": "Owed {{owed}}, done {{done}}, left {{left}}",
+    "askStart": "Your period started on {{date}}. Did it start before Maghrib?",
+    "askEnd": "Your period ended on {{date}}. Did it end before Fajr?",
+    "answer": {
+      "yes": "Yes",
+      "no": "No",
+      "notSure": "Not sure"
+    },
+    "noAnswerStart": "Until you answer, this day is not counted.",
+    "noAnswerEnd": "Until you answer, this day is counted.",
+    "longBleeding": "Bleeding lasted more than 10 days, so counting stopped at day 10. Scholars differ on the longest a period can last (10 or 15 days). Please ask a scholar you trust, then set the number yourself below.",
+    "suggested": "From your log: {{value}}",
+    "yourNumber": "The number you confirmed: {{value}}",
+    "suggestionChanged": "Your log changed after you confirmed, so the suggestion changed. Your number stays the same, and you can change it.",
+    "myNumber": "Days for this year",
+    "daysUnit": "days",
+    "hijriUnit": "AH",
+    "less": "Less",
+    "more": "More",
+    "confirm": "Confirm: {{value}}",
+    "moreOptions": "Other days, or move the Ramadan dates",
+    "manualTitle": "Days you add yourself",
+    "manualHint": "Days the log cannot know, such as bleeding after birth, illness or travel, or spotting days you chose to add.",
+    "saveManual": "Save: {{value}}",
+    "shiftTitle": "Was Ramadan different in your country?",
+    "shiftStart": "First day of Ramadan",
+    "shiftEnd": "Last day of Ramadan",
+    "shift": {
+      "earlier": "A day earlier",
+      "same": "As shown",
+      "later": "A day later"
+    },
+    "addOlder": "Add days from an earlier year",
+    "olderHint": "If you don't remember the exact number, write your best estimate.",
+    "olderYear": "Hijri year",
+    "saveOlder": "Save {{value}} for Ramadan {{year}} AH",
+    "countOnly": "This counter only counts. It does not give religious rulings.",
+    "fidya": "The app does not work out fidya, because scholars differ on it. Please ask a scholar you trust.",
+    "problem": {
+      "dateInvalid": "This date is not valid.",
+      "dateInFuture": "You cannot log a day that has not come yet.",
+      "alreadyLogged": "You already logged this day.",
+      "nothingLeft": "No days are left, so nothing was saved.",
+      "numberInvalid": "Enter a whole number of days.",
+      "moreThanRamadan": "The total is more than the days of Ramadan (30).",
+      "shiftInvalid": "You can move a date by one day only.",
+      "yearInvalid": "This year is not valid."
+    },
+    "useSuggestion": "Go back to the log's suggestion: {{value}}"
   }
 }

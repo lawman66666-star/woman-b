@@ -85,6 +85,32 @@ export const migrations: Migration[] = [
       CREATE UNIQUE INDEX pause_one_on ON pregnancy_pause ((end_date IS NULL)) WHERE end_date IS NULL;
     `,
   },
+  {
+    version: 6,
+    name: 'ramadan make-up days',
+    sql: `
+      -- One row per Ramadan she changed something for. Days owed are computed from the log;
+      -- her own numbers are kept here and always win.
+      CREATE TABLE ramadan_year (
+        hijri_year INTEGER PRIMARY KEY CHECK (hijri_year BETWEEN 1400 AND 1600),
+        start_shift INTEGER NOT NULL DEFAULT 0 CHECK (start_shift BETWEEN -1 AND 1),
+        end_shift INTEGER NOT NULL DEFAULT 0 CHECK (end_shift BETWEEN -1 AND 1),
+        answers TEXT NOT NULL DEFAULT '{}',
+        confirmed_days INTEGER CHECK (confirmed_days IS NULL OR confirmed_days BETWEEN 0 AND 30),
+        suggested_at_confirm INTEGER,
+        manual_days INTEGER NOT NULL DEFAULT 0 CHECK (manual_days BETWEEN 0 AND 30),
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      -- Each day she made up, and the Ramadan it pays back. One per date.
+      CREATE TABLE makeup_day (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        hijri_year INTEGER NOT NULL CHECK (hijri_year BETWEEN 1400 AND 1600),
+        date TEXT NOT NULL UNIQUE CHECK (date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+        created_at TEXT NOT NULL
+      );
+    `,
+  },
 ];
 
 export const latestVersion = migrations.reduce((max, m) => Math.max(max, m.version), 0);

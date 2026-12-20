@@ -126,7 +126,7 @@ woman b/
 
 ### Phase C — Ramadan and health
 
-- [ ] **M10. Make-up days counter**
+- [x] **M10. Make-up days counter**
   - Ramadan dates list, the counting rules from the PRD table, first-day and last-day questions, manual days, older years first.
   - Tables: `ramadan_year`, `makeup_day`
   - **Try it:** a period from Ramadan day 10 to 16, started before Maghrib, ended after Fajr, gives 7. Bleeding for 12 days stops and asks her. "I made up a day" never goes below zero. Tests cover each PRD case.
