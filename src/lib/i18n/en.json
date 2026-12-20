@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Woman B",
+    "name": "WOMAN B",
     "localName": "ومن بي"
   },
   "home": {
@@ -74,7 +74,7 @@
     "step": "Step {{current}} of {{total}}",
     "back": "Back",
     "continue": "Continue",
-    "welcomeTitle": "Welcome to Woman B",
+    "welcomeTitle": "Welcome to WOMAN B",
     "welcomeBody": "A private app for tracking your period. Choose your language, then your age.",
     "ageQuestion": "How old are you?",
     "ageUnder13": "Under 13",
@@ -395,7 +395,7 @@
     "notify": {
       "periodLate": {
         "title": "Period",
-        "body": "You have not logged the start of your period yet. If it has started, log it in Woman B."
+        "body": "You have not logged the start of your period yet. If it has started, log it in WOMAN B."
       },
       "periodSoon": {
         "title": "Period",
@@ -408,11 +408,11 @@
         "body_other": "Ramadan is about two months away, and you have {{count}} make-up days left."
       },
       "dailyLog": {
-        "title": "Woman B",
+        "title": "WOMAN B",
         "body": "Log how you feel today."
       },
       "backup": {
-        "title": "Woman B",
+        "title": "WOMAN B",
         "body": "Time to save a new backup of your data."
       }
     },
@@ -454,7 +454,7 @@
     "countLine": "{{label}}: {{days}}",
     "extras": "What you chose to add",
     "none": "Nothing in this time span.",
-    "footer": "Made in the Woman B app from her own log. It is a personal record, not a diagnosis.",
+    "footer": "Made in the WOMAN B app from her own log. It is a personal record, not a diagnosis.",
     "make": "Make a PDF and share it",
     "warnTitle": "Before you share",
     "warnBody": "Once you share the file or save it outside the app, the app no longer protects it. Anyone who gets it can read it.",
@@ -467,13 +467,13 @@
     "periodOngoing": "From {{start}}, still going today: {{days}}"
   },
   "lock": {
-    "appName": "Woman B",
+    "appName": "WOMAN B",
     "title": "The app is locked",
     "intro": "Enter your code to open the app.",
     "code": "Code",
     "open": "Open",
     "usePhone": "Open with fingerprint, face or phone passcode",
-    "prompt": "Open Woman B",
+    "prompt": "Open WOMAN B",
     "cancel": "Cancel",
     "wrong_one": "Wrong code. 1 try left before a wait.",
     "wrong_other": "Wrong code. {{count}} tries left before a wait.",
@@ -537,7 +537,7 @@
     "cancel": "Cancel",
     "restoreResult": {
       "noPassword": "Type the password first.",
-      "notBackup": "This file is not a Woman B backup.",
+      "notBackup": "This file is not a WOMAN B backup.",
       "wrongPassword": "The password is wrong, or the file was changed. Nothing in your data changed.",
       "newer": "This file is from a newer version of the app. Update the app first. Nothing changed.",
       "damaged": "The file is damaged. Nothing in your data changed.",
@@ -609,7 +609,7 @@
     "updated": "20 December 2026",
     "use": {
       "title": "Using the app",
-      "body": "Woman B is a free app for personal use, for people aged 13 and over."
+      "body": "WOMAN B is a free app for personal use, for people aged 13 and over."
     },
     "medical": {
       "title": "Not a replacement for a doctor",

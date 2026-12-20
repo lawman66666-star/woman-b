@@ -1,6 +1,6 @@
 import { ActivityIndicator, Pressable, StyleSheet } from 'react-native';
 
-import { colors, minTouchSize, radius, spacing } from '@/lib/theme';
+import { colors, radius, spacing } from '@/lib/theme';
 
 import { Text } from './Text';
 
@@ -51,16 +51,23 @@ export function Button({
 
 const styles = StyleSheet.create({
   base: {
-    minHeight: minTouchSize,
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
+    minHeight: 44,
+    borderRadius: radius.md,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
     alignItems: 'center',
     justifyContent: 'center',
+    // A raised look: a darker bottom edge and a soft shadow under the button.
+    shadowColor: colors.text,
+    shadowOpacity: 0.22,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 4,
   },
-  primary: { backgroundColor: colors.surface },
-  secondary: { backgroundColor: 'transparent', borderWidth: 1.5, borderColor: colors.border },
-  pressed: { opacity: 0.75, transform: [{ scale: 0.98 }] },
+  primary: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderBottomWidth: 3 },
+  secondary: { backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border, borderBottomWidth: 3 },
+  // Pressed: the button sinks, its edge and shadow get smaller.
+  pressed: { transform: [{ translateY: 2 }], borderBottomWidth: 1, shadowOpacity: 0.1, elevation: 1 },
   inactive: { opacity: 0.45 },
-  label: { fontSize: 17 },
+  label: { fontSize: 15 },
 });

@@ -172,10 +172,11 @@ woman b/
   - **Commit:** `Add encrypted backup and restore`
   - Tested on the iPhone: backup saved, all periods deleted, wrong password refused, restore brought everything back. Monthly backup reminder added (migration v9). The lock is not in the backup.
 
-- [ ] **M17. Settings and delete all data**
+- [x] **M17. Settings and delete all data**
   - Settings screen, delete all data with a clear warning, privacy policy and terms pages.
   - **Try it:** delete all data: the app returns to the welcome screen and old data is gone.
   - **Commit:** `Add settings and delete all data`
+  - Tested on the iPhone: warning with counts, delete all, back to the welcome screen with no lock and no old data. Privacy policy and terms are drafts for the owner to review.
 
 ### Phase F — AI helper
 
