@@ -6,14 +6,20 @@
   "home": {
     "tagline": "Your private companion for tracking your period",
     "privacy": "All your data stays on your phone only.",
-    "expected": "Expected days",
-    "symptoms": "Symptoms and mood",
-    "makeupDone": "Make-up day done",
-    "tryButton": "Try the button ({{count}})",
-    "reset": "Reset the count",
-    "disabled": "Disabled button",
-    "savedNote": "Your language choice is saved on your phone and stays after you close the app.",
-    "welcomeBack": "Done! We will build the home screen in the next milestones."
+    "cycleDay": "Day {{day}} of your cycle",
+    "periodDay": "Day {{day}} of your period",
+    "noData": "We don't know your period dates yet. Log the start of your next period and we will start estimating.",
+    "nextTitle": "Next period expected",
+    "range": "Between {{start}} and {{end}}",
+    "inDays_one": "In {{count}} day",
+    "inDays_other": "In {{count}} days",
+    "anyDay": "It may start any day now.",
+    "lateBy_one": "{{count}} day later than expected",
+    "lateBy_other": "{{count}} days later than expected",
+    "lateNote": "This happens sometimes, for many reasons. Log it when it starts.",
+    "early": "Early estimate: it gets more accurate after you log three periods in a row.",
+    "uncertain": "Your cycles change in length, so this estimate is less certain.",
+    "estimateOnly": "This is only an estimate, not a way to prevent pregnancy."
   },
   "language": {
     "title": "Language",

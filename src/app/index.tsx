@@ -2,56 +2,76 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 
 import { LanguageSwitch } from '@/components/LanguageSwitch';
+import { PredictionCard } from '@/components/home/PredictionCard';
+import { ProblemList } from '@/components/periods/ProblemList';
+import { usePeriodMark } from '@/components/periods/usePeriodMark';
 import { SaveErrorNotice } from '@/components/SaveErrorNotice';
-import { Button, Card, Grid, Screen, Text } from '@/components/ui';
+import { Button, Card, Screen, StateView, Text } from '@/components/ui';
 import { useTranslation } from '@/lib/i18n';
+import { daysBetween, localToday } from '@/lib/rules/dates';
+import { predictNext } from '@/lib/rules/prediction';
+import { useAppStore } from '@/lib/store';
 
-// Temporary home screen for the first milestones. The real home comes in M7.
+// Home: cycle day, next period range, one-tap start or end.
 export default function Home() {
   const { t } = useTranslation();
-  const [taps, setTaps] = useState(0);
+  const [today] = useState(localToday);
+  const status = useAppStore((s) => s.status);
+  const periods = useAppStore((s) => s.periods);
+  const profile = useAppStore((s) => s.profile);
+  const { open, mark, busy, problems, saved } = usePeriodMark(today);
+
+  const prediction = predictNext({
+    periods,
+    answeredCycleLength: profile?.cycleLength ?? null,
+    answeredLastPeriodStart: profile?.lastPeriodStart ?? null,
+    today,
+  });
 
   return (
     <Screen>
       <LanguageSwitch />
-      <Text muted center variant="caption">
-        {t('home.savedNote')}
-      </Text>
-      <SaveErrorNotice />
-
       <Text variant="title" center>
-        {t('app.name')}
-      </Text>
-      <Text variant="heading" center>
         {t('app.localName')}
       </Text>
 
-      <Card tone="success">
-        <Text>{t('home.welcomeBack')}</Text>
-      </Card>
+      <StateView status={status}>
+        {open ? (
+          <Card tone="surface">
+            <Text variant="heading" center>
+              {t('home.periodDay', { day: daysBetween(open.start, today) + 1 })}
+            </Text>
+          </Card>
+        ) : prediction ? (
+          <>
+            <Card tone="surface">
+              <Text variant="heading" center>
+                {t('home.cycleDay', { day: prediction.cycleDay })}
+              </Text>
+            </Card>
+            <PredictionCard prediction={prediction} />
+          </>
+        ) : (
+          <Card tone="surfaceSoft">
+            <Text>{t('home.noData')}</Text>
+          </Card>
+        )}
 
-      <Button label={t('nav.calendar')} onPress={() => router.push('/calendar')} />
+        <Button
+          label={open ? t('periods.endedToday') : t('periods.startedToday')}
+          onPress={() => mark(today)}
+          loading={busy}
+        />
+        <ProblemList problems={problems} />
+        {saved ? <Text accessibilityLiveRegion="polite">{t('periods.saved')}</Text> : null}
+        <SaveErrorNotice />
 
-      <Card>
-        <Text variant="heading">{t('home.tagline')}</Text>
-        <Text muted>{t('home.privacy')}</Text>
-      </Card>
+        <Button label={t('nav.calendar')} variant="secondary" onPress={() => router.push('/calendar')} />
+      </StateView>
 
-      <Grid>
-        <Card tone="surfaceSoft">
-          <Text>{t('home.expected')}</Text>
-        </Card>
-        <Card tone="accent">
-          <Text>{t('home.symptoms')}</Text>
-        </Card>
-        <Card tone="success">
-          <Text>{t('home.makeupDone')}</Text>
-        </Card>
-      </Grid>
-
-      <Button label={t('home.tryButton', { count: taps })} onPress={() => setTaps((n) => n + 1)} />
-      <Button label={t('home.reset')} variant="secondary" onPress={() => setTaps(0)} />
-      <Button label={t('home.disabled')} disabled onPress={() => {}} />
+      <Text muted center variant="caption">
+        {t('home.privacy')}
+      </Text>
     </Screen>
   );
 }

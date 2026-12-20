@@ -109,7 +109,7 @@ woman b/
   - **Try it:** log a day, edit it, clear it. Calendar dots update at once.
   - **Commit:** `Add daily symptom log`
 
-- [ ] **M7. Prediction and home screen**
+- [x] **M7. Prediction and home screen**
   - Prediction rule with a range and "early estimate". Home screen.
   - **Try it:** with 1 period the home says "early estimate". With 6 regular periods the range is narrow; with irregular ones it is wider. Tests cover both.
   - **Commit:** `Add cycle prediction and home screen`
