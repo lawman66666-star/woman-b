@@ -4,6 +4,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { AppGate } from '@/components/AppGate';
 import { LanguageProvider } from '@/lib/i18n';
 import { colors, fontFiles } from '@/lib/theme';
 
@@ -22,7 +23,9 @@ export default function RootLayout() {
   return (
     <LanguageProvider>
       <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }} />
+      <AppGate>
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }} />
+      </AppGate>
     </LanguageProvider>
   );
 }

@@ -1,14 +1,12 @@
 import { getLocales } from 'expo-localization';
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import { I18nManager, Platform, StyleSheet, View } from 'react-native';
 import { I18nextProvider } from 'react-i18next';
 
-import { preferences } from '@/lib/services/preferences';
+import { appStore, useAppStore } from '@/lib/store';
 
 import { directionOf, pickLanguage, type Direction, type Language } from './languages';
 import { setupI18n } from './setup';
-
-const LANGUAGE_KEY = 'language';
 
 // The phone's own right-to-left mode can differ from her choice (and Expo Go
 // cannot change it). We set the direction ourselves on the root view, so keep
@@ -24,29 +22,31 @@ type LanguageState = {
 
 const LanguageContext = createContext<LanguageState | null>(null);
 
-function initialLanguage(): Language {
-  const device = getLocales().map((l) => l.languageTag);
-  return pickLanguage(preferences.get(LANGUAGE_KEY), device);
+function deviceLanguage(): Language {
+  return pickLanguage(null, getLocales().map((l) => l.languageTag));
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(initialLanguage);
-  // Set up once with the first language. Later changes happen only when she taps.
-  const [i18n] = useState(() => setupI18n(language));
+  // Her saved choice (in the database) wins; until it loads, follow the phone.
+  const saved = useAppStore((s) => s.profile?.language ?? null);
+  const [fallback] = useState(deviceLanguage);
+  const language = saved ?? fallback;
 
-  const setLanguage = useCallback(
-    (next: Language) => {
-      preferences.set(LANGUAGE_KEY, next);
-      i18n.changeLanguage(next);
-      setLanguageState(next);
-    },
-    [i18n],
-  );
+  const [i18n] = useState(() => setupI18n(language));
+  // Switch the texts before the screen is painted, so words and direction change together.
+  useLayoutEffect(() => {
+    if (i18n.language !== language) i18n.changeLanguage(language);
+  }, [i18n, language]);
 
   const direction = directionOf(language);
   const value = useMemo(
-    () => ({ language, direction, isRTL: direction === 'rtl', setLanguage }),
-    [language, direction, setLanguage],
+    () => ({
+      language,
+      direction,
+      isRTL: direction === 'rtl',
+      setLanguage: (next: Language) => void appStore.getState().setLanguage(next),
+    }),
+    [language, direction],
   );
 
   return (

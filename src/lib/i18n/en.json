@@ -11,11 +11,24 @@
     "makeupDone": "Make-up day done",
     "tryButton": "Try the button ({{count}})",
     "reset": "Reset the count",
-    "disabled": "Disabled button"
+    "disabled": "Disabled button",
+    "savedNote": "Your language choice is saved on your phone and stays after you close the app."
   },
   "language": {
     "title": "Language",
     "ar": "العربية",
     "en": "English"
+  },
+  "common": {
+    "loading": "Loading…",
+    "errorTitle": "Something went wrong",
+    "retry": "Try again",
+    "empty": "Nothing here yet.",
+    "dismiss": "OK"
+  },
+  "errors": {
+    "loadFailed": "Your data could not be opened on this phone. Nothing was deleted.",
+    "newerData": "Your data was saved by a newer version of the app. Please update it from the store.",
+    "saveFailed": "The change could not be saved. Please try again."
   }
 }

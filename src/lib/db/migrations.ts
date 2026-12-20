@@ -1,0 +1,72 @@
+import type { Clock } from './clock';
+import type { SqlDb } from './types';
+
+// Each step changes the tables once, in order. Never edit a step after it ships:
+// add a new one. The phone remembers the last step it ran (the data version).
+export type Migration = { version: number; name: string; sql: string };
+
+export const migrations: Migration[] = [
+  {
+    version: 1,
+    name: 'profile and app settings',
+    sql: `
+      CREATE TABLE profile (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        language TEXT CHECK (language IN ('ar', 'en')),
+        age_group TEXT CHECK (age_group IN ('under13', 'teen', 'adult')),
+        cycle_length INTEGER,
+        period_length INTEGER,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE TABLE app_setting (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        lock_enabled INTEGER NOT NULL DEFAULT 0 CHECK (lock_enabled IN (0, 1)),
+        last_backup_date TEXT,
+        data_version INTEGER NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+    `,
+  },
+];
+
+export const latestVersion = migrations.reduce((max, m) => Math.max(max, m.version), 0);
+
+export class NewerDataError extends Error {
+  constructor(found: number) {
+    super(`Data version ${found} is newer than this app (${latestVersion}).`);
+    this.name = 'NewerDataError';
+  }
+}
+
+async function currentVersion(db: SqlDb): Promise<number> {
+  const row = await db.getFirst<{ user_version: number }>('PRAGMA user_version');
+  return row?.user_version ?? 0;
+}
+
+// Brings the tables up to date, then makes sure the single profile and
+// settings rows exist. Each step is all-or-nothing.
+export async function migrate(db: SqlDb, now: Clock, steps: Migration[] = migrations): Promise<number> {
+  const target = steps.reduce((max, m) => Math.max(max, m.version), 0);
+  let version = await currentVersion(db);
+  if (version > target) throw new NewerDataError(version);
+
+  for (const step of [...steps].sort((a, b) => a.version - b.version)) {
+    if (step.version <= version) continue;
+    await db.transaction(async () => {
+      await db.exec(step.sql);
+      await db.exec(`PRAGMA user_version = ${step.version}`);
+    });
+    version = step.version;
+  }
+
+  const stamp = now();
+  await db.run('INSERT OR IGNORE INTO profile (id, created_at, updated_at) VALUES (1, ?, ?)', [stamp, stamp]);
+  await db.run(
+    'INSERT OR IGNORE INTO app_setting (id, data_version, created_at, updated_at) VALUES (1, ?, ?, ?)',
+    [version, stamp, stamp],
+  );
+  await db.run('UPDATE app_setting SET data_version = ? WHERE id = 1 AND data_version <> ?', [version, version]);
+  return version;
+}

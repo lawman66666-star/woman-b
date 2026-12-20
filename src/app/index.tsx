@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { LanguageSwitch } from '@/components/LanguageSwitch';
+import { SaveErrorNotice } from '@/components/SaveErrorNotice';
 import { Button, Card, Grid, Screen, Text } from '@/components/ui';
 import { useTranslation } from '@/lib/i18n';
 
@@ -12,6 +13,10 @@ export default function Home() {
   return (
     <Screen>
       <LanguageSwitch />
+      <Text muted center variant="caption">
+        {t('home.savedNote')}
+      </Text>
+      <SaveErrorNotice />
 
       <Text variant="title" center>
         {t('app.name')}

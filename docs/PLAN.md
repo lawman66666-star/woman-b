@@ -84,7 +84,7 @@ woman b/
   - **Try it:** switch to English and back. The layout flips, nothing is cut off, also with the largest system text.
   - **Commit:** `Add Arabic and English with direction switch`
 
-- [ ] **M3. Local database and app state**
+- [x] **M3. Local database and app state**
   - SQLite tables, migrations with a data version, repository files, the Zustand store, `StateView`.
   - Tables: `profile`, `app_setting`
   - **Try it:** change a setting, close the app fully, open it again. The setting is still there.
