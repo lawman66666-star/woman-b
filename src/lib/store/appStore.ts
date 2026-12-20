@@ -3,6 +3,8 @@ import { createStore } from 'zustand/vanilla';
 import {
   appSettingsRepository,
   NewerDataError,
+  periodRepository,
+  type Period,
   profileRepository,
   systemClock,
   type AppSettings,
@@ -12,6 +14,7 @@ import {
 } from '@/lib/db';
 import type { Language } from '@/lib/i18n/languages';
 import type { IsoDate } from '@/lib/rules/dates';
+import { checkPeriod, type PeriodDates, type PeriodProblem } from '@/lib/rules/periods';
 import { canUseApp, checkFirstAnswers, type AgeGroup, type FirstAnswers } from '@/lib/rules/onboarding';
 
 // What screens can show. Error texts are translation keys, never health data.
@@ -24,6 +27,7 @@ export type AppState = {
   saveError: ErrorKey | null;
   profile: Profile | null;
   settings: AppSettings | null;
+  periods: Period[]; // newest first
 
   // Actions: the only way screens change data.
   load: () => Promise<void>;
@@ -31,8 +35,14 @@ export type AppState = {
   setLockEnabled: (enabled: boolean) => Promise<void>;
   setAgeGroup: (group: AgeGroup) => Promise<boolean>;
   completeOnboarding: (answers: FirstAnswers, today: IsoDate) => Promise<boolean>;
+  addPeriod: (dates: PeriodDates, today: IsoDate) => Promise<PeriodResult>;
+  updatePeriod: (id: number, dates: PeriodDates, today: IsoDate) => Promise<PeriodResult>;
+  deletePeriod: (id: number) => Promise<boolean>;
   clearSaveError: () => void;
 };
+
+// problems: dates the rules refuse (nothing saved). saved=false with no problems: the phone could not save.
+export type PeriodResult = { saved: boolean; problems: PeriodProblem[] };
 
 export type StoreDeps = { openDb: () => Promise<SqlDb>; now?: Clock };
 
@@ -57,17 +67,19 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
       saveError: null,
       profile: null,
       settings: null,
+      periods: [],
 
       load: async () => {
         if (get().status === 'loading') return;
         set({ status: 'loading', loadError: null });
         try {
           const db = await openDb();
-          const [profile, settings] = await Promise.all([
+          const [profile, settings, periods] = await Promise.all([
             profileRepository.get(db),
             appSettingsRepository.get(db),
+            periodRepository.list(db),
           ]);
-          set({ status: 'ready', profile, settings });
+          set({ status: 'ready', profile, settings, periods });
         } catch (error) {
           set({
             status: 'error',
@@ -98,6 +110,32 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
           profile: await profileRepository.update(db, { ...answers, onboardedAt: now() }, now),
         }));
       },
+
+      addPeriod: async (dates, today) => {
+        const problems = checkPeriod(dates, get().periods, today);
+        if (problems.length > 0) return { saved: false, problems };
+        const saved = await save(async (db) => {
+          await periodRepository.add(db, dates, now);
+          return { periods: await periodRepository.list(db) };
+        });
+        return { saved, problems: [] };
+      },
+
+      updatePeriod: async (id, dates, today) => {
+        const problems = checkPeriod(dates, get().periods, today, id);
+        if (problems.length > 0) return { saved: false, problems };
+        const saved = await save(async (db) => {
+          await periodRepository.update(db, id, dates, now);
+          return { periods: await periodRepository.list(db) };
+        });
+        return { saved, problems: [] };
+      },
+
+      deletePeriod: (id) =>
+        save(async (db) => {
+          await periodRepository.remove(db, id);
+          return { periods: await periodRepository.list(db) };
+        }),
 
       clearSaveError: () => set({ saveError: null }),
     };

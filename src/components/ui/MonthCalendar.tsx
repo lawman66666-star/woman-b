@@ -13,11 +13,13 @@ type MonthCalendarProps = {
   minDate: IsoDate;
   maxDate: IsoDate;
   disabled?: boolean;
+  isMarked?: (date: IsoDate) => boolean; // e.g. period days, shown filled
+  markedLabel?: string; // spoken after a marked day, e.g. "period day"
 };
 
 // A month of days to pick one date. Days outside min/max cannot be picked.
 // Weeks start on Sunday; the row order follows the reading direction.
-export function MonthCalendar({ selected, onSelect, minDate, maxDate, disabled }: MonthCalendarProps) {
+export function MonthCalendar({ selected, onSelect, minDate, maxDate, disabled, isMarked, markedLabel }: MonthCalendarProps) {
   const { t } = useTranslation();
   const { isRTL } = useLanguage();
   const start = parseIsoDate(selected ?? maxDate)!;
@@ -69,18 +71,20 @@ export function MonthCalendar({ selected, onSelect, minDate, maxDate, disabled }
             if (!date) return <View key={j} style={styles.cell} />;
             const off = disabled || date < minDate || date > maxDate;
             const isSelected = date === selected;
+            const marked = isMarked?.(date) ?? false;
             const day = Number(date.slice(8));
             return (
               <Pressable
                 key={date}
                 accessibilityRole="button"
-                accessibilityLabel={`${day} ${monthName} ${view.year}`}
+                accessibilityLabel={`${day} ${monthName} ${view.year}${marked && markedLabel ? `, ${markedLabel}` : ''}`}
                 accessibilityState={{ selected: isSelected, disabled: off }}
                 disabled={off}
                 onPress={() => onSelect(date)}
                 style={({ pressed }) => [
                   styles.cell,
                   styles.day,
+                  marked && styles.dayMarked,
                   isSelected && styles.daySelected,
                   pressed && styles.pressed,
                   off && styles.dayOff,
@@ -106,7 +110,8 @@ const styles = StyleSheet.create({
   week: { flexDirection: 'row' },
   cell: { flex: 1, minHeight: 40, justifyContent: 'center' },
   day: { borderRadius: radius.pill, margin: 1 },
-  daySelected: { backgroundColor: colors.surface },
+  dayMarked: { backgroundColor: colors.surface },
+  daySelected: { borderWidth: 2, borderColor: colors.border },
   dayOff: { opacity: 0.3 },
   dayText: { fontSize: 15 },
   pressed: { opacity: 0.7 },

@@ -101,5 +101,48 @@
       "periodOutOfRange": "This number of period days is not allowed.",
       "periodLongerThanCycle": "Period days must be fewer than the cycle length."
     }
+  },
+  "nav": {
+    "calendar": "Calendar and periods"
+  },
+  "periods": {
+    "title": "Periods",
+    "startedToday": "My period started today",
+    "endedToday": "My period ended today",
+    "pickDayHint": "Or pick a day on the calendar to log it.",
+    "startedOn": "Started on {{date}}",
+    "endedOn": "Ended on {{date}}",
+    "periodDay": "period day",
+    "ongoing": "Ongoing since {{date}}",
+    "ongoingDays": "Day {{count}} of your period",
+    "askEndedTitle": "Has your period ended?",
+    "askEndedBody": "It has been more than 10 days with no end date. If it ended, log the last day. The app never does this by itself.",
+    "askEndedButton": "Log the last day",
+    "saved": "Saved.",
+    "past": "Past periods",
+    "empty": "You have not logged a period yet. Tap \"My period started today\" or pick a day on the calendar.",
+    "range": "{{start}} to {{end}}",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "edit": "Edit",
+    "editTitle": "Edit period",
+    "startQuestion": "First day",
+    "endQuestion": "Last day",
+    "stillGoing": "Not ended yet",
+    "save": "Save changes",
+    "delete": "Delete this period",
+    "deleteConfirm": "Yes, delete it for good",
+    "deleteCancel": "Cancel",
+    "deleteWarning": "This record will be removed from your phone. Only a backup can bring it back.",
+    "notFound": "We could not find this period. It may have been deleted.",
+    "back": "Back",
+    "problem": {
+      "dateInvalid": "Pick a real date from the calendar.",
+      "startInFuture": "A start cannot be in the future.",
+      "endInFuture": "An end cannot be in the future.",
+      "endBeforeStart": "The last day must be on or after the first day.",
+      "overlaps": "These dates overlap a period you already logged. Edit that period or pick another date.",
+      "anotherStillOpen": "You have a period that has not ended. Log its end first."
+    }
   }
 }

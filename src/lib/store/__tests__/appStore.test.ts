@@ -110,3 +110,49 @@ describe('first open', () => {
     expect(done).toBe(false);
   });
 });
+
+describe('periods', () => {
+  const today = '2026-12-20';
+  async function loadedStore() {
+    const db = await readyDb();
+    const store = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await store.getState().load();
+    return { db, store };
+  }
+
+  it('adds three periods, keeps them newest first, and remembers them after reopening', async () => {
+    const { db, store } = await loadedStore();
+    for (const start of ['2026-10-01', '2026-11-01', '2026-12-01']) {
+      expect(await store.getState().addPeriod({ start, end: start.replace('-01', '-05') }, today)).toEqual({ saved: true, problems: [] });
+    }
+    const reopened = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await reopened.getState().load();
+    expect(reopened.getState().periods.map((p) => p.start)).toEqual(['2026-12-01', '2026-11-01', '2026-10-01']);
+  });
+
+  it('refuses a future date and an overlap, and saves nothing', async () => {
+    const { db, store } = await loadedStore();
+    await store.getState().addPeriod({ start: '2026-12-01', end: '2026-12-05' }, today);
+    expect(await store.getState().addPeriod({ start: '2026-12-25', end: null }, today)).toEqual({ saved: false, problems: ['startInFuture'] });
+    expect(await store.getState().addPeriod({ start: '2026-12-04', end: '2026-12-08' }, today)).toEqual({ saved: false, problems: ['overlaps'] });
+    expect(await db.getAll('SELECT id FROM period')).toHaveLength(1);
+  });
+
+  it('marks an end, edits and deletes a period', async () => {
+    const { store } = await loadedStore();
+    await store.getState().addPeriod({ start: '2026-12-15', end: null }, today);
+    const id = store.getState().periods[0].id;
+    expect((await store.getState().updatePeriod(id, { start: '2026-12-15', end: '2026-12-19' }, today)).saved).toBe(true);
+    expect(store.getState().periods[0].end).toBe('2026-12-19');
+    expect(await store.getState().deletePeriod(id)).toBe(true);
+    expect(store.getState().periods).toEqual([]);
+  });
+
+  it('the database itself refuses two open periods', async () => {
+    const { db } = await loadedStore();
+    await db.run("INSERT INTO period (start_date, end_date, created_at, updated_at) VALUES ('2026-11-01', NULL, 'x', 'x')");
+    await expect(
+      db.run("INSERT INTO period (start_date, end_date, created_at, updated_at) VALUES ('2026-12-01', NULL, 'x', 'x')"),
+    ).rejects.toThrow();
+  });
+});

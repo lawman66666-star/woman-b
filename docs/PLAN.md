@@ -97,7 +97,7 @@ woman b/
   - **Try it:** choose "under 13": the app stops kindly. Choose 13–17: it continues.
   - **Commit:** `Add onboarding with age check`
 
-- [ ] **M5. Periods and calendar**
+- [x] **M5. Periods and calendar**
   - Mark start and end, edit past periods, month calendar.
   - Tables: `period`
   - **Try it:** add three periods. Try a future date and two overlapping periods: both are refused with a clear message.

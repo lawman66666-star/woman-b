@@ -37,6 +37,22 @@ export const migrations: Migration[] = [
       ALTER TABLE profile ADD COLUMN onboarded_at TEXT;
     `,
   },
+  {
+    version: 3,
+    name: 'periods',
+    sql: `
+      CREATE TABLE period (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        start_date TEXT NOT NULL CHECK (start_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+        end_date TEXT CHECK (end_date IS NULL OR end_date >= start_date),
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE UNIQUE INDEX period_start ON period (start_date);
+      -- Only one period can be open (not ended) at a time.
+      CREATE UNIQUE INDEX period_one_open ON period ((end_date IS NULL)) WHERE end_date IS NULL;
+    `,
+  },
 ];
 
 export const latestVersion = migrations.reduce((max, m) => Math.max(max, m.version), 0);

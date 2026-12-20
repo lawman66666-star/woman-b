@@ -38,6 +38,8 @@ function Routes() {
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
       <Stack.Protected guard={onboarded}>
         <Stack.Screen name="index" />
+        <Stack.Screen name="calendar" />
+        <Stack.Screen name="period/[id]" />
       </Stack.Protected>
       <Stack.Protected guard={!onboarded}>
         <Stack.Screen name="(onboarding)" />

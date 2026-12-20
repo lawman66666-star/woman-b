@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 
 import { LanguageSwitch } from '@/components/LanguageSwitch';
@@ -28,6 +29,8 @@ export default function Home() {
       <Card tone="success">
         <Text>{t('home.welcomeBack')}</Text>
       </Card>
+
+      <Button label={t('nav.calendar')} onPress={() => router.push('/calendar')} />
 
       <Card>
         <Text variant="heading">{t('home.tagline')}</Text>

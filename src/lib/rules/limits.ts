@@ -12,3 +12,7 @@ export const defaultPeriodLength = 5;
 // How far back the "last period started" answer may go.
 export const lastPeriodMaxDaysAgo = 365;
 
+
+// PRD: if a period has no end date after 10 days, the app asks if it ended.
+// It never sets the end by itself.
+export const askIfEndedAfterDays = 10;
