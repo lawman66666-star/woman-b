@@ -101,4 +101,4 @@ export const backupFirstReminderDays = 7; // first reminder, counted from the fi
 // monthly limit on the OpenRouter key (PLAN). 20 a day is the default, not yet the owner's choice.
 export const aiQuestionsPerDay = 20;
 export const aiQuestionLength = { min: 3, max: 500 };
-export const aiAgreementVersion = 1; // raise when the agreement text changes, so she agrees again
+export const aiAgreementVersion = 2; // raise when the agreement text changes, so she agrees again

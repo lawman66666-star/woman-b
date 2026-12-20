@@ -138,15 +138,15 @@ Items marked "(Default — see Open questions)" were not chosen by the owner. Th
 - She sees a preview, and a warning that a shared file is no longer protected by the app.
 
 **AI helper** (built after the main app works)
-- Replaces a doctor and a scholar for general questions (owner's decision). Uses Claude Haiku 5.5 through OpenRouter, with web search.
+- Replaces a doctor and a scholar for general questions (owner's decision). Uses free models through OpenRouter (owner's choice, 2026-12-20, instead of Claude Haiku 5.5). Sources come from a fixed list of trusted links checked by Claude, instead of a paid live web search.
 - She types a question. Nothing from her log is sent unless she types it herself.
-- Before the first question, a clear page says that the question leaves the phone and goes to OpenRouter and a web search engine. She must agree.
+- Before the first question, a clear page says that the question leaves the phone and goes to OpenRouter. She must agree.
 - Each answer is in her language, gives links to its sources, and ends with: "General information from AI. Not a doctor's opinion or a fatwa."
 - It does not diagnose, prescribe medicine or give personal rulings. For signs of danger (very heavy bleeding, strong pain, fainting, fever), it says to call 112 or go to a hospital now.
 - Answers for teens use simple, suitable words.
-- OpenRouter is asked not to keep the question (Zero Data Retention). This does not cover the web search step.
+- OpenRouter is asked to use only providers that neither keep nor train on the question (Zero Data Retention).
 - A small server holds the secret OpenRouter key. The phone never holds it. The server does not save questions or answers.
-- At most 20 questions a day per phone, to control cost. (Default — see Open questions)
+- At most 20 questions a day per phone. (Default — see Open questions) Free models also allow about 50 questions a day for all users together; after that the helper says it is busy until tomorrow.
 - Questions and answers are kept on the phone only, and she can delete them.
 - Without internet, the helper says that it needs a connection. The rest of the app still works.
 

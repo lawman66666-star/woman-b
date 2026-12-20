@@ -6,7 +6,7 @@ export type AiReply = { answer: string; sources: AiSource[] };
 export type AiService = { ask: (request: AiRequest) => Promise<AiReply> };
 
 export class AiError extends Error {
-  constructor(readonly reason: 'offline' | 'failed') {
+  constructor(readonly reason: 'offline' | 'busy' | 'failed') {
     super(`AI helper: ${reason}`);
     this.name = 'AiError';
   }

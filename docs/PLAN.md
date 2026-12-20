@@ -24,8 +24,8 @@ Tick the box when the milestone is tried and committed.
 | Doctor report | expo-print + expo-sharing | Makes a PDF and opens the share menu |
 | Backup file | expo-file-system, expo-document-picker, @noble ciphers and hashes | Password-encrypted file she saves herself |
 | Rule tests | Jest (jest-expo) | Checks prediction, make-up days and health limits |
-| AI helper server | Small Node.js function on Vercel | Holds the OpenRouter key and calls Claude Haiku 5.5 |
-| AI | OpenRouter, Claude Haiku 5.5, web search | Answers general questions with sources |
+| AI helper server | Small Node.js function on Vercel | Holds the OpenRouter key and calls free models (owner's choice) |
+| AI | OpenRouter free models, fixed list of trusted sources | Answers general questions with sources |
 | Store builds | EAS Build (cloud) | Builds the iPhone and Android apps without a Mac |
 
 ### Folder layout (one repo)
@@ -188,7 +188,7 @@ woman b/
   - Tested on the iPhone: agreement first, danger message, fake answer with source and warning line, 20 a day count, offline message, delete history with warning. Daily count lives in app_setting (ai_day, ai_count), so deleting history does not reset it. Only the question and the language are sent.
 
 - [ ] **M19. Real AI helper** (ask the owner first)
-  - Server function on Vercel, OpenRouter with Claude Haiku 5.5, web search, Zero Data Retention, monthly spending limit on the key.
+  - Server function on Vercel (`api/ask.ts`, logic in `server/`), OpenRouter free models (owner's choice, 2026-12-20), trusted source list (`server/sources.ts`) instead of paid web search, Zero Data Retention. Costs nothing.
   - **Try it:** ask in Arabic "متى أراجع الطبيبة بسبب ألم الدورة؟". The answer is in Arabic, has source links and the warning line. The server keeps no question.
   - **Commit:** `Connect AI helper to OpenRouter`
 

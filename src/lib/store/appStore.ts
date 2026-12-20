@@ -120,7 +120,7 @@ export type ReminderResult = { saved: boolean; problems: ReminderProblem[] };
 export type AskResult =
   | { status: 'answered' }
   | { status: 'problem'; problem: QuestionProblem }
-  | { status: 'notAgreed' | 'limit' | 'offline' | 'failed' | 'saveFailed' };
+  | { status: 'notAgreed' | 'limit' | 'offline' | 'busy' | 'failed' | 'saveFailed' };
 
 const noAiService: AiService = { ask: async () => { throw new AiError('failed'); } };
 
@@ -389,7 +389,7 @@ export function createAppStore({ openDb, now = systemClock, ai = noAiService }: 
         try {
           reply = await ai.ask({ question: text, language });
         } catch (error) {
-          return { status: error instanceof AiError && error.reason === 'offline' ? 'offline' : 'failed' };
+          return { status: error instanceof AiError ? error.reason : 'failed' };
         }
         const usage = afterQuestion(get().aiUsage, today);
         const saved = await save(async (db) => {

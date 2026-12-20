@@ -578,7 +578,7 @@
     },
     "leaves": {
       "title": "What leaves the phone?",
-      "body": "Your health record never leaves the phone, and we have no copy of it. The only exception is the AI helper: if you use it, only the question you type is sent to the AI service (OpenRouter) and a search engine, after you agree, without your name or record. We do not keep questions or answers."
+      "body": "Your health record never leaves the phone, and we have no copy of it. The only exception is the AI helper: if you use it, only the question you type is sent to the AI service (OpenRouter), after you agree, without your name or record. We ask that it goes only to companies that neither keep it nor train on it, and we do not keep questions or answers."
     },
     "noTracking": {
       "title": "No account, no ads, no tracking",
@@ -642,8 +642,8 @@
     "agree": {
       "title": "Before you ask",
       "sent": "Your question leaves your phone. Only the text you type is sent. Nothing from your log or dates is sent unless you type it yourself.",
-      "where": "The question goes to the AI service OpenRouter, and to an internet search engine to find sources.",
-      "notKept": "We ask OpenRouter not to keep your question, but this does not cover the internet search step. Our server does not save questions or answers.",
+      "where": "The question goes to the AI service OpenRouter, which passes it to a free AI model. Sources come from a fixed list of trusted websites, so the question goes to no search engine.",
+      "notKept": "We ask OpenRouter to send your question only to companies that neither keep it nor train on it. Our server does not save questions or answers.",
       "record": "Questions and answers are kept on your phone only, and you can delete them at any time.",
       "notDoctor": "Answers are general information from AI and may be wrong. They are not a doctor's opinion or a fatwa, and they do not diagnose or prescribe medicine.",
       "danger": "In danger, such as very heavy bleeding, strong pain, fainting or fever: do not wait for an answer. Call emergency services (112) or go to a hospital now.",
@@ -666,7 +666,8 @@
       "limit": "You reached today's limit ({{count}} questions). You can ask again tomorrow.",
       "offline": "The helper needs an internet connection. Connect, then try again. The rest of the app works without internet.",
       "failed": "Could not get an answer now. Please try again in a little while.",
-      "saveFailed": "The answer came, but could not be saved. Please try again."
+      "saveFailed": "The answer came, but could not be saved. Please try again.",
+      "busy": "The helper is busy today because of many questions from all users. Please try again tomorrow. This question was not counted."
     },
     "empty": "You have not asked any questions yet.",
     "sources": "Sources",

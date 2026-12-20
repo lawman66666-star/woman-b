@@ -1,8 +1,11 @@
 import * as Network from 'expo-network';
 
-import { AiError, type AiReply, type AiRequest, type AiService } from './aiTypes';
+import { AiError, type AiReply, type AiService } from './aiTypes';
 
 export { AiError, type AiReply, type AiRequest, type AiService } from './aiTypes';
+
+// The helper's server on Vercel. It holds the OpenRouter key; the phone never does.
+const helperUrl = 'https://woman-b.vercel.app/api/ask';
 
 async function online(): Promise<boolean> {
   try {
@@ -13,23 +16,40 @@ async function online(): Promise<boolean> {
   }
 }
 
-// A stand-in until the real helper is connected (M19). Nothing leaves the phone.
-const fakeAnswers: Record<AiRequest['language'], AiReply> = {
-  ar: {
-    answer:
-      'هذه إجابة تجريبية. المساعد الحقيقي لم يُربط بعد، وسيجيب عن سؤالك بلغتك مع مصادر يمكنك فتحها.',
-    sources: [{ title: 'منظمة الصحة العالمية', url: 'https://www.who.int/ar' }],
-  },
-  en: {
-    answer: 'This is a test answer. The real helper is not connected yet. It will answer your question in your language, with sources you can open.',
-    sources: [{ title: 'World Health Organization', url: 'https://www.who.int' }],
-  },
+const isReply = (v: unknown): v is AiReply => {
+  const r = v as AiReply;
+  return (
+    !!r &&
+    typeof r.answer === 'string' &&
+    r.answer.length > 0 &&
+    Array.isArray(r.sources) &&
+    r.sources.every((s) => typeof s?.title === 'string' && typeof s?.url === 'string' && s.url.startsWith('https://'))
+  );
 };
 
-export const fakeAiService: AiService = {
+// Sends only {question, language}. Nothing from her record.
+export const aiHelperService: AiService = {
   async ask(request) {
     if (!(await online())) throw new AiError('offline');
-    await new Promise((resolve) => setTimeout(resolve, 600)); // feels like a real wait
-    return fakeAnswers[request.language];
+    let res: Response;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 60_000); // AbortSignal.timeout is not on every phone
+    try {
+      res = await fetch(helperUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: request.question, language: request.language }),
+        signal: controller.signal,
+      });
+    } catch {
+      throw new AiError((await online()) ? 'failed' : 'offline');
+    } finally {
+      clearTimeout(timer);
+    }
+    if (res.status === 429) throw new AiError('busy');
+    if (!res.ok) throw new AiError('failed');
+    const data: unknown = await res.json().catch(() => null);
+    if (!isReply(data)) throw new AiError('failed');
+    return data;
   },
 };

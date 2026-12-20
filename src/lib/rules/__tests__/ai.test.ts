@@ -9,8 +9,8 @@ describe('AI helper rules', () => {
 
   it('needs the current agreement', () => {
     expect(hasAgreed(null)).toBe(false);
-    expect(hasAgreed({ agreedAt: '2026-12-20T10:00:00Z', version: 1 })).toBe(true);
-    expect(hasAgreed({ agreedAt: '2026-12-20T10:00:00Z', version: 0 })).toBe(false);
+    expect(hasAgreed({ agreedAt: '2026-12-20T10:00:00Z', version: 2 })).toBe(true);
+    expect(hasAgreed({ agreedAt: '2026-12-20T10:00:00Z', version: 1 })).toBe(false);
   });
 
   it('allows 20 questions a day, and starts again the next day', () => {
