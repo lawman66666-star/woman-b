@@ -5,6 +5,8 @@ import {
   dailyLogRepository,
   NewerDataError,
   OpenElsewhereError,
+  pauseRepository,
+  type Pause,
   periodRepository,
   type Period,
   profileRepository,
@@ -17,6 +19,7 @@ import {
 import type { Language } from '@/lib/i18n/languages';
 import type { IsoDate } from '@/lib/rules/dates';
 import { checkDailyLog, isEmptyLog, tidyLog, type DailyLog, type DailyLogProblem } from '@/lib/rules/dailyLog';
+import { checkPause, type PauseDates, type PauseProblem } from '@/lib/rules/pause';
 import { checkPeriod, type PeriodDates, type PeriodProblem } from '@/lib/rules/periods';
 import { canUseApp, checkFirstAnswers, type AgeGroup, type FirstAnswers } from '@/lib/rules/onboarding';
 
@@ -32,6 +35,7 @@ export type AppState = {
   settings: AppSettings | null;
   periods: Period[]; // newest first
   dailyLogs: DailyLog[]; // newest first, only days with something logged
+  pauses: Pause[]; // pregnancy pauses, newest first
 
   // Actions: the only way screens change data.
   load: () => Promise<void>;
@@ -45,11 +49,15 @@ export type AppState = {
   // Saving a day with nothing in it clears the day.
   saveDailyLog: (log: DailyLog, today: IsoDate) => Promise<DailyLogResult>;
   clearDailyLog: (date: IsoDate) => Promise<boolean>;
+  startPause: (start: IsoDate, today: IsoDate) => Promise<PauseResult>;
+  endPause: (id: number, end: IsoDate, today: IsoDate) => Promise<PauseResult>;
+  deletePause: (id: number) => Promise<boolean>;
   clearSaveError: () => void;
 };
 
 // problems: dates the rules refuse (nothing saved). saved=false with no problems: the phone could not save.
 export type PeriodResult = { saved: boolean; problems: PeriodProblem[] };
+export type PauseResult = { saved: boolean; problems: PauseProblem[] };
 export type DailyLogResult = { saved: boolean; problems: DailyLogProblem[] };
 
 export type StoreDeps = { openDb: () => Promise<SqlDb>; now?: Clock };
@@ -77,19 +85,21 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
       settings: null,
       periods: [],
       dailyLogs: [],
+      pauses: [],
 
       load: async () => {
         if (get().status === 'loading') return;
         set({ status: 'loading', loadError: null });
         try {
           const db = await openDb();
-          const [profile, settings, periods, dailyLogs] = await Promise.all([
+          const [profile, settings, periods, dailyLogs, pauses] = await Promise.all([
             profileRepository.get(db),
             appSettingsRepository.get(db),
             periodRepository.list(db),
             dailyLogRepository.list(db),
+            pauseRepository.list(db),
           ]);
-          set({ status: 'ready', profile, settings, periods, dailyLogs });
+          set({ status: 'ready', profile, settings, periods, dailyLogs, pauses });
         } catch (error) {
           set({
             status: 'error',
@@ -168,6 +178,36 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
         save(async (db) => {
           await dailyLogRepository.remove(db, date);
           return { dailyLogs: await dailyLogRepository.list(db) };
+        }),
+
+      startPause: async (start, today) => {
+        const dates: PauseDates = { start, end: null };
+        const problems = checkPause(dates, get().pauses, today);
+        if (problems.length > 0) return { saved: false, problems };
+        const saved = await save(async (db) => {
+          await pauseRepository.add(db, dates, now);
+          return { pauses: await pauseRepository.list(db) };
+        });
+        return { saved, problems: [] };
+      },
+
+      endPause: async (id, end, today) => {
+        const pause = get().pauses.find((p) => p.id === id);
+        if (!pause) return { saved: false, problems: ['dateInvalid'] };
+        const dates: PauseDates = { start: pause.start, end };
+        const problems = checkPause(dates, get().pauses, today, id);
+        if (problems.length > 0) return { saved: false, problems };
+        const saved = await save(async (db) => {
+          await pauseRepository.update(db, id, dates, now);
+          return { pauses: await pauseRepository.list(db) };
+        });
+        return { saved, problems: [] };
+      },
+
+      deletePause: (id) =>
+        save(async (db) => {
+          await pauseRepository.remove(db, id);
+          return { pauses: await pauseRepository.list(db) };
         }),
 
       clearSaveError: () => set({ saveError: null }),

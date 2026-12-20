@@ -6,3 +6,4 @@ export { profileRepository, type AgeGroup, type Profile } from './repositories/p
 export type { SqlDb, SqlParam } from './types';
 export { periodRepository, type Period } from './repositories/period';
 export { dailyLogRepository } from './repositories/dailyLog';
+export { pauseRepository, type Pause } from './repositories/pause';

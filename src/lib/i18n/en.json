@@ -19,7 +19,11 @@
     "lateNote": "This happens sometimes, for many reasons. Log it when it starts.",
     "early": "Early estimate: it gets more accurate after you log three periods in a row.",
     "uncertain": "Your cycles change in length, so this estimate is less certain.",
-    "estimateOnly": "This is only an estimate, not a way to prevent pregnancy."
+    "estimateOnly": "This is only an estimate, not a way to prevent pregnancy.",
+    "pausedTitle": "Predictions are paused",
+    "pausedSince": "Since {{date}}. No predictions or late messages until you end the pause.",
+    "endPause": "End the pause",
+    "afterPause": "The pause has ended. We will estimate your next period again after you log your first period."
   },
   "language": {
     "title": "Language",
@@ -110,7 +114,8 @@
     }
   },
   "nav": {
-    "calendar": "Calendar and periods"
+    "calendar": "Calendar and periods",
+    "pause": "Pause predictions during pregnancy"
   },
   "periods": {
     "title": "Periods",
@@ -211,6 +216,30 @@
       "valueInvalid": "One of the choices is not valid. Please choose again.",
       "medicineTooLong": "The medicine name is too long.",
       "notesTooLong": "The notes are too long."
+    }
+  },
+  "pause": {
+    "title": "Pause predictions during pregnancy",
+    "intro": "You can pause period predictions and late messages for a while. Everything you logged stays as it is, and you can end the pause at any time.",
+    "startQuestion": "From which day does the pause start?",
+    "startButton": "Pause predictions from {{date}}",
+    "onSince": "Predictions paused since {{date}}",
+    "onBody": "You can end the pause whenever you like.",
+    "endQuestion": "On which day does the pause end?",
+    "endButton": "End the pause on {{date}}",
+    "afterEnd": "After the pause ends, predictions start again after your first logged period. The pause is not counted as a long cycle.",
+    "past": "Past pauses",
+    "delete": "Delete this pause",
+    "deleteWarning": "This pause will be deleted, and its days will count in predictions as if they were not paused.",
+    "deleteConfirm": "Yes, delete it",
+    "deleteCancel": "Cancel",
+    "problem": {
+      "dateInvalid": "This date is not valid.",
+      "startInFuture": "A pause cannot start on a day that has not come yet.",
+      "endInFuture": "A pause cannot end on a day that has not come yet.",
+      "endBeforeStart": "The end day is before the start day. Choose a later day.",
+      "overlaps": "These dates overlap an earlier pause.",
+      "anotherStillOn": "A pause is on now. End it first."
     }
   }
 }

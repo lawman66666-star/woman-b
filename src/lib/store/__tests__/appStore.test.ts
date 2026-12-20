@@ -194,3 +194,21 @@ describe('periods', () => {
     expect(store.getState().dailyLogs).toEqual([]);
   });
 });
+
+describe('pregnancy pause in the store', () => {
+  it('starts a pause, refuses a second one, and ends it', async () => {
+    const db = await readyDb();
+    const store = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await store.getState().load();
+    expect(await store.getState().startPause('2026-10-01', '2026-12-20')).toEqual({ saved: true, problems: [] });
+    expect(await store.getState().startPause('2026-11-01', '2026-12-20')).toEqual({
+      saved: false,
+      problems: ['anotherStillOn'],
+    });
+    const id = store.getState().pauses[0].id;
+    expect(await store.getState().endPause(id, '2026-12-20', '2026-12-20')).toEqual({ saved: true, problems: [] });
+    expect(store.getState().pauses).toEqual([{ id, start: '2026-10-01', end: '2026-12-20' }]);
+    expect(await store.getState().deletePause(id)).toBe(true);
+    expect(store.getState().pauses).toEqual([]);
+  });
+});

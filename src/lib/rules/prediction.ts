@@ -8,6 +8,7 @@ import {
   minCyclesForHistory,
   predictionCycles,
 } from './limits';
+import { activePause, gapTouchesPause, latestPause, type PauseDates } from './pause';
 import type { PeriodDates } from './periods';
 
 export type PredictionInput = {
@@ -15,6 +16,8 @@ export type PredictionInput = {
   // From the first questions. Either may be null ("I don't know").
   answeredCycleLength: number | null;
   answeredLastPeriodStart: IsoDate | null;
+  // Pregnancy pauses. Missing means none.
+  pauses?: readonly PauseDates[];
   today: IsoDate;
 };
 
@@ -57,11 +60,12 @@ export function periodStarts(
 }
 
 // The last full cycles, oldest first, at most 6.
-export function recentCycles(starts: readonly IsoDate[]): number[] {
+// A gap that touches a pause is not a cycle (PRD: the pause is not a long cycle).
+export function recentCycles(starts: readonly IsoDate[], pauses: readonly PauseDates[] = []): number[] {
   const cycles: number[] = [];
   for (let i = 1; i < starts.length; i++) {
     const days = daysBetween(starts[i - 1], starts[i]);
-    if (isFullCycle(days)) cycles.push(days);
+    if (isFullCycle(days) && !gapTouchesPause(starts[i - 1], starts[i], pauses)) cycles.push(days);
   }
   return cycles.slice(-predictionCycles);
 }
@@ -71,13 +75,38 @@ function standardDeviation(values: readonly number[]): number {
   return Math.sqrt(values.reduce((s, v) => s + (v - mean) ** 2, 0) / values.length);
 }
 
-// The next period as a range of days. Null when we know no period start at all.
+// What the home screen can say about the next period.
+// paused: a pause is on, so no prediction and no late message.
+// afterPause: the pause ended; predictions start again after the first new period.
+export type Forecast =
+  | { kind: 'paused'; since: IsoDate }
+  | { kind: 'afterPause' }
+  | { kind: 'noData' }
+  | { kind: 'ready'; prediction: Prediction };
+
+export function forecast(input: PredictionInput): Forecast {
+  const pauses = input.pauses ?? [];
+  const on = activePause(pauses);
+  if (on) return { kind: 'paused', since: on.start };
+  const starts = periodStarts(input.periods, input.answeredLastPeriodStart, input.today);
+  const last = latestPause(pauses);
+  if (last && (starts.length === 0 || starts[starts.length - 1] <= last.start)) return { kind: 'afterPause' };
+  const prediction = predictNext(input);
+  return prediction ? { kind: 'ready', prediction } : { kind: 'noData' };
+}
+
+// The next period as a range of days. Null when we know no period start at all,
+// while a pause is on, or before the first period after a pause.
 export function predictNext(input: PredictionInput): Prediction | null {
   const { today } = input;
+  const pauses = input.pauses ?? [];
+  if (activePause(pauses)) return null;
   const starts = periodStarts(input.periods, input.answeredLastPeriodStart, today);
   if (starts.length === 0) return null;
   const lastStart = starts[starts.length - 1];
-  const cycles = recentCycles(starts);
+  const last = latestPause(pauses);
+  if (last && lastStart <= last.start) return null;
+  const cycles = recentCycles(starts, pauses);
 
   let basis: Prediction['basis'];
   let cycleLength: number;

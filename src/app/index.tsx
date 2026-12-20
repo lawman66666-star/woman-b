@@ -7,24 +7,27 @@ import { ProblemList } from '@/components/periods/ProblemList';
 import { usePeriodMark } from '@/components/periods/usePeriodMark';
 import { SaveErrorNotice } from '@/components/SaveErrorNotice';
 import { Button, Card, Screen, StateView, Text } from '@/components/ui';
-import { useTranslation } from '@/lib/i18n';
+import { useFormatDate, useTranslation } from '@/lib/i18n';
 import { daysBetween, localToday } from '@/lib/rules/dates';
-import { predictNext } from '@/lib/rules/prediction';
+import { forecast } from '@/lib/rules/prediction';
 import { useAppStore } from '@/lib/store';
 
 // Home: cycle day, next period range, one-tap start or end.
 export default function Home() {
   const { t } = useTranslation();
+  const format = useFormatDate();
   const [today] = useState(localToday);
   const status = useAppStore((s) => s.status);
   const periods = useAppStore((s) => s.periods);
   const profile = useAppStore((s) => s.profile);
+  const pauses = useAppStore((s) => s.pauses);
   const { open, mark, busy, problems, saved } = usePeriodMark(today);
 
-  const prediction = predictNext({
+  const next = forecast({
     periods,
     answeredCycleLength: profile?.cycleLength ?? null,
     answeredLastPeriodStart: profile?.lastPeriodStart ?? null,
+    pauses,
     today,
   });
 
@@ -42,14 +45,24 @@ export default function Home() {
               {t('home.periodDay', { day: daysBetween(open.start, today) + 1 })}
             </Text>
           </Card>
-        ) : prediction ? (
+        ) : next.kind === 'paused' ? (
+          <Card tone="surfaceSoft">
+            <Text variant="heading">{t('home.pausedTitle')}</Text>
+            <Text>{t('home.pausedSince', { date: format(next.since) })}</Text>
+            <Button label={t('home.endPause')} variant="secondary" onPress={() => router.push('/pause')} />
+          </Card>
+        ) : next.kind === 'afterPause' ? (
+          <Card tone="surfaceSoft">
+            <Text>{t('home.afterPause')}</Text>
+          </Card>
+        ) : next.kind === 'ready' ? (
           <>
             <Card tone="surface">
               <Text variant="heading" center>
-                {t('home.cycleDay', { day: prediction.cycleDay })}
+                {t('home.cycleDay', { day: next.prediction.cycleDay })}
               </Text>
             </Card>
-            <PredictionCard prediction={prediction} />
+            <PredictionCard prediction={next.prediction} />
           </>
         ) : (
           <Card tone="surfaceSoft">
@@ -72,6 +85,9 @@ export default function Home() {
           onPress={() => router.push({ pathname: '/log/[date]', params: { date: 'today' } })}
         />
         <Button label={t('nav.calendar')} variant="secondary" onPress={() => router.push('/calendar')} />
+        {next.kind !== 'paused' ? (
+          <Button label={t('nav.pause')} variant="secondary" onPress={() => router.push('/pause')} />
+        ) : null}
       </StateView>
 
       <Text muted center variant="caption">

@@ -114,7 +114,7 @@ woman b/
   - **Try it:** with 1 period the home says "early estimate". With 6 regular periods the range is narrow; with irregular ones it is wider. Tests cover both.
   - **Commit:** `Add cycle prediction and home screen`
 
-- [ ] **M8. Pregnancy pause**
+- [x] **M8. Pregnancy pause**
   - Tables: `pregnancy_pause`
   - **Try it:** start a pause: predictions and late messages stop. End it: the long gap does not count as a cycle.
   - **Commit:** `Add pregnancy pause`

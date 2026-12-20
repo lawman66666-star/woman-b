@@ -70,6 +70,21 @@ export const migrations: Migration[] = [
       );
     `,
   },
+  {
+    version: 5,
+    name: 'pregnancy pause',
+    sql: `
+      CREATE TABLE pregnancy_pause (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        start_date TEXT NOT NULL CHECK (start_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+        end_date TEXT CHECK (end_date IS NULL OR end_date >= start_date),
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      -- Only one pause can be on at a time.
+      CREATE UNIQUE INDEX pause_one_on ON pregnancy_pause ((end_date IS NULL)) WHERE end_date IS NULL;
+    `,
+  },
 ];
 
 export const latestVersion = migrations.reduce((max, m) => Math.max(max, m.version), 0);

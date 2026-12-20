@@ -41,6 +41,7 @@ function Routes() {
         <Stack.Screen name="calendar" />
         <Stack.Screen name="period/[id]" />
         <Stack.Screen name="log/[date]" />
+        <Stack.Screen name="pause" />
       </Stack.Protected>
       <Stack.Protected guard={!onboarded}>
         <Stack.Screen name="(onboarding)" />
