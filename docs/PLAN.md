@@ -194,7 +194,7 @@ woman b/
 
 ### Phase G — Launch
 
-- [ ] **M20. Final checks**
+- [x] **M20. Final checks**
   - Screen reader labels, tablets, both languages, every text checked. Health limits and make-up rules checked again against sources. Privacy policy and terms reviewed by the owner.
   - **Try it:** use the whole app in English on a tablet, then in Arabic on a small phone, with large text.
   - **Commit:** `Final checks before launch`
