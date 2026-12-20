@@ -1,0 +1,21 @@
+{
+  "app": {
+    "name": "Woman B",
+    "localName": "ومن بي"
+  },
+  "home": {
+    "tagline": "Your private companion for tracking your period",
+    "privacy": "All your data stays on your phone only.",
+    "expected": "Expected days",
+    "symptoms": "Symptoms and mood",
+    "makeupDone": "Make-up day done",
+    "tryButton": "Try the button ({{count}})",
+    "reset": "Reset the count",
+    "disabled": "Disabled button"
+  },
+  "language": {
+    "title": "Language",
+    "ar": "العربية",
+    "en": "English"
+  }
+}

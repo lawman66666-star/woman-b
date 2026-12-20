@@ -4,6 +4,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { LanguageProvider } from '@/lib/i18n';
 import { colors, fontFiles } from '@/lib/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -19,9 +20,9 @@ export default function RootLayout() {
   if (!loaded && !error) return null;
 
   return (
-    <>
+    <LanguageProvider>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }} />
-    </>
+    </LanguageProvider>
   );
 }

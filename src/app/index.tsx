@@ -1,38 +1,45 @@
 import { useState } from 'react';
 
-import { Button, Card, Screen, Text } from '@/components/ui';
+import { LanguageSwitch } from '@/components/LanguageSwitch';
+import { Button, Card, Grid, Screen, Text } from '@/components/ui';
+import { useTranslation } from '@/lib/i18n';
 
-// Temporary welcome screen for M1. Words move to lib/i18n in M2.
+// Temporary home screen for the first milestones. The real home comes in M7.
 export default function Home() {
+  const { t } = useTranslation();
   const [taps, setTaps] = useState(0);
 
   return (
     <Screen>
+      <LanguageSwitch />
+
       <Text variant="title" center>
-        Woman B
+        {t('app.name')}
       </Text>
       <Text variant="heading" center>
-        ومن بي
+        {t('app.localName')}
       </Text>
 
       <Card>
-        <Text variant="heading">رفيقتك الخاصة لمتابعة الدورة الشهرية</Text>
-        <Text muted>كل بياناتك تبقى على هاتفك فقط.</Text>
+        <Text variant="heading">{t('home.tagline')}</Text>
+        <Text muted>{t('home.privacy')}</Text>
       </Card>
 
-      <Card tone="surfaceSoft">
-        <Text>الأيام المتوقعة</Text>
-      </Card>
-      <Card tone="accent">
-        <Text>الأعراض والمزاج</Text>
-      </Card>
-      <Card tone="success">
-        <Text>تم القضاء</Text>
-      </Card>
+      <Grid>
+        <Card tone="surfaceSoft">
+          <Text>{t('home.expected')}</Text>
+        </Card>
+        <Card tone="accent">
+          <Text>{t('home.symptoms')}</Text>
+        </Card>
+        <Card tone="success">
+          <Text>{t('home.makeupDone')}</Text>
+        </Card>
+      </Grid>
 
-      <Button label={`جرّبي الزر (${taps})`} onPress={() => setTaps((n) => n + 1)} />
-      <Button label="زر ثانوي" variant="secondary" onPress={() => setTaps(0)} />
-      <Button label="زر معطّل" disabled onPress={() => {}} />
+      <Button label={t('home.tryButton', { count: taps })} onPress={() => setTaps((n) => n + 1)} />
+      <Button label={t('home.reset')} variant="secondary" onPress={() => setTaps(0)} />
+      <Button label={t('home.disabled')} disabled onPress={() => {}} />
     </Screen>
   );
 }

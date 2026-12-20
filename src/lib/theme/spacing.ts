@@ -15,7 +15,7 @@ export const radius = {
 } as const;
 
 // Content never grows wider than this on tablets and the web.
-export const maxContentWidth = 560;
+export const maxContentWidth = 720;
 
 // Smallest comfortable size for anything she taps.
 export const minTouchSize = 48;

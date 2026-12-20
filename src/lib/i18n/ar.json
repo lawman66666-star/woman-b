@@ -1,0 +1,21 @@
+{
+  "app": {
+    "name": "Woman B",
+    "localName": "ومن بي"
+  },
+  "home": {
+    "tagline": "رفيقتك الخاصة لمتابعة الدورة الشهرية",
+    "privacy": "كل بياناتك تبقى على هاتفك فقط.",
+    "expected": "الأيام المتوقعة",
+    "symptoms": "الأعراض والمزاج",
+    "makeupDone": "تم القضاء",
+    "tryButton": "جرّبي الزر ({{count}})",
+    "reset": "إعادة العدّ",
+    "disabled": "زر معطّل"
+  },
+  "language": {
+    "title": "اللغة",
+    "ar": "العربية",
+    "en": "English"
+  }
+}

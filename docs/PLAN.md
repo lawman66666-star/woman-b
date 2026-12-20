@@ -78,7 +78,7 @@ woman b/
   - **Try it:** open the app in Expo Go on your phone. A cream screen shows "Woman B" and a pink card. Run the tests: one sample test passes.
   - **Commit:** `Set up Expo app with theme and base components`
 
-- [ ] **M2. Languages and direction**
+- [x] **M2. Languages and direction**
   - Arabic and English texts, language choice, right-to-left switch.
   - Responsive helpers for phone and tablet sizes.
   - **Try it:** switch to English and back. The layout flips, nothing is cut off, also with the largest system text.
