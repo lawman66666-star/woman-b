@@ -110,13 +110,14 @@ function ReminderCard({ setting: s }: { setting: ReminderSetting }) {
         <Button label={t('reminders.pickTime')} variant="secondary" onPress={() => setEdited(reminderDailyDefaultTime)} />
       ) : (
         <>
-          <Text>{t('reminders.time', { time: `${String(time.hour).padStart(2, '0')}:${String(time.minute).padStart(2, '0')}` })}</Text>
+          <Text>{t('reminders.time', { time: clock(time.hour, time.minute, t) })}</Text>
           <Stepper
             value={time.hour}
             min={0}
             max={23}
             onChange={(hour) => setEdited({ ...time, hour })}
             unit={t('reminders.hourUnit')}
+            display={clock(time.hour, null, t)}
             label={t('reminders.hour')}
             decreaseLabel={t('reminders.hourDown')}
             increaseLabel={t('reminders.hourUp')}
@@ -143,4 +144,12 @@ function ReminderCard({ setting: s }: { setting: ReminderSetting }) {
       {problem ? <Text>{t(`reminders.problem.${problem}`)}</Text> : saved ? <Text muted>{t('reminders.saved')}</Text> : null}
     </Card>
   );
+}
+
+// 12-hour time with a clear part of the day, e.g. "9:05 مساءً". Hour alone when minute is null.
+function clock(hour: number, minute: number | null, t: (key: string) => string): string {
+  const h = hour % 12 === 0 ? 12 : hour % 12;
+  const part = hour === 0 ? 'midnight' : hour < 12 ? 'am' : hour === 12 ? 'noon' : 'pm';
+  const time = minute === null ? String(h) : `${h}:${String(minute).padStart(2, '0')}`;
+  return `${time} ${t(`reminders.dayPart.${part}`)}`;
 }

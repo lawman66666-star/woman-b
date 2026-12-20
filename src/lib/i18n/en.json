@@ -408,6 +408,12 @@
     "working": "Reminders work on this phone.",
     "test": "Send a test reminder in 1 minute",
     "test_sent": "A test reminder will arrive in 1 minute. Lock your phone now and wait.",
-    "test_failed": "The phone did not accept the test reminder. Check that notifications are allowed for this app in the phone settings."
+    "test_failed": "The phone did not accept the test reminder. Check that notifications are allowed for this app in the phone settings.",
+    "dayPart": {
+      "midnight": "AM (midnight)",
+      "am": "AM",
+      "noon": "PM (noon)",
+      "pm": "PM"
+    }
   }
 }
