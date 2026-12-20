@@ -13,7 +13,7 @@ Owner fills the items marked **(owner)**.
 | Languages | Arabic (main), English |
 | Privacy policy link | https://woman-b.vercel.app/policy |
 | Terms link | https://woman-b.vercel.app/terms |
-| Support email | **(owner)** a new email made for the app |
+| Support email | lawman6666@hotmail.com (also in the privacy policy and terms) |
 | Developer name shown | **(owner)** personal name or company (PRD question 11) |
 | First countries | Kuwait, then the Gulf (PRD default, question 10) |
 | Icon | `assets/images/icon.png` (1024×1024, made by `scripts/make-icons.mjs`) |

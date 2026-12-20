@@ -600,6 +600,14 @@
       "title": "Girls aged 13 to 17",
       "body": "The app can be used from age 13. The data is handled the same way: it stays on the phone only."
     },
+    "server": {
+      "title": "The AI helper server",
+      "body": "When you send a question to the helper, it passes through our server on Vercel. The server sees your phone's internet address (IP) for a short time, as any website does, and keeps neither the question nor the answer."
+    },
+    "contact": {
+      "title": "Contact us",
+      "body": "For any question about your privacy or the app, email us at: lawman6666@hotmail.com"
+    },
     "changes": {
       "title": "Changes to this policy",
       "body": "If we change this policy, the new version will show here with its update date."
@@ -631,6 +639,14 @@
     "asIs": {
       "title": "The app as it is",
       "body": "We work to keep the app correct, but it is provided as it is, without a promise that it has no mistakes. We are not responsible for a decision based on it alone, as far as the law allows."
+    },
+    "law": {
+      "title": "Governing law",
+      "body": "These terms are governed by the laws of the State of Kuwait."
+    },
+    "contact": {
+      "title": "Contact us",
+      "body": "For any question about these terms, email us at: lawman6666@hotmail.com"
     },
     "changes": {
       "title": "Changes to these terms",
