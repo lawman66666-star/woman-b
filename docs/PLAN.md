@@ -145,7 +145,7 @@ woman b/
   - Tables: `reminder_setting`
   - **Try it:** set the daily reminder for 2 minutes from now and lock the phone. It arrives with the clear text.
   - **Commit:** `Add local reminders`
-  - Added on the owner's request: a test reminder button, and "Delete all periods" (with a warning) on the calendar screen. The monthly backup reminder comes with M15.
+  - Added on the owner's request: a test reminder button, and "Delete all periods" (with a warning) on the calendar screen. The monthly backup reminder comes with M16.
 
 - [ ] **M13. Doctor report**
   - PDF for 3, 6 or 12 months, preview, warning before sharing.
