@@ -13,10 +13,15 @@
         "CFBundleLocalizations": [
           "ar",
           "en"
-        ]
-      }
+        ],
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "bundleIdentifier": "com.womanb.app",
+      "buildNumber": "1"
     },
     "android": {
+      "package": "com.womanb.app",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#F8D7E0",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -37,7 +42,7 @@
         {
           "backgroundColor": "#FFF8F0",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 120
         }
       ],
       "expo-font",
