@@ -269,6 +269,7 @@ describe('reminders in the store', () => {
       ['periodSoon', true],
       ['makeupLeft', true],
       ['dailyLog', false],
+      ['backup', true], // PRD: monthly backup reminder is on
     ]);
     expect(store.getState().settings?.reminderNoticeSeen).toBe(false);
 
@@ -301,5 +302,42 @@ describe('delete all periods', () => {
     expect(reopened.getState().periods).toEqual([]);
     expect(reopened.getState().profile?.lastPeriodStart).toBeNull();
     expect(reopened.getState().dailyLogs).toHaveLength(1);
+  });
+});
+
+describe('backup and restore', () => {
+  it('save a backup, delete all periods, restore: everything is back', async () => {
+    const db = await readyDb();
+    const store = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await store.getState().load();
+    await store.getState().addPeriod({ start: '2026-01-01', end: '2026-01-05' }, '2026-03-01');
+    await store.getState().saveDailyLog({ date: '2026-01-02', bleeding: 'heavy', pain: null, symptoms: ['cramps'], mood: null, medicine: '', notes: 'n' }, '2026-03-01');
+    await store.getState().setLockEnabled(true);
+    const before = { periods: store.getState().periods, logs: store.getState().dailyLogs, profile: store.getState().profile };
+
+    const payload = await store.getState().backupPayload();
+    expect(payload.tables.app_setting).toBeUndefined(); // the lock belongs to this phone
+    await store.getState().deleteAllPeriods();
+    expect(store.getState().periods).toEqual([]);
+
+    expect(await store.getState().restoreBackup(payload)).toBe(true);
+    expect(store.getState().periods).toEqual(before.periods);
+    expect(store.getState().dailyLogs).toEqual(before.logs);
+    expect(store.getState().profile).toEqual(before.profile);
+    expect(store.getState().settings?.lockEnabled).toBe(true); // not replaced
+  });
+
+  it('a broken backup changes nothing', async () => {
+    const db = await readyDb();
+    const store = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await store.getState().load();
+    await store.getState().addPeriod({ start: '2026-01-01', end: '2026-01-05' }, '2026-03-01');
+    const payload = await store.getState().backupPayload();
+    const broken = { ...payload, tables: { ...payload.tables, period: [{ id: 1, start_date: 'not a date' }] } };
+    expect(await store.getState().restoreBackup(broken)).toBe(false);
+    const reopened = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await reopened.getState().load();
+    expect(reopened.getState().periods).toHaveLength(1);
+    await expect(store.getState().restoreBackup({ ...payload, dataVersion: 999 })).rejects.toThrow();
   });
 });

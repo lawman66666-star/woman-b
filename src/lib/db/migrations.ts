@@ -143,6 +143,24 @@ export const migrations: Migration[] = [
       ALTER TABLE app_setting ADD COLUMN reminder_notice_seen INTEGER NOT NULL DEFAULT 0 CHECK (reminder_notice_seen IN (0, 1));
     `,
   },
+  {
+    version: 9,
+    name: 'backup reminder',
+    sql: `
+      -- Adds the monthly backup reminder. SQLite cannot change a CHECK, so the table is rebuilt.
+      CREATE TABLE reminder_setting_new (
+        kind TEXT PRIMARY KEY CHECK (kind IN ('periodLate', 'periodSoon', 'makeupLeft', 'dailyLog', 'backup')),
+        enabled INTEGER NOT NULL CHECK (enabled IN (0, 1)),
+        hour INTEGER CHECK (hour IS NULL OR hour BETWEEN 0 AND 23),
+        minute INTEGER NOT NULL DEFAULT 0 CHECK (minute BETWEEN 0 AND 59),
+        CHECK (enabled = 0 OR hour IS NOT NULL)
+      );
+      INSERT INTO reminder_setting_new (kind, enabled, hour, minute) SELECT kind, enabled, hour, minute FROM reminder_setting;
+      DROP TABLE reminder_setting;
+      ALTER TABLE reminder_setting_new RENAME TO reminder_setting;
+      INSERT INTO reminder_setting (kind, enabled, hour, minute) VALUES ('backup', 1, 9, 0);
+    `,
+  },
 ];
 
 export const latestVersion = migrations.reduce((max, m) => Math.max(max, m.version), 0);

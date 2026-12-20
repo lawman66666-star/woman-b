@@ -90,3 +90,9 @@ export const lockWrongTries = 5; // wrong codes before a wait
 export const lockWaitSeconds = [30, 60, 300, 900]; // each wait is longer, up to 15 minutes
 export const lockAfterBackgroundMs = 60_000; // locks again after 1 minute away
 export const lockHashRounds = 1000; // the code is hashed many times, never stored as plain text
+
+// Backup file (PRD "Privacy and safety"). The password is separate from the lock code.
+export const backupPasswordLength = { min: 8, max: 64 };
+export const backupKdfRounds = 100_000; // slows down anyone guessing the password
+export const backupReminderDays = 30; // monthly reminder after the last backup
+export const backupFirstReminderDays = 7; // first reminder, counted from the first open

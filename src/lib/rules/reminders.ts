@@ -10,8 +10,7 @@ import type { Forecast } from './prediction';
 import type { RamadanDates } from './ramadanDates';
 
 // In order of importance: when a day has more than 2, the first ones win.
-// The monthly backup reminder comes with the backup milestone.
-export const reminderKinds = ['periodLate', 'periodSoon', 'makeupLeft', 'dailyLog'] as const;
+export const reminderKinds = ['periodLate', 'periodSoon', 'makeupLeft', 'dailyLog', 'backup'] as const;
 export type ReminderKind = (typeof reminderKinds)[number];
 
 // hour is null for the daily reminder until she picks a time.
@@ -25,9 +24,10 @@ export type ReminderInput = {
   ramadan: readonly RamadanDates[];
   today: IsoDate;
   nowMinutes: number; // minutes since midnight, so a time already passed today is skipped
+  backupDue?: IsoDate | null; // from backupDueDate; a missed day moves to the next possible time
 };
 
-export function planReminders({ settings, forecast, makeupLeft, ramadan, today, nowMinutes }: ReminderInput): PlannedReminder[] {
+export function planReminders({ settings, forecast, makeupLeft, ramadan, today, nowMinutes, backupDue = null }: ReminderInput): PlannedReminder[] {
   const planned: PlannedReminder[] = [];
   const last = addDays(today, reminderPlanDays - 1);
   const add = (s: ReminderSetting, date: IsoDate) => {
@@ -47,6 +47,11 @@ export function planReminders({ settings, forecast, makeupLeft, ramadan, today, 
     if (s.kind === 'makeupLeft' && makeupLeft > 0) {
       const next = ramadan.find((r) => r.start > today);
       if (next) add(s, addDays(next.start, -reminderMakeupDaysBefore));
+    }
+    if (s.kind === 'backup' && backupDue !== null && s.hour !== null) {
+      let date = backupDue < today ? today : backupDue;
+      if (date === today && s.hour * 60 + s.minute <= nowMinutes) date = addDays(today, 1);
+      add(s, date);
     }
     if (s.kind === 'dailyLog') {
       for (let i = 0; i < reminderPlanDays; i++) add(s, addDays(today, i));

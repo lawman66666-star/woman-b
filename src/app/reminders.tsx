@@ -80,7 +80,6 @@ export default function RemindersScreen() {
           <ReminderCard key={s.kind} setting={s} />
         ))}
         <SaveErrorNotice />
-        <Text muted>{t('reminders.backupLater')}</Text>
       </StateView>
     </Screen>
   );

@@ -16,6 +16,13 @@ const base: ReminderInput = {
 };
 
 describe('planReminders', () => {
+  it('backup: on the due day, or the next possible time if missed', () => {
+    const settings = [on('backup')];
+    expect(planReminders({ ...base, settings, backupDue: '2026-12-27' })).toEqual([{ kind: 'backup', date: '2026-12-27', hour: 9, minute: 0 }]);
+    expect(planReminders({ ...base, settings, backupDue: '2026-11-01' })).toEqual([{ kind: 'backup', date: '2026-12-21', hour: 9, minute: 0 }]);
+    expect(planReminders({ ...base, settings, backupDue: null })).toEqual([]);
+  });
+
   it('period soon: 2 days before the range starts', () => {
     expect(planReminders({ ...base, settings: [on('periodSoon')], forecast: ready({}) })).toEqual([
       { kind: 'periodSoon', date: '2027-01-06', hour: 9, minute: 0 },

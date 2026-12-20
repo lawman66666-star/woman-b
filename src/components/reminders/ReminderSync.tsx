@@ -6,6 +6,7 @@ import { localToday, parseIsoDate } from '@/lib/rules/dates';
 import { makeupSummary, totals } from '@/lib/rules/makeup';
 import { forecast } from '@/lib/rules/prediction';
 import { ramadanDates } from '@/lib/rules/ramadanDates';
+import { backupDueDate } from '@/lib/rules/backupFile';
 import { planReminders } from '@/lib/rules/reminders';
 import { reminderPermission, remindersSupported, replaceReminders } from '@/lib/services/notifications';
 import { useAppStore } from '@/lib/store';
@@ -23,6 +24,7 @@ export function ReminderSync() {
   const profile = useAppStore((s) => s.profile);
   const years = useAppStore((s) => s.ramadanYears);
   const makeupDays = useAppStore((s) => s.makeupDays);
+  const lastBackup = useAppStore((s) => s.settings?.lastBackupDate ?? null);
 
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => {
@@ -51,6 +53,7 @@ export function ReminderSync() {
       ramadan: ramadanDates,
       today,
       nowMinutes: now.getHours() * 60 + now.getMinutes(),
+      backupDue: backupDueDate(lastBackup, profile?.onboardedAt ? localToday(new Date(profile.onboardedAt)) : null),
     });
     key = JSON.stringify(
       plan.map((p) => {

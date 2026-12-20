@@ -2,6 +2,8 @@ import { createStore } from 'zustand/vanilla';
 
 import {
   adviceRepository,
+  backupRepository,
+  latestVersion,
   reminderRepository,
   appSettingsRepository,
   dailyLogRepository,
@@ -21,6 +23,7 @@ import {
 } from '@/lib/db';
 import type { Language } from '@/lib/i18n/languages';
 import type { AdviceId, AdviceShown } from '@/lib/rules/advice';
+import { BackupError, type BackupPayload } from '@/lib/rules/backupFile';
 import type { IsoDate } from '@/lib/rules/dates';
 import { checkReminderSetting, type ReminderKind, type ReminderProblem, type ReminderSetting } from '@/lib/rules/reminders';
 import { checkDailyLog, isEmptyLog, tidyLog, type DailyLog, type DailyLogProblem } from '@/lib/rules/dailyLog';
@@ -84,6 +87,11 @@ export type AppState = {
   saveReminderSetting: (kind: ReminderKind, change: Partial<Omit<ReminderSetting, 'kind'>>) => Promise<ReminderResult>;
   // She has read that reminder text shows on a locked phone.
   markReminderNoticeSeen: () => Promise<boolean>;
+  // Her whole record, for a backup file. Changes nothing.
+  backupPayload: () => Promise<BackupPayload>;
+  markBackupSaved: (today: IsoDate) => Promise<boolean>;
+  // Replaces her record with a backup, all or nothing. Throws BackupError('newer') for a newer app's file.
+  restoreBackup: (payload: BackupPayload) => Promise<boolean>;
   clearSaveError: () => void;
 };
 
@@ -112,6 +120,21 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
       }
     }
 
+    async function readAll(db: SqlDb) {
+      const [profile, settings, periods, dailyLogs, pauses, ramadanYears, makeupDays, adviceShown, reminderSettings] = await Promise.all([
+        profileRepository.get(db),
+        appSettingsRepository.get(db),
+        periodRepository.list(db),
+        dailyLogRepository.list(db),
+        pauseRepository.list(db),
+        makeupRepository.listYears(db),
+        makeupRepository.listDays(db),
+        adviceRepository.list(db),
+        reminderRepository.list(db),
+      ]);
+      return { profile, settings, periods, dailyLogs, pauses, ramadanYears, makeupDays, adviceShown, reminderSettings };
+    }
+
     return {
       status: 'idle',
       loadError: null,
@@ -130,19 +153,7 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
         if (get().status === 'loading') return;
         set({ status: 'loading', loadError: null });
         try {
-          const db = await openDb();
-          const [profile, settings, periods, dailyLogs, pauses, ramadanYears, makeupDays, adviceShown, reminderSettings] = await Promise.all([
-            profileRepository.get(db),
-            appSettingsRepository.get(db),
-            periodRepository.list(db),
-            dailyLogRepository.list(db),
-            pauseRepository.list(db),
-            makeupRepository.listYears(db),
-            makeupRepository.listDays(db),
-            adviceRepository.list(db),
-            reminderRepository.list(db),
-          ]);
-          set({ status: 'ready', profile, settings, periods, dailyLogs, pauses, ramadanYears, makeupDays, adviceShown, reminderSettings });
+          set({ status: 'ready', ...(await readAll(await openDb())) });
         } catch (error) {
           set({
             status: 'error',
@@ -312,6 +323,22 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
 
       markReminderNoticeSeen: () =>
         save(async (db) => ({ settings: await appSettingsRepository.update(db, { reminderNoticeSeen: true }, now) })),
+
+      backupPayload: async () => {
+        const db = await openDb();
+        return { dataVersion: latestVersion, createdAt: now(), tables: await backupRepository.exportAll(db) };
+      },
+
+      markBackupSaved: (today) =>
+        save(async (db) => ({ settings: await appSettingsRepository.update(db, { lastBackupDate: today }, now) })),
+
+      restoreBackup: async (payload) => {
+        if (payload.dataVersion > latestVersion) throw new BackupError('newer');
+        return save(async (db) => {
+          await backupRepository.replaceAll(db, payload.tables);
+          return readAll(db);
+        });
+      },
 
       clearSaveError: () => set({ saveError: null }),
     };

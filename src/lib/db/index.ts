@@ -10,3 +10,4 @@ export { pauseRepository, type Pause } from './repositories/pause';
 export { makeupRepository } from './repositories/makeup';
 export { adviceRepository } from './repositories/advice';
 export { reminderRepository } from './repositories/reminder';
+export { backupRepository } from './repositories/backup';

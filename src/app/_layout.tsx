@@ -58,6 +58,7 @@ function Routes() {
           <Stack.Screen name="reminders" />
           <Stack.Screen name="report" />
           <Stack.Screen name="lock" />
+          <Stack.Screen name="backup" />
         </Stack.Protected>
         <Stack.Protected guard={!onboarded}>
           <Stack.Screen name="(onboarding)" />

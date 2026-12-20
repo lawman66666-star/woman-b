@@ -120,7 +120,8 @@
     "makeup": "Ramadan make-up days",
     "reminders": "Reminders",
     "report": "Report for your doctor",
-    "lock": "App lock"
+    "lock": "App lock",
+    "backup": "Backup"
   },
   "periods": {
     "title": "Periods",
@@ -364,7 +365,6 @@
     "minuteUp": "Minutes later",
     "saveTime": "Save the time",
     "saved": "Saved.",
-    "backupLater": "The monthly backup reminder comes with the backup feature.",
     "problem": {
       "timeNeeded": "Pick a time first, then the reminder can work.",
       "timeInvalid": "This time is not valid."
@@ -385,6 +385,10 @@
       "dailyLog": {
         "name": "Daily log",
         "when": "Every day at the time you pick."
+      },
+      "backup": {
+        "name": "Backup",
+        "when": "Every month after your last backup."
       }
     },
     "notify": {
@@ -405,6 +409,10 @@
       "dailyLog": {
         "title": "Woman B",
         "body": "Log how you feel today."
+      },
+      "backup": {
+        "title": "Woman B",
+        "body": "Time to save a new backup of your data."
       }
     },
     "working": "Reminders work on this phone.",
@@ -495,6 +503,45 @@
       "on": "The lock is on.",
       "changed": "The new code is saved.",
       "off": "The lock is off."
+    }
+  },
+  "backup": {
+    "title": "Backup",
+    "intro": "Your data is kept only on this phone. If the phone is lost or the app is deleted, only a backup file you keep can bring it back. The file is locked with a password you choose.",
+    "phoneOnly": "Backup works in the phone app only.",
+    "saveTitle": "Save a backup",
+    "last": "Last backup: {{date}}",
+    "never": "You have not saved a backup yet.",
+    "passwordHint": "Choose a password of {{min}} to {{max}} characters, different from your lock code. Nobody can recover it if you forget it, not even us, so write it down somewhere safe.",
+    "password": "Backup password",
+    "confirm": "Type the password again",
+    "save": "Make the file and save it",
+    "saveResult": {
+      "tooShort": "The password is too short: at least {{min}} characters.",
+      "tooLong": "The password is too long: at most {{max}} characters.",
+      "mismatch": "The two passwords are different.",
+      "saved": "The file is ready. Save it from the share menu to Files or another safe place.",
+      "failed": "Could not make or share the file. Please try again."
+    },
+    "restoreTitle": "Restore from a backup",
+    "restoreHint": "Choose the backup file, then type its password.",
+    "pick": "Choose the file",
+    "pickAgain": "Choose another file",
+    "picked": "File chosen. Type its password.",
+    "open": "Open the file",
+    "warnTitle": "Replace your data?",
+    "warnBody": "All your current data in the app will be replaced with the backup saved on {{date}}. Anything you logged after that day will be deleted, and this cannot be undone.",
+    "warnKept": "Your app lock and its code stay as they are.",
+    "warnOk": "Yes, replace my data",
+    "cancel": "Cancel",
+    "restoreResult": {
+      "noPassword": "Type the password first.",
+      "notBackup": "This file is not a Woman B backup.",
+      "wrongPassword": "The password is wrong, or the file was changed. Nothing in your data changed.",
+      "newer": "This file is from a newer version of the app. Update the app first. Nothing changed.",
+      "damaged": "The file is damaged. Nothing in your data changed.",
+      "restored": "Your data is restored from the backup.",
+      "failed": "Could not restore. Nothing in your data changed."
     }
   }
 }
