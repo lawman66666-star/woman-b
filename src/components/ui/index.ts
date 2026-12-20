@@ -1,6 +1,7 @@
 export { Button } from './Button';
 export { Card } from './Card';
 export { Checkbox } from './Checkbox';
+export { ChipGroup } from './ChipGroup';
 export { Grid } from './Grid';
 export { MonthCalendar } from './MonthCalendar';
 export { OptionList } from './OptionList';
@@ -9,3 +10,4 @@ export { SegmentedControl } from './SegmentedControl';
 export { StateView } from './StateView';
 export { Stepper } from './Stepper';
 export { Text, type TextProps } from './Text';
+export { TextField } from './TextField';

@@ -15,11 +15,23 @@ type MonthCalendarProps = {
   disabled?: boolean;
   isMarked?: (date: IsoDate) => boolean; // e.g. period days, shown filled
   markedLabel?: string; // spoken after a marked day, e.g. "period day"
+  hasDot?: (date: IsoDate) => boolean; // e.g. a day with a log, shown with a dot
+  dotLabel?: string;
 };
 
 // A month of days to pick one date. Days outside min/max cannot be picked.
 // Weeks start on Sunday; the row order follows the reading direction.
-export function MonthCalendar({ selected, onSelect, minDate, maxDate, disabled, isMarked, markedLabel }: MonthCalendarProps) {
+export function MonthCalendar({
+  selected,
+  onSelect,
+  minDate,
+  maxDate,
+  disabled,
+  isMarked,
+  markedLabel,
+  hasDot,
+  dotLabel,
+}: MonthCalendarProps) {
   const { t } = useTranslation();
   const { isRTL } = useLanguage();
   const start = parseIsoDate(selected ?? maxDate)!;
@@ -72,12 +84,13 @@ export function MonthCalendar({ selected, onSelect, minDate, maxDate, disabled, 
             const off = disabled || date < minDate || date > maxDate;
             const isSelected = date === selected;
             const marked = isMarked?.(date) ?? false;
+            const dot = hasDot?.(date) ?? false;
             const day = Number(date.slice(8));
             return (
               <Pressable
                 key={date}
                 accessibilityRole="button"
-                accessibilityLabel={`${day} ${monthName} ${view.year}${marked && markedLabel ? `, ${markedLabel}` : ''}`}
+                accessibilityLabel={`${day} ${monthName} ${view.year}${marked && markedLabel ? `, ${markedLabel}` : ''}${dot && dotLabel ? `, ${dotLabel}` : ''}`}
                 accessibilityState={{ selected: isSelected, disabled: off }}
                 disabled={off}
                 onPress={() => onSelect(date)}
@@ -93,6 +106,7 @@ export function MonthCalendar({ selected, onSelect, minDate, maxDate, disabled, 
                 <Text center variant={isSelected ? 'heading' : 'body'} style={styles.dayText}>
                   {day}
                 </Text>
+                <View style={[styles.dot, dot && styles.dotOn]} />
               </Pressable>
             );
           })}
@@ -114,6 +128,9 @@ const styles = StyleSheet.create({
   daySelected: { borderWidth: 2, borderColor: colors.border },
   dayOff: { opacity: 0.3 },
   dayText: { fontSize: 15 },
+  // Always takes the same room, so days with and without a dot line up.
+  dot: { alignSelf: 'center', width: 6, height: 6, borderRadius: 3, marginTop: 1 },
+  dotOn: { backgroundColor: colors.text },
   pressed: { opacity: 0.7 },
   off: { opacity: 0.4 },
 });

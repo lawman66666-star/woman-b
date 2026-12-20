@@ -1,7 +1,8 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 
 import { ProblemList } from '@/components/periods/ProblemList';
+import { goBack } from '@/components/goBack';
 import { SaveErrorNotice } from '@/components/SaveErrorNotice';
 import { Button, Card, Checkbox, MonthCalendar, Screen, StateView, Text } from '@/components/ui';
 import { useTranslation } from '@/lib/i18n';
@@ -19,7 +20,7 @@ export default function EditPeriod() {
 
   return (
     <Screen>
-      <Button label={t('periods.back')} variant="secondary" onPress={() => router.back()} />
+      <Button label={t('periods.back')} variant="secondary" onPress={() => goBack()} />
       <Text variant="title">{t('periods.editTitle')}</Text>
       <StateView status={status} isEmpty={!period} emptyText={t('periods.notFound')}>
         {/* key: a fresh form for each period */}
@@ -47,14 +48,14 @@ function EditForm({ id, start: savedStart, end: savedEnd }: { id: number; start:
     const result = await updatePeriod(id, { start, end: stillGoing ? null : end ?? start }, today);
     setBusy(false);
     setProblems(result.problems);
-    if (result.saved) router.back();
+    if (result.saved) goBack();
   }
 
   async function remove() {
     setBusy(true);
     const ok = await deletePeriod(id);
     setBusy(false);
-    if (ok) router.back();
+    if (ok) goBack();
   }
 
   const minDate = addDays(today, -730);

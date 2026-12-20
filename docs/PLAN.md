@@ -103,7 +103,7 @@ woman b/
   - **Try it:** add three periods. Try a future date and two overlapping periods: both are refused with a clear message.
   - **Commit:** `Add period logging and calendar`
 
-- [ ] **M6. Daily log**
+- [x] **M6. Daily log**
   - Bleeding, pain, symptoms, mood, medicine, notes.
   - Tables: `daily_log`
   - **Try it:** log a day, edit it, clear it. Calendar dots update at once.

@@ -2,6 +2,7 @@ import { createStore } from 'zustand/vanilla';
 
 import {
   appSettingsRepository,
+  dailyLogRepository,
   NewerDataError,
   OpenElsewhereError,
   periodRepository,
@@ -15,6 +16,7 @@ import {
 } from '@/lib/db';
 import type { Language } from '@/lib/i18n/languages';
 import type { IsoDate } from '@/lib/rules/dates';
+import { checkDailyLog, isEmptyLog, tidyLog, type DailyLog, type DailyLogProblem } from '@/lib/rules/dailyLog';
 import { checkPeriod, type PeriodDates, type PeriodProblem } from '@/lib/rules/periods';
 import { canUseApp, checkFirstAnswers, type AgeGroup, type FirstAnswers } from '@/lib/rules/onboarding';
 
@@ -29,6 +31,7 @@ export type AppState = {
   profile: Profile | null;
   settings: AppSettings | null;
   periods: Period[]; // newest first
+  dailyLogs: DailyLog[]; // newest first, only days with something logged
 
   // Actions: the only way screens change data.
   load: () => Promise<void>;
@@ -39,11 +42,15 @@ export type AppState = {
   addPeriod: (dates: PeriodDates, today: IsoDate) => Promise<PeriodResult>;
   updatePeriod: (id: number, dates: PeriodDates, today: IsoDate) => Promise<PeriodResult>;
   deletePeriod: (id: number) => Promise<boolean>;
+  // Saving a day with nothing in it clears the day.
+  saveDailyLog: (log: DailyLog, today: IsoDate) => Promise<DailyLogResult>;
+  clearDailyLog: (date: IsoDate) => Promise<boolean>;
   clearSaveError: () => void;
 };
 
 // problems: dates the rules refuse (nothing saved). saved=false with no problems: the phone could not save.
 export type PeriodResult = { saved: boolean; problems: PeriodProblem[] };
+export type DailyLogResult = { saved: boolean; problems: DailyLogProblem[] };
 
 export type StoreDeps = { openDb: () => Promise<SqlDb>; now?: Clock };
 
@@ -69,18 +76,20 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
       profile: null,
       settings: null,
       periods: [],
+      dailyLogs: [],
 
       load: async () => {
         if (get().status === 'loading') return;
         set({ status: 'loading', loadError: null });
         try {
           const db = await openDb();
-          const [profile, settings, periods] = await Promise.all([
+          const [profile, settings, periods, dailyLogs] = await Promise.all([
             profileRepository.get(db),
             appSettingsRepository.get(db),
             periodRepository.list(db),
+            dailyLogRepository.list(db),
           ]);
-          set({ status: 'ready', profile, settings, periods });
+          set({ status: 'ready', profile, settings, periods, dailyLogs });
         } catch (error) {
           set({
             status: 'error',
@@ -141,6 +150,24 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
         save(async (db) => {
           await periodRepository.remove(db, id);
           return { periods: await periodRepository.list(db) };
+        }),
+
+      saveDailyLog: async (log, today) => {
+        const problems = checkDailyLog(log, today);
+        if (problems.length > 0) return { saved: false, problems };
+        const tidy = tidyLog(log);
+        const saved = await save(async (db) => {
+          if (isEmptyLog(tidy)) await dailyLogRepository.remove(db, tidy.date);
+          else await dailyLogRepository.save(db, tidy, now);
+          return { dailyLogs: await dailyLogRepository.list(db) };
+        });
+        return { saved, problems: [] };
+      },
+
+      clearDailyLog: (date) =>
+        save(async (db) => {
+          await dailyLogRepository.remove(db, date);
+          return { dailyLogs: await dailyLogRepository.list(db) };
         }),
 
       clearSaveError: () => set({ saveError: null }),

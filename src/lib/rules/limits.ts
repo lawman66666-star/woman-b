@@ -29,3 +29,7 @@ export const historyRangeHalfWidth = { min: 2, max: 7 } as const;
 // Shortest and longest cycle differ by more than this: the estimate is less certain.
 // Common medical guidance calls a spread above 7 to 9 days irregular. To check before launch.
 export const irregularSpreadDays = 8;
+
+// Daily log: longest texts she can type.
+export const medicineMaxLength = 200;
+export const notesMaxLength = 1000;

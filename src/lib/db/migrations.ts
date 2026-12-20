@@ -53,6 +53,23 @@ export const migrations: Migration[] = [
       CREATE UNIQUE INDEX period_one_open ON period ((end_date IS NULL)) WHERE end_date IS NULL;
     `,
   },
+  {
+    version: 4,
+    name: 'daily log',
+    sql: `
+      CREATE TABLE daily_log (
+        date TEXT PRIMARY KEY CHECK (date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+        bleeding TEXT CHECK (bleeding IN ('spotting', 'light', 'medium', 'heavy')),
+        pain TEXT CHECK (pain IN ('none', 'mild', 'medium', 'strong')),
+        symptoms TEXT NOT NULL DEFAULT '[]',
+        mood TEXT CHECK (mood IN ('happy', 'calm', 'anxious', 'sad', 'irritable')),
+        medicine TEXT NOT NULL DEFAULT '',
+        notes TEXT NOT NULL DEFAULT '',
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+    `,
+  },
 ];
 
 export const latestVersion = migrations.reduce((max, m) => Math.max(max, m.version), 0);

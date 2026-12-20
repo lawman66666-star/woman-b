@@ -165,4 +165,32 @@ describe('periods', () => {
       db.run("INSERT INTO period (start_date, end_date, created_at, updated_at) VALUES ('2026-12-01', NULL, 'x', 'x')"),
     ).rejects.toThrow();
   });
+
+  it('saves a day, edits it, and clears it by saving it empty', async () => {
+    const db = await readyDb();
+    const store = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await store.getState().load();
+    const today = '2026-12-20';
+    const base = { date: today, bleeding: null, pain: null, symptoms: [], mood: null, medicine: '', notes: '' };
+
+    expect(await store.getState().saveDailyLog({ ...base, mood: 'calm' }, today)).toEqual({ saved: true, problems: [] });
+    expect(store.getState().dailyLogs).toEqual([{ ...base, mood: 'calm' }]);
+
+    await store.getState().saveDailyLog({ ...base, mood: 'happy', notes: '  walked  ' }, today);
+    expect(store.getState().dailyLogs).toEqual([{ ...base, mood: 'happy', notes: 'walked' }]);
+
+    await store.getState().saveDailyLog(base, today);
+    expect(store.getState().dailyLogs).toEqual([]);
+  });
+
+  it('refuses a future day and saves nothing', async () => {
+    const db = await readyDb();
+    const store = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await store.getState().load();
+    const result = await store
+      .getState()
+      .saveDailyLog({ date: '2026-12-21', bleeding: 'light', pain: null, symptoms: [], mood: null, medicine: '', notes: '' }, '2026-12-20');
+    expect(result).toEqual({ saved: false, problems: ['dateInFuture'] });
+    expect(store.getState().dailyLogs).toEqual([]);
+  });
 });

@@ -66,6 +66,11 @@ export default function Home() {
         {saved ? <Text accessibilityLiveRegion="polite">{t('periods.saved')}</Text> : null}
         <SaveErrorNotice />
 
+        <Button
+          label={t('log.logToday')}
+          variant="secondary"
+          onPress={() => router.push({ pathname: '/log/[date]', params: { date: 'today' } })}
+        />
         <Button label={t('nav.calendar')} variant="secondary" onPress={() => router.push('/calendar')} />
       </StateView>
 

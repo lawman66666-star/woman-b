@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { PeriodCard } from '@/components/periods/PeriodCard';
 import { ProblemList } from '@/components/periods/ProblemList';
 import { usePeriodMark } from '@/components/periods/usePeriodMark';
+import { goBack } from '@/components/goBack';
 import { SaveErrorNotice } from '@/components/SaveErrorNotice';
 import { Button, Card, MonthCalendar, Screen, StateView, Text } from '@/components/ui';
 import { useFormatDate, useTranslation } from '@/lib/i18n';
@@ -17,6 +18,8 @@ export default function CalendarScreen() {
   const format = useFormatDate();
   const [today] = useState(localToday);
   const periods = useAppStore((s) => s.periods);
+  const dailyLogs = useAppStore((s) => s.dailyLogs);
+  const loggedDays = new Set(dailyLogs.map((l) => l.date));
   const status = useAppStore((s) => s.status);
   const { open, mark, busy, problems, saved, clear } = usePeriodMark(today);
   const [selected, setSelected] = useState<IsoDate | null>(null);
@@ -29,7 +32,7 @@ export default function CalendarScreen() {
 
   return (
     <Screen>
-      <Button label={t('periods.back')} variant="secondary" onPress={() => router.back()} />
+      <Button label={t('periods.back')} variant="secondary" onPress={() => goBack()} />
       <Text variant="title">{t('periods.title')}</Text>
 
       {open && shouldAskIfEnded(open, today) ? (
@@ -50,6 +53,7 @@ export default function CalendarScreen() {
         disabled={busy}
       />
       <Text muted>{t('periods.pickDayHint')}</Text>
+      <Text muted>{t('log.dotHint')}</Text>
 
       <MonthCalendar
         selected={selected}
@@ -61,8 +65,17 @@ export default function CalendarScreen() {
         maxDate={today}
         isMarked={(d) => isPeriodDay(d, periods, today)}
         markedLabel={t('periods.periodDay')}
+        hasDot={(d) => loggedDays.has(d)}
+        dotLabel={t('log.dayHasLog')}
       />
 
+      {selected ? (
+        <Button
+          label={loggedDays.has(day) ? t('log.editDay', { date: format(day) }) : t('log.logDay', { date: format(day) })}
+          variant="secondary"
+          onPress={() => router.push({ pathname: '/log/[date]', params: { date: day } })}
+        />
+      ) : null}
       {selected ? (
         <Button
           label={open ? t('periods.endedOn', { date: format(day) }) : t('periods.startedOn', { date: format(day) })}

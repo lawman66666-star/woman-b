@@ -151,5 +151,66 @@
       "overlaps": "These dates overlap a period you already logged. Edit that period or pick another date.",
       "anotherStillOpen": "You have a period that has not ended. Log its end first."
     }
+  },
+  "log": {
+    "title": "Daily log",
+    "today": "Today, {{date}}",
+    "badDate": "This day cannot be logged. Pick a day from the calendar that is not in the future.",
+    "logToday": "Log today's symptoms",
+    "logDay": "Log symptoms for {{date}}",
+    "editDay": "Edit the log for {{date}}",
+    "dayHasLog": "has a log",
+    "dotHint": "A dot under a day means it has a log.",
+    "bleeding": "Bleeding",
+    "bleedingLevel": {
+      "spotting": "Spotting",
+      "light": "Light",
+      "medium": "Medium",
+      "heavy": "Heavy"
+    },
+    "pain": "Pain",
+    "painLevel": {
+      "none": "No pain",
+      "mild": "Mild",
+      "medium": "Medium",
+      "strong": "Strong"
+    },
+    "symptoms": "Symptoms",
+    "symptomsHint": "Choose all that you feel.",
+    "symptom": {
+      "cramps": "Cramps",
+      "headache": "Headache",
+      "backPain": "Back pain",
+      "breastPain": "Breast pain",
+      "tiredness": "Tiredness",
+      "bloating": "Bloating",
+      "acne": "Acne",
+      "nausea": "Nausea"
+    },
+    "mood": "Mood",
+    "moodChoice": {
+      "happy": "Happy",
+      "calm": "Calm",
+      "anxious": "Anxious",
+      "sad": "Sad",
+      "irritable": "Irritable"
+    },
+    "medicine": "Medicine",
+    "medicineHint": "For example: a painkiller",
+    "notes": "Notes",
+    "save": "Save",
+    "saveEmpty": "Save (this day's log will be cleared)",
+    "clear": "Clear this day's log",
+    "clearTitle": "Clear this day's log?",
+    "clearBody": "Everything you logged for this day will be deleted. It can only come back from a backup.",
+    "clearConfirm": "Yes, clear it",
+    "clearCancel": "Cancel",
+    "problem": {
+      "dateInvalid": "This date is not valid.",
+      "dateInFuture": "You cannot log a day in the future.",
+      "valueInvalid": "One of the choices is not valid. Please choose again.",
+      "medicineTooLong": "The medicine name is too long.",
+      "notesTooLong": "The notes are too long."
+    }
   }
 }
