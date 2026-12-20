@@ -164,6 +164,7 @@ woman b/
   - Move to a development build (needs a free Expo account, made by the owner). Turn on SQLCipher. Keep app data out of phone cloud backups.
   - **Try it:** install the development build on your phone. All old data is still there after the switch.
   - **Commit:** `Encrypt the local database`
+  - Code done (owner chose to test later): SQLCipher on, key in expo-secure-store (this device only), old plain data moved into the encrypted file once, Android cloud backup off. Expo Go and web keep the plain file. Not ticked until tried in a development build (an iPhone build needs the paid Apple Developer Program).
 
 - [ ] **M16. Backup and restore**
   - Password-encrypted file, monthly reminder, restore with warning.
