@@ -147,7 +147,7 @@ woman b/
   - **Commit:** `Add local reminders`
   - Added on the owner's request: a test reminder button, and "Delete all periods" (with a warning) on the calendar screen. The monthly backup reminder comes with M16.
 
-- [ ] **M13. Doctor report**
+- [x] **M13. Doctor report**
   - PDF for 3, 6 or 12 months, preview, warning before sharing.
   - **Try it:** make a 3-month report. Notes are missing until you tick them. Make-up days never appear.
   - **Commit:** `Add doctor report PDF`
