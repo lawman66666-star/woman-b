@@ -2,6 +2,7 @@ import * as SQLite from 'expo-sqlite';
 
 import { systemClock } from './clock';
 import { migrate } from './migrations';
+import { isFileLockedError, OpenElsewhereError } from './openElsewhere';
 import type { SqlDb } from './types';
 
 const DB_NAME = 'woman-b.db';
@@ -32,7 +33,7 @@ export function openAppDatabase(): Promise<SqlDb> {
       return db;
     })().catch((error) => {
       opening = null; // let "try again" really try again
-      throw error;
+      throw isFileLockedError(error) ? new OpenElsewhereError() : error;
     });
   }
   return opening;

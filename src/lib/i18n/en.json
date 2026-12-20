@@ -36,6 +36,7 @@
   "errors": {
     "loadFailed": "Your data could not be opened on this phone. Nothing was deleted.",
     "newerData": "Your data was saved by a newer version of the app. Please update it from the store.",
+    "openElsewhere": "The app is open in another window. Close it, then tap \"Try again\". Nothing was deleted.",
     "saveFailed": "The change could not be saved. Please try again."
   },
   "calendar": {

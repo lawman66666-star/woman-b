@@ -1,5 +1,5 @@
 /** @jest-environment node */
-import { migrate, type SqlDb } from '@/lib/db';
+import { migrate, OpenElsewhereError, type SqlDb } from '@/lib/db';
 import { createTestDb, fixedClock } from '@/lib/db/testing/sqljsDb';
 
 import { createAppStore } from '../appStore';
@@ -32,6 +32,16 @@ describe('app store', () => {
     await reopened.getState().load();
     expect(reopened.getState().profile?.language).toBe('en');
     expect(reopened.getState().settings?.lockEnabled).toBe(true);
+  });
+
+  it('says the app is open in another window when the browser holds the file', async () => {
+    const store = createAppStore({
+      openDb: async () => {
+        throw new OpenElsewhereError();
+      },
+    });
+    await store.getState().load();
+    expect(store.getState()).toMatchObject({ status: 'error', loadError: 'errors.openElsewhere' });
   });
 
   it('shows a calm error when the database cannot open, and can try again', async () => {

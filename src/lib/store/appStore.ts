@@ -3,6 +3,7 @@ import { createStore } from 'zustand/vanilla';
 import {
   appSettingsRepository,
   NewerDataError,
+  OpenElsewhereError,
   periodRepository,
   type Period,
   profileRepository,
@@ -19,7 +20,7 @@ import { canUseApp, checkFirstAnswers, type AgeGroup, type FirstAnswers } from '
 
 // What screens can show. Error texts are translation keys, never health data.
 export type LoadStatus = 'idle' | 'loading' | 'ready' | 'error';
-export type ErrorKey = 'errors.loadFailed' | 'errors.newerData' | 'errors.saveFailed';
+export type ErrorKey = 'errors.loadFailed' | 'errors.newerData' | 'errors.openElsewhere' | 'errors.saveFailed';
 
 export type AppState = {
   status: LoadStatus;
@@ -83,7 +84,12 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
         } catch (error) {
           set({
             status: 'error',
-            loadError: error instanceof NewerDataError ? 'errors.newerData' : 'errors.loadFailed',
+            loadError:
+              error instanceof NewerDataError
+                ? 'errors.newerData'
+                : error instanceof OpenElsewhereError
+                  ? 'errors.openElsewhere'
+                  : 'errors.loadFailed',
           });
         }
       },
