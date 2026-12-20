@@ -25,6 +25,10 @@ export default function Home() {
         {t('app.localName')}
       </Text>
 
+      <Card tone="success">
+        <Text>{t('home.welcomeBack')}</Text>
+      </Card>
+
       <Card>
         <Text variant="heading">{t('home.tagline')}</Text>
         <Text muted>{t('home.privacy')}</Text>

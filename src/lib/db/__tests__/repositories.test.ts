@@ -16,8 +16,10 @@ describe('profile repository', () => {
     expect(await profileRepository.get(db)).toEqual({
       language: null,
       ageGroup: null,
+      lastPeriodStart: null,
       cycleLength: null,
       periodLength: null,
+      onboardedAt: null,
     });
     const later = fixedClock('2026-12-21T08:00:00.000Z');
     const saved = await profileRepository.update(db, { language: 'en', cycleLength: 30 }, later);

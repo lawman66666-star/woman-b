@@ -12,7 +12,8 @@
     "tryButton": "Try the button ({{count}})",
     "reset": "Reset the count",
     "disabled": "Disabled button",
-    "savedNote": "Your language choice is saved on your phone and stays after you close the app."
+    "savedNote": "Your language choice is saved on your phone and stays after you close the app.",
+    "welcomeBack": "Done! We will build the home screen in the next milestones."
   },
   "language": {
     "title": "Language",
@@ -30,5 +31,75 @@
     "loadFailed": "Your data could not be opened on this phone. Nothing was deleted.",
     "newerData": "Your data was saved by a newer version of the app. Please update it from the store.",
     "saveFailed": "The change could not be saved. Please try again."
+  },
+  "calendar": {
+    "weekdaysShort": [
+      "S",
+      "M",
+      "T",
+      "W",
+      "T",
+      "F",
+      "S"
+    ],
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month"
+  },
+  "onboarding": {
+    "step": "Step {{current}} of {{total}}",
+    "back": "Back",
+    "continue": "Continue",
+    "welcomeTitle": "Welcome to Woman B",
+    "welcomeBody": "A private app for tracking your period. Choose your language, then your age.",
+    "ageQuestion": "How old are you?",
+    "ageUnder13": "Under 13",
+    "ageTeen": "13 to 17",
+    "ageAdult": "18 or older",
+    "tooYoungTitle": "Thank you for your interest",
+    "tooYoungBody": "This app is made for people aged 13 or older. If you have questions about your body, talk to your mother, an adult you trust, or a doctor.",
+    "tooYoungMistake": "I picked the wrong age",
+    "privacyTitle": "Your privacy comes first",
+    "privacyStoredTitle": "What do we keep?",
+    "privacyStored": "Only what you enter: period dates, symptoms, mood and your notes.",
+    "privacyWhereTitle": "Where is it kept?",
+    "privacyWhere": "On your phone only. There is no account, your health record is not sent anywhere, and there are no ads.",
+    "privacyLostTitle": "What if I lose my phone?",
+    "privacyLost": "We do not have a copy of your data, so we cannot bring it back. Save a backup from Settings: a file with your own password that you can restore from.",
+    "privacyDeleteTitle": "Can I delete it?",
+    "privacyDelete": "Yes. You can delete all your data from Settings at any time.",
+    "privacyAgree": "I understand, continue",
+    "questionsTitle": "A few short questions",
+    "questionsBody": "Your answers help us predict your period. You can always choose \"I don't know\" and change your answers later.",
+    "lastPeriodQuestion": "When did your last period start?",
+    "cycleQuestion": "How many days is your cycle usually?",
+    "cycleHint": "From the first day of one period to the first day of the next.",
+    "periodQuestion": "How many days does your period usually last?",
+    "dontKnow": "I don't know",
+    "days": "days",
+    "less": "Fewer",
+    "more": "More",
+    "finish": "Save and start",
+    "problem": {
+      "dateInFuture": "The date cannot be in the future.",
+      "dateTooOld": "Pick a date within the last year, or choose \"I don't know\".",
+      "dateInvalid": "Pick a date from the calendar, or choose \"I don't know\".",
+      "cycleOutOfRange": "This cycle length is not allowed.",
+      "periodOutOfRange": "This number of period days is not allowed.",
+      "periodLongerThanCycle": "Period days must be fewer than the cycle length."
+    }
   }
 }

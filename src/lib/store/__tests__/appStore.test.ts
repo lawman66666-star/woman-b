@@ -62,3 +62,51 @@ describe('app store', () => {
     expect(failing.getState().profile?.language).toBeNull();
   });
 });
+
+describe('first open', () => {
+  async function loadedStore() {
+    const db = await readyDb();
+    const store = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await store.getState().load();
+    return { db, store };
+  }
+
+  it('never saves "under 13" and does not let her finish', async () => {
+    const { store } = await loadedStore();
+    expect(await store.getState().setAgeGroup('under13')).toBe(false);
+    expect(store.getState().profile?.ageGroup).toBeNull();
+    const done = await store.getState().completeOnboarding(
+      { lastPeriodStart: null, cycleLength: null, periodLength: null },
+      '2026-12-20',
+    );
+    expect(done).toBe(false);
+    expect(store.getState().profile?.onboardedAt).toBeNull();
+  });
+
+  it('lets 13-17 finish with "I don\'t know" answers, and remembers it after reopening', async () => {
+    const { db, store } = await loadedStore();
+    expect(await store.getState().setAgeGroup('teen')).toBe(true);
+    expect(
+      await store.getState().completeOnboarding({ lastPeriodStart: '2026-12-01', cycleLength: null, periodLength: null }, '2026-12-20'),
+    ).toBe(true);
+
+    const reopened = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await reopened.getState().load();
+    expect(reopened.getState().profile).toMatchObject({
+      ageGroup: 'teen',
+      lastPeriodStart: '2026-12-01',
+      cycleLength: null,
+      onboardedAt: '2026-12-20T10:00:00.000Z',
+    });
+  });
+
+  it('refuses answers that break the rules', async () => {
+    const { store } = await loadedStore();
+    await store.getState().setAgeGroup('adult');
+    const done = await store.getState().completeOnboarding(
+      { lastPeriodStart: '2027-01-05', cycleLength: 28, periodLength: 5 },
+      '2026-12-20',
+    );
+    expect(done).toBe(false);
+  });
+});

@@ -92,7 +92,7 @@ woman b/
 
 ### Phase B — Tracking the cycle
 
-- [ ] **M4. First open**
+- [x] **M4. First open**
   - Welcome, age group, privacy page, first questions with "I don't know".
   - **Try it:** choose "under 13": the app stops kindly. Choose 13–17: it continues.
   - **Commit:** `Add onboarding with age check`

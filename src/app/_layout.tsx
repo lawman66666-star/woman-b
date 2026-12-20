@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 
 import { AppGate } from '@/components/AppGate';
 import { LanguageProvider } from '@/lib/i18n';
+import { useAppStore } from '@/lib/store';
 import { colors, fontFiles } from '@/lib/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -24,8 +25,23 @@ export default function RootLayout() {
     <LanguageProvider>
       <StatusBar style="dark" />
       <AppGate>
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }} />
+        <Routes />
       </AppGate>
     </LanguageProvider>
+  );
+}
+
+// Until she finishes the first-open questions, only those screens can be opened.
+function Routes() {
+  const onboarded = useAppStore((s) => Boolean(s.profile?.onboardedAt));
+  return (
+    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
+      <Stack.Protected guard={onboarded}>
+        <Stack.Screen name="index" />
+      </Stack.Protected>
+      <Stack.Protected guard={!onboarded}>
+        <Stack.Screen name="(onboarding)" />
+      </Stack.Protected>
+    </Stack>
   );
 }

@@ -29,6 +29,14 @@ export const migrations: Migration[] = [
       );
     `,
   },
+  {
+    version: 2,
+    name: 'first open answers',
+    sql: `
+      ALTER TABLE profile ADD COLUMN last_period_start TEXT;
+      ALTER TABLE profile ADD COLUMN onboarded_at TEXT;
+    `,
+  },
 ];
 
 export const latestVersion = migrations.reduce((max, m) => Math.max(max, m.version), 0);
