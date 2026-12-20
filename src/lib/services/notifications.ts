@@ -51,8 +51,9 @@ export async function askReminderPermission(channelName: string): Promise<Permis
 }
 
 // Replaces every waiting reminder with this list. Called after every change.
-export async function replaceReminders(items: readonly ScheduledReminder[], channelName: string): Promise<void> {
-  if (!remindersSupported) return;
+// Returns how many reminders the phone now holds.
+export async function replaceReminders(items: readonly ScheduledReminder[], channelName: string): Promise<number> {
+  if (!remindersSupported) return 0;
   await setup(channelName);
   await Notifications.cancelAllScheduledNotificationsAsync();
   for (const item of items) {
@@ -61,4 +62,15 @@ export async function replaceReminders(items: readonly ScheduledReminder[], chan
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: item.at, channelId },
     });
   }
+  return (await Notifications.getAllScheduledNotificationsAsync()).length;
+}
+
+// A test reminder one minute from now, so she can lock the phone and see how it looks.
+export async function sendTestReminder(title: string, body: string, channelName: string): Promise<void> {
+  if (!remindersSupported) return;
+  await setup(channelName);
+  await Notifications.scheduleNotificationAsync({
+    content: { title, body },
+    trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: 60, channelId },
+  });
 }

@@ -32,6 +32,7 @@ export function ReminderSync() {
   }, []);
 
   const ready = remindersSupported && status === 'ready' && noticeSeen;
+  if (__DEV__ && remindersSupported && status === 'ready' && !noticeSeen) console.log('[reminders] waiting: locked-screen notice not confirmed yet');
   let key = '';
   if (ready) {
     const now = new Date();
@@ -69,11 +70,16 @@ export function ReminderSync() {
     let cancelled = false;
     (async () => {
       try {
-        if ((await reminderPermission(channel)) !== 'granted' || cancelled) return;
+        const permission = await reminderPermission(channel);
+        if (__DEV__) console.log('[reminders] permission:', permission);
+        if (permission !== 'granted' || cancelled) return;
         const items = (JSON.parse(key) as [string, string, number][]).map(([title, body, at]) => ({ title, body, at: new Date(at) }));
-        await replaceReminders(items, channel);
-      } catch {
-        // Reminders are extra: if the phone refuses, the app keeps working. Nothing is logged.
+        const waiting = await replaceReminders(items, channel);
+        // Only counts and times while testing, never health data.
+        if (__DEV__) console.log('[reminders] planned:', items.length, 'waiting on phone:', waiting, 'first at:', items[0]?.at.toLocaleString() ?? 'none');
+      } catch (e) {
+        // Reminders are extra: if the phone refuses, the app keeps working.
+        if (__DEV__) console.warn('[reminders] failed:', String(e));
       }
     })();
     return () => {

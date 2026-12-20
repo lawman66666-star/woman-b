@@ -7,7 +7,13 @@ import { Button, Card, Checkbox, Screen, StateView, Stepper, Text } from '@/comp
 import { useTranslation } from '@/lib/i18n';
 import { reminderDailyDefaultTime, reminderMinuteStep } from '@/lib/rules/limits';
 import type { ReminderProblem, ReminderSetting } from '@/lib/rules/reminders';
-import { askReminderPermission, reminderPermission, remindersSupported, type PermissionState } from '@/lib/services/notifications';
+import {
+  askReminderPermission,
+  reminderPermission,
+  remindersSupported,
+  sendTestReminder,
+  type PermissionState,
+} from '@/lib/services/notifications';
 import { useAppStore } from '@/lib/store';
 
 // Reminders: which ones she gets, and at what time.
@@ -18,6 +24,7 @@ export default function RemindersScreen() {
   const noticeSeen = useAppStore((s) => s.settings?.reminderNoticeSeen === true);
   const markReminderNoticeSeen = useAppStore((s) => s.markReminderNoticeSeen);
   const [permission, setPermission] = useState<PermissionState | null>(null);
+  const [test, setTest] = useState<'sent' | 'failed' | null>(null);
   const channel = t('reminders.channel');
 
   useEffect(() => {
@@ -27,6 +34,16 @@ export default function RemindersScreen() {
   async function turnOn() {
     if (!(await markReminderNoticeSeen())) return;
     setPermission(await askReminderPermission(channel).catch((): PermissionState => 'denied'));
+  }
+
+  async function testReminder() {
+    try {
+      await sendTestReminder(t('reminders.notify.periodSoon.title'), t('reminders.notify.periodSoon.body'), channel);
+      setTest('sent');
+    } catch (e) {
+      if (__DEV__) console.warn('[reminders] test failed:', String(e));
+      setTest('failed');
+    }
   }
 
   return (
@@ -49,6 +66,12 @@ export default function RemindersScreen() {
           </Card>
         ) : permission === 'undetermined' ? (
           <Button label={t('reminders.allow')} onPress={turnOn} />
+        ) : permission === 'granted' ? (
+          <Card tone="success">
+            <Text>{t('reminders.working')}</Text>
+            <Button label={t('reminders.test')} variant="secondary" onPress={testReminder} />
+            {test ? <Text accessibilityLiveRegion="polite">{t(`reminders.test_${test}`)}</Text> : null}
+          </Card>
         ) : null}
 
         <Text muted>{t('reminders.intro')}</Text>

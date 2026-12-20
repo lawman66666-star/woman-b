@@ -158,6 +158,16 @@
       "endBeforeStart": "The last day must be on or after the first day.",
       "overlaps": "These dates overlap a period you already logged. Edit that period or pick another date.",
       "anotherStillOpen": "You have a period that has not ended. Log its end first."
+    },
+    "deleteAll": {
+      "button": "Delete all periods",
+      "title": "Delete all periods?",
+      "warning_one": "The 1 period you logged will be deleted, with your first answer about your last period. This cannot be undone.",
+      "warning_other": "All {{count}} periods you logged will be deleted, with your first answer about your last period. This cannot be undone.",
+      "kept": "Your daily symptoms, pregnancy pauses and confirmed make-up days stay.",
+      "confirm": "Yes, delete all periods",
+      "cancel": "Cancel",
+      "done": "All periods are deleted. You can start again by logging your next period."
     }
   },
   "log": {
@@ -394,6 +404,10 @@
         "title": "Woman B",
         "body": "Log how you feel today."
       }
-    }
+    },
+    "working": "Reminders work on this phone.",
+    "test": "Send a test reminder in 1 minute",
+    "test_sent": "A test reminder will arrive in 1 minute. Lock your phone now and wait.",
+    "test_failed": "The phone did not accept the test reminder. Check that notifications are allowed for this app in the phone settings."
   }
 }

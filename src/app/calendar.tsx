@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 
 import { PeriodCard } from '@/components/periods/PeriodCard';
+import { DeleteAllPeriods } from '@/components/periods/DeleteAllPeriods';
 import { ProblemList } from '@/components/periods/ProblemList';
 import { usePeriodMark } from '@/components/periods/usePeriodMark';
 import { goBack } from '@/components/goBack';
@@ -95,6 +96,7 @@ export default function CalendarScreen() {
           <PeriodCard key={p.id} period={p} today={today} />
         ))}
       </StateView>
+      <DeleteAllPeriods />
     </Screen>
   );
 }

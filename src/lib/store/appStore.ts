@@ -67,6 +67,8 @@ export type AppState = {
   addPeriod: (dates: PeriodDates, today: IsoDate) => Promise<PeriodResult>;
   updatePeriod: (id: number, dates: PeriodDates, today: IsoDate) => Promise<PeriodResult>;
   deletePeriod: (id: number) => Promise<boolean>;
+  // Deletes every period and her first answer about the last period. Symptoms, pauses and make-up days stay.
+  deleteAllPeriods: () => Promise<boolean>;
   // Saving a day with nothing in it clears the day.
   saveDailyLog: (log: DailyLog, today: IsoDate) => Promise<DailyLogResult>;
   clearDailyLog: (date: IsoDate) => Promise<boolean>;
@@ -201,6 +203,13 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
         save(async (db) => {
           await periodRepository.remove(db, id);
           return { periods: await periodRepository.list(db) };
+        }),
+
+      deleteAllPeriods: () =>
+        save(async (db) => {
+          await periodRepository.removeAll(db);
+          const profile = await profileRepository.update(db, { lastPeriodStart: null }, now);
+          return { periods: await periodRepository.list(db), profile };
         }),
 
       saveDailyLog: async (log, today) => {

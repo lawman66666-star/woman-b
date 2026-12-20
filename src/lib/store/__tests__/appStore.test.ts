@@ -284,3 +284,22 @@ describe('reminders in the store', () => {
     expect(reopened.getState().settings?.reminderNoticeSeen).toBe(true);
   });
 });
+
+describe('delete all periods', () => {
+  it('deletes every period and the first answer, and keeps symptoms', async () => {
+    const db = await readyDb();
+    const store = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await store.getState().load();
+    await store.getState().addPeriod({ start: '2026-01-01', end: '2026-01-05' }, '2026-03-01');
+    await store.getState().addPeriod({ start: '2026-01-29', end: '2026-02-02' }, '2026-03-01');
+    await store.getState().saveDailyLog({ date: '2026-02-10', bleeding: null, pain: null, symptoms: [], mood: null, medicine: '', notes: 'test' }, '2026-03-01');
+    expect(store.getState().dailyLogs).toHaveLength(1);
+
+    expect(await store.getState().deleteAllPeriods()).toBe(true);
+    const reopened = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await reopened.getState().load();
+    expect(reopened.getState().periods).toEqual([]);
+    expect(reopened.getState().profile?.lastPeriodStart).toBeNull();
+    expect(reopened.getState().dailyLogs).toHaveLength(1);
+  });
+});

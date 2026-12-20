@@ -38,4 +38,9 @@ export const periodRepository = {
   async remove(db: SqlDb, id: number): Promise<void> {
     await db.run('DELETE FROM period WHERE id = ?', [id]);
   },
+
+  // Deletes every period she logged. Cannot be undone.
+  async removeAll(db: SqlDb): Promise<void> {
+    await db.run('DELETE FROM period');
+  },
 };
