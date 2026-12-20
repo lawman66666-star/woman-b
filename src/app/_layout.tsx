@@ -1,13 +1,14 @@
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useFonts } from "expo-font";
+import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
+import { StatusBar } from "expo-status-bar";
+import { useEffect } from "react";
 
-import { AppGate } from '@/components/AppGate';
-import { LanguageProvider } from '@/lib/i18n';
-import { useAppStore } from '@/lib/store';
-import { colors, fontFiles } from '@/lib/theme';
+import { AppGate } from "@/components/AppGate";
+import { ReminderSync } from "@/components/reminders/ReminderSync";
+import { LanguageProvider } from "@/lib/i18n";
+import { useAppStore } from "@/lib/store";
+import { colors, fontFiles } from "@/lib/theme";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -35,19 +36,28 @@ export default function RootLayout() {
 function Routes() {
   const onboarded = useAppStore((s) => Boolean(s.profile?.onboardedAt));
   return (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
-      <Stack.Protected guard={onboarded}>
-        <Stack.Screen name="index" />
-        <Stack.Screen name="calendar" />
-        <Stack.Screen name="period/[id]" />
-        <Stack.Screen name="log/[date]" />
-        <Stack.Screen name="pause" />
-        <Stack.Screen name="history" />
-        <Stack.Screen name="makeup" />
-      </Stack.Protected>
-      <Stack.Protected guard={!onboarded}>
-        <Stack.Screen name="(onboarding)" />
-      </Stack.Protected>
-    </Stack>
+    <>
+      {onboarded ? <ReminderSync /> : null}
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: colors.background },
+        }}
+      >
+        <Stack.Protected guard={onboarded}>
+          <Stack.Screen name="index" />
+          <Stack.Screen name="calendar" />
+          <Stack.Screen name="period/[id]" />
+          <Stack.Screen name="log/[date]" />
+          <Stack.Screen name="pause" />
+          <Stack.Screen name="history" />
+          <Stack.Screen name="makeup" />
+          <Stack.Screen name="reminders" />
+        </Stack.Protected>
+        <Stack.Protected guard={!onboarded}>
+          <Stack.Screen name="(onboarding)" />
+        </Stack.Protected>
+      </Stack>
+    </>
   );
 }

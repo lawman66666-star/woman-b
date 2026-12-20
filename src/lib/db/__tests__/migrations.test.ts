@@ -12,7 +12,7 @@ describe('migrations', () => {
     const profiles = await db.getAll('SELECT * FROM profile');
     expect(profiles).toHaveLength(1);
     const settings = await appSettingsRepository.get(db);
-    expect(settings).toEqual({ lockEnabled: false, lastBackupDate: null, dataVersion: latestVersion });
+    expect(settings).toEqual({ lockEnabled: false, lastBackupDate: null, dataVersion: latestVersion, reminderNoticeSeen: false });
   });
 
   it('can run again safely without changing anything', async () => {

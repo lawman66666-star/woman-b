@@ -2,6 +2,7 @@ import { createStore } from 'zustand/vanilla';
 
 import {
   adviceRepository,
+  reminderRepository,
   appSettingsRepository,
   dailyLogRepository,
   makeupRepository,
@@ -21,6 +22,7 @@ import {
 import type { Language } from '@/lib/i18n/languages';
 import type { AdviceId, AdviceShown } from '@/lib/rules/advice';
 import type { IsoDate } from '@/lib/rules/dates';
+import { checkReminderSetting, type ReminderKind, type ReminderProblem, type ReminderSetting } from '@/lib/rules/reminders';
 import { checkDailyLog, isEmptyLog, tidyLog, type DailyLog, type DailyLogProblem } from '@/lib/rules/dailyLog';
 import {
   checkMakeupDay,
@@ -54,6 +56,7 @@ export type AppState = {
   ramadanYears: RamadanYear[]; // only years she changed something for
   makeupDays: MakeupDay[]; // newest first
   adviceShown: AdviceShown[]; // the last day each health advice was shown
+  reminderSettings: ReminderSetting[];
 
   // Actions: the only way screens change data.
   load: () => Promise<void>;
@@ -76,6 +79,9 @@ export type AppState = {
   addMakeupDay: (date: IsoDate, today: IsoDate) => Promise<MakeupResult>;
   undoMakeupDay: (id: number) => Promise<boolean>;
   markAdviceShown: (ids: readonly AdviceId[], today: IsoDate) => Promise<boolean>;
+  saveReminderSetting: (kind: ReminderKind, change: Partial<Omit<ReminderSetting, 'kind'>>) => Promise<ReminderResult>;
+  // She has read that reminder text shows on a locked phone.
+  markReminderNoticeSeen: () => Promise<boolean>;
   clearSaveError: () => void;
 };
 
@@ -85,6 +91,7 @@ export type PauseResult = { saved: boolean; problems: PauseProblem[] };
 export type YearResult = { saved: boolean; problems: YearProblem[] };
 export type MakeupResult = { saved: boolean; problems: MakeupProblem[] };
 export type DailyLogResult = { saved: boolean; problems: DailyLogProblem[] };
+export type ReminderResult = { saved: boolean; problems: ReminderProblem[] };
 
 export type StoreDeps = { openDb: () => Promise<SqlDb>; now?: Clock };
 
@@ -115,13 +122,14 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
       ramadanYears: [],
       makeupDays: [],
       adviceShown: [],
+      reminderSettings: [],
 
       load: async () => {
         if (get().status === 'loading') return;
         set({ status: 'loading', loadError: null });
         try {
           const db = await openDb();
-          const [profile, settings, periods, dailyLogs, pauses, ramadanYears, makeupDays, adviceShown] = await Promise.all([
+          const [profile, settings, periods, dailyLogs, pauses, ramadanYears, makeupDays, adviceShown, reminderSettings] = await Promise.all([
             profileRepository.get(db),
             appSettingsRepository.get(db),
             periodRepository.list(db),
@@ -130,8 +138,9 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
             makeupRepository.listYears(db),
             makeupRepository.listDays(db),
             adviceRepository.list(db),
+            reminderRepository.list(db),
           ]);
-          set({ status: 'ready', profile, settings, periods, dailyLogs, pauses, ramadanYears, makeupDays, adviceShown });
+          set({ status: 'ready', profile, settings, periods, dailyLogs, pauses, ramadanYears, makeupDays, adviceShown, reminderSettings });
         } catch (error) {
           set({
             status: 'error',
@@ -278,6 +287,22 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
           await adviceRepository.markShown(db, ids, today);
           return { adviceShown: await adviceRepository.list(db) };
         }),
+
+      saveReminderSetting: async (kind, change) => {
+        const current = get().reminderSettings.find((r) => r.kind === kind);
+        if (!current) return { saved: false, problems: [] };
+        const next = { ...current, ...change, kind };
+        const problem = checkReminderSetting(next);
+        if (problem) return { saved: false, problems: [problem] };
+        const saved = await save(async (db) => {
+          await reminderRepository.save(db, next);
+          return { reminderSettings: await reminderRepository.list(db) };
+        });
+        return { saved, problems: [] };
+      },
+
+      markReminderNoticeSeen: () =>
+        save(async (db) => ({ settings: await appSettingsRepository.update(db, { reminderNoticeSeen: true }, now) })),
 
       clearSaveError: () => set({ saveError: null }),
     };

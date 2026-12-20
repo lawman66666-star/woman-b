@@ -67,3 +67,15 @@ export const adviceCyclesChecked = 3;
 export const adviceCyclesNeeded = 2;
 // The same advice is not shown again for this many days (PRD).
 export const adviceQuietDays = 30;
+
+// Reminders (PRD "Reminders"). All made on the phone, no server.
+export const reminderSoonDaysBefore = 2; // before the start of the expected range
+export const reminderLateDaysAfter = 3; // after the end of the expected range, once
+export const reminderMakeupDaysBefore = 60; // before the next Ramadan, only if days are left
+export const remindersPerDay = 2;
+// Reminders are planned this many days ahead, and planned again each time the app opens or data changes.
+// Phones keep a limited number of waiting reminders (iOS about 64), so we stay well under it.
+export const reminderPlanDays = 30;
+export const reminderDefaultTime = { hour: 9, minute: 0 };
+export const reminderDailyDefaultTime = { hour: 21, minute: 0 }; // shown when she first picks a time
+export const reminderMinuteStep = 5;

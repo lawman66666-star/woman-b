@@ -46,7 +46,14 @@
           "supportsRTL": false
         }
       ],
-      "expo-sqlite"
+      "expo-sqlite",
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false,
+          "color": "#4A2B45"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

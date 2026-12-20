@@ -122,6 +122,27 @@ export const migrations: Migration[] = [
       );
     `,
   },
+  {
+    version: 8,
+    name: 'reminders',
+    sql: `
+      -- One row per reminder: on or off, and its time. The daily reminder has no time until she picks one.
+      CREATE TABLE reminder_setting (
+        kind TEXT PRIMARY KEY CHECK (kind IN ('periodLate', 'periodSoon', 'makeupLeft', 'dailyLog')),
+        enabled INTEGER NOT NULL CHECK (enabled IN (0, 1)),
+        hour INTEGER CHECK (hour IS NULL OR hour BETWEEN 0 AND 23),
+        minute INTEGER NOT NULL DEFAULT 0 CHECK (minute BETWEEN 0 AND 59),
+        CHECK (enabled = 0 OR hour IS NOT NULL)
+      );
+      INSERT INTO reminder_setting (kind, enabled, hour, minute) VALUES
+        ('periodSoon', 1, 9, 0),
+        ('periodLate', 1, 9, 0),
+        ('makeupLeft', 1, 9, 0),
+        ('dailyLog', 0, NULL, 0);
+      -- She has read that reminder text can be seen on a locked phone.
+      ALTER TABLE app_setting ADD COLUMN reminder_notice_seen INTEGER NOT NULL DEFAULT 0 CHECK (reminder_notice_seen IN (0, 1));
+    `,
+  },
 ];
 
 export const latestVersion = migrations.reduce((max, m) => Math.max(max, m.version), 0);

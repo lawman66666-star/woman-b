@@ -117,7 +117,8 @@
     "calendar": "Calendar and periods",
     "pause": "Pause predictions during pregnancy",
     "history": "History and charts",
-    "makeup": "Ramadan make-up days"
+    "makeup": "Ramadan make-up days",
+    "reminders": "Reminders"
   },
   "periods": {
     "title": "Periods",
@@ -326,5 +327,73 @@
     "longCycles": "Your period has often come more than {{max}} days after the last one. It is a good idea to mention this to a doctor.",
     "notDiagnosis": "This is general advice, not a diagnosis.",
     "ok": "OK"
+  },
+  "reminders": {
+    "title": "Reminders",
+    "intro": "At most 2 reminders a day. You can turn any of them off.",
+    "channel": "Reminders",
+    "phoneOnly": "Reminders work in the phone app only, not in the browser. You can set them up here now.",
+    "noticeTitle": "Before you turn on reminders",
+    "noticeBody": "Reminder text shows on the phone screen even when it is locked, for example: \"Your period is expected in 2 days\". Anyone who sees your phone may read it.",
+    "noticeOk": "I understand, turn on reminders",
+    "allow": "Allow the app to send reminders",
+    "denied": "Notifications for this app are off in the phone settings, so reminders will not arrive until you turn them on.",
+    "openSettings": "Open phone settings",
+    "on": "Reminder on",
+    "pickTime": "Pick a time",
+    "time": "Time: {{time}}",
+    "hour": "Hour",
+    "hourUnit": "h",
+    "hourDown": "One hour earlier",
+    "hourUp": "One hour later",
+    "minute": "Minutes",
+    "minuteUnit": "min",
+    "minuteDown": "Minutes earlier",
+    "minuteUp": "Minutes later",
+    "saveTime": "Save the time",
+    "saved": "Saved.",
+    "backupLater": "The monthly backup reminder comes with the backup feature.",
+    "problem": {
+      "timeNeeded": "Pick a time first, then the reminder can work.",
+      "timeInvalid": "This time is not valid."
+    },
+    "kinds": {
+      "periodLate": {
+        "name": "Late period",
+        "when": "Once, 3 days after the end of the expected range."
+      },
+      "periodSoon": {
+        "name": "Period coming",
+        "when": "2 days before the expected range starts."
+      },
+      "makeupLeft": {
+        "name": "Make-up days",
+        "when": "Two months before the next Ramadan, if you have days left."
+      },
+      "dailyLog": {
+        "name": "Daily log",
+        "when": "Every day at the time you pick."
+      }
+    },
+    "notify": {
+      "periodLate": {
+        "title": "Period",
+        "body": "You have not logged the start of your period yet. If it has started, log it in Woman B."
+      },
+      "periodSoon": {
+        "title": "Period",
+        "body": "Your period is expected in 2 days."
+      },
+      "makeupLeft": {
+        "title": "Make-up days",
+        "body_zero": "Ramadan is about two months away.",
+        "body_one": "Ramadan is about two months away, and you have 1 make-up day left.",
+        "body_other": "Ramadan is about two months away, and you have {{count}} make-up days left."
+      },
+      "dailyLog": {
+        "title": "Woman B",
+        "body": "Log how you feel today."
+      }
+    }
   }
 }

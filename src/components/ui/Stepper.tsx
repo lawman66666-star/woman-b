@@ -14,10 +14,11 @@ type StepperProps = {
   disabled?: boolean;
   decreaseLabel: string;
   increaseLabel: string;
+  step?: number; // how much one tap changes it
 };
 
 // A number she changes with − and + (no keyboard, so no typing mistakes).
-export function Stepper({ value, min, max, onChange, unit, label, disabled, decreaseLabel, increaseLabel }: StepperProps) {
+export function Stepper({ value, min, max, onChange, unit, label, disabled, decreaseLabel, increaseLabel, step = 1 }: StepperProps) {
   const button = (sign: '−' | '+', next: number, a11y: string, off: boolean) => (
     <Pressable
       accessibilityRole="button"
@@ -39,11 +40,11 @@ export function Stepper({ value, min, max, onChange, unit, label, disabled, decr
       accessibilityValue={{ min, max, now: value, text: `${value} ${unit}` }}
       style={[styles.row, disabled && styles.off]}
     >
-      {button('−', value - 1, decreaseLabel, disabled || value <= min)}
+      {button('−', Math.max(min, value - step), decreaseLabel, disabled || value <= min)}
       <Text variant="heading" center style={styles.value}>
         {value} {unit}
       </Text>
-      {button('+', value + 1, increaseLabel, disabled || value >= max)}
+      {button('+', Math.min(max, value + step), increaseLabel, disabled || value >= max)}
     </View>
   );
 }

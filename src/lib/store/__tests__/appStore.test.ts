@@ -258,3 +258,29 @@ describe('health advice in the store', () => {
     expect(reopened.getState().adviceShown).toEqual([{ id: 'longBleeding', date: '2027-01-25' }]);
   });
 });
+
+describe('reminders in the store', () => {
+  it('starts with the PRD defaults, and keeps her changes after the app opens again', async () => {
+    const db = await readyDb();
+    const store = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await store.getState().load();
+    expect(store.getState().reminderSettings.map((r) => [r.kind, r.enabled])).toEqual([
+      ['periodLate', true],
+      ['periodSoon', true],
+      ['makeupLeft', true],
+      ['dailyLog', false],
+    ]);
+    expect(store.getState().settings?.reminderNoticeSeen).toBe(false);
+
+    expect(await store.getState().saveReminderSetting('dailyLog', { enabled: true })).toEqual({ saved: false, problems: ['timeNeeded'] });
+    expect(await store.getState().saveReminderSetting('dailyLog', { enabled: true, hour: 21, minute: 30 })).toEqual({ saved: true, problems: [] });
+    expect(await store.getState().saveReminderSetting('periodSoon', { enabled: false })).toEqual({ saved: true, problems: [] });
+    await store.getState().markReminderNoticeSeen();
+
+    const reopened = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await reopened.getState().load();
+    expect(reopened.getState().reminderSettings.find((r) => r.kind === 'dailyLog')).toEqual({ kind: 'dailyLog', enabled: true, hour: 21, minute: 30 });
+    expect(reopened.getState().reminderSettings.find((r) => r.kind === 'periodSoon')?.enabled).toBe(false);
+    expect(reopened.getState().settings?.reminderNoticeSeen).toBe(true);
+  });
+});
