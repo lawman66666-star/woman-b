@@ -166,10 +166,11 @@ woman b/
   - **Commit:** `Encrypt the local database`
   - Code done (owner chose to test later): SQLCipher on, key in expo-secure-store (this device only), old plain data moved into the encrypted file once, Android cloud backup off. Expo Go and web keep the plain file. Not ticked until tried in a development build (an iPhone build needs the paid Apple Developer Program).
 
-- [ ] **M16. Backup and restore**
+- [x] **M16. Backup and restore**
   - Password-encrypted file, monthly reminder, restore with warning.
   - **Try it:** save a backup, delete all data, restore. Everything is back. A wrong password changes nothing.
   - **Commit:** `Add encrypted backup and restore`
+  - Tested on the iPhone: backup saved, all periods deleted, wrong password refused, restore brought everything back. Monthly backup reminder added (migration v9). The lock is not in the backup.
 
 - [ ] **M17. Settings and delete all data**
   - Settings screen, delete all data with a clear warning, privacy policy and terms pages.
