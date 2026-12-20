@@ -76,7 +76,7 @@ export function ReminderSync() {
         const items = (JSON.parse(key) as [string, string, number][]).map(([title, body, at]) => ({ title, body, at: new Date(at) }));
         const waiting = await replaceReminders(items, channel);
         // Only counts and times while testing, never health data.
-        if (__DEV__ && waiting !== null) console.log('[reminders] planned:', items.length, 'waiting on phone:', waiting, 'first at:', items[0]?.at.toLocaleString() ?? 'none');
+        if (__DEV__ && waiting !== null) console.log('[reminders] planned:', items.length, 'waiting on phone:', waiting);
       } catch (e) {
         // Reminders are extra: if the phone refuses, the app keeps working.
         if (__DEV__) console.warn('[reminders] failed:', String(e));
