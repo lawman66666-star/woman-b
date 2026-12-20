@@ -55,6 +55,7 @@ export async function handleAsk(body: unknown, deps: AskDeps): Promise<AskRespon
 
   // Try each free model in turn: a busy or failing one passes the question to the next.
   let res: Response | null = null;
+  let busy = false;
   for (const model of deps.models) {
     try {
       res = await deps.fetch(OPENROUTER, {
@@ -81,11 +82,12 @@ export async function handleAsk(body: unknown, deps: AskDeps): Promise<AskRespon
     // Only the service's own error text, never the question.
     const detail = await res.text().catch(() => '');
     console.warn('openrouter', model, res.status, detail.slice(0, 300));
+    if (res.status === 429) busy = true;
     // 404: no provider for this model meets the no-keep rule, so try the next model.
     if (res.status !== 429 && res.status !== 404 && res.status < 500) break;
   }
   if (!res) return { status: 502, body: { error: 'failed' } };
-  if (res.status === 429) return { status: 429, body: { error: 'busy' } };
+  if (!res.ok && busy) return { status: 429, body: { error: 'busy' } };
   if (!res.ok) return { status: 502, body: { error: 'failed' } };
 
   try {
