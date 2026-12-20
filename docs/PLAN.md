@@ -154,10 +154,11 @@ woman b/
 
 ### Phase E — Privacy and safety
 
-- [ ] **M14. App lock**
+- [x] **M14. App lock**
   - Code and fingerprint or face, lock after 1 minute in the background, short wait after 5 wrong codes.
   - **Try it:** enter 5 wrong codes: the app waits, and no data is lost.
   - **Commit:** `Add app lock`
+  - Face ID needs a development build (Expo Go asks for the phone passcode instead). Tested on the iPhone: lock screen, 5 wrong codes, 30-second wait, right code.
 
 - [ ] **M15. Encrypted storage**
   - Move to a development build (needs a free Expo account, made by the owner). Turn on SQLCipher. Keep app data out of phone cloud backups.

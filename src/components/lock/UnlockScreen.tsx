@@ -19,7 +19,8 @@ export function UnlockScreen({ onUnlocked }: { onUnlocked: () => void }) {
 
   const tryPhone = useCallback(async () => {
     try {
-      if (await unlockWithPhone(t('lock.prompt'), t('lock.cancel'))) {
+      const ok = await unlockWithPhone(t('lock.prompt'), t('lock.cancel'));
+      if (ok) {
         await saveTries(noTries);
         onUnlocked();
       }
@@ -50,7 +51,8 @@ export function UnlockScreen({ onUnlocked }: { onUnlocked: () => void }) {
     if (!tries || left > 0 || code.length === 0) return;
     setBusy(true);
     try {
-      if (await codeMatches(code)) {
+      const right = await codeMatches(code);
+      if (right) {
         await saveTries(noTries);
         onUnlocked();
         return;
