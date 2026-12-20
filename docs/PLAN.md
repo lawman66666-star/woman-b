@@ -187,7 +187,7 @@ woman b/
   - **Commit:** `Add AI helper screens with fake answers`
   - Tested on the iPhone: agreement first, danger message, fake answer with source and warning line, 20 a day count, offline message, delete history with warning. Daily count lives in app_setting (ai_day, ai_count), so deleting history does not reset it. Only the question and the language are sent.
 
-- [ ] **M19. Real AI helper** (ask the owner first)
+- [x] **M19. Real AI helper** (ask the owner first)
   - Server function on Vercel (`api/ask.ts`, logic in `server/`), OpenRouter free models (owner's choice, 2026-12-20), trusted source list (`server/sources.ts`) instead of paid web search, Zero Data Retention. Costs nothing. On 2026-12-20 only one free chat model (z-ai/glm-5.3:free) had a zero-retention provider, and it is often busy. Owner chose to keep it free and private and accept the "busy" message.
   - **Try it:** ask in Arabic "متى أراجع الطبيبة بسبب ألم الدورة؟". The answer is in Arabic, has source links and the warning line. The server keeps no question.
   - **Commit:** `Connect AI helper to OpenRouter`
@@ -246,7 +246,7 @@ The lock code hash and the database key are kept in expo-secure-store, not in a 
 |---|---|
 | M15 | Owner makes a free Expo account. Keep data out of cloud backups (PRD question 4) |
 | M18 | Daily question limit (PRD question 2) |
-| M19 | Owner's OK to connect Vercel and OpenRouter. Check Claude Haiku 5.5's price. Monthly spending limit (PRD questions 2, 13, 14) |
+| M19 | Done: owner chose free models with Zero Data Retention (no cost, no spending limit needed). |
 | M20 | Logo. Is the name free to use (PRD question 6) |
 | M21 | Store accounts, who pays the fees, support address, first countries (PRD questions 9–12) |
 
