@@ -27,7 +27,8 @@ export const minCyclesForHistory = 2;
 export const earlyRangeHalfWidth = 3;
 export const historyRangeHalfWidth = { min: 2, max: 7 } as const;
 // Shortest and longest cycle differ by more than this: the estimate is less certain.
-// Common medical guidance calls a spread above 7 to 9 days irregular. To check before launch.
+// FIGO (used in NHS guidance) calls a spread of up to 7 to 9 days regular; we use the middle, 8.
+// Checked again 2026-12-20 (M20). NHS irregular-periods page: gaps under 21 or over 35 days are irregular.
 export const irregularSpreadDays = 8;
 
 // Daily log: longest texts she can type.
@@ -97,8 +98,8 @@ export const backupKdfRounds = 100_000; // slows down anyone guessing the passwo
 export const backupReminderDays = 30; // monthly reminder after the last backup
 export const backupFirstReminderDays = 7; // first reminder, counted from the first open
 
-// AI helper (PRD "AI helper"). The daily limit is counted on the phone; the hard cost cap is the
-// monthly limit on the OpenRouter key (PLAN). 20 a day is the default, not yet the owner's choice.
+// AI helper (PRD "AI helper"). The daily limit is counted on the phone. Free models only (M19),
+// so there is no cost. 20 a day is the default, not yet the owner's choice.
 export const aiQuestionsPerDay = 20;
 export const aiQuestionLength = { min: 3, max: 500 };
 export const aiAgreementVersion = 2; // raise when the agreement text changes, so she agrees again

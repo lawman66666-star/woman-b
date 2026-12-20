@@ -24,6 +24,7 @@ export function TextField({ label, value, onChange, maxLength, multiline, placeh
       <Text variant="heading">{label}</Text>
       <TextInput
         accessibilityLabel={label}
+        maxFontSizeMultiplier={2} // same limit as Text
         value={value}
         onChangeText={onChange}
         maxLength={maxLength}

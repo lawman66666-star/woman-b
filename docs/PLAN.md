@@ -198,6 +198,7 @@ woman b/
   - Screen reader labels, tablets, both languages, every text checked. Health limits and make-up rules checked again against sources. Privacy policy and terms reviewed by the owner.
   - **Try it:** use the whole app in English on a tablet, then in Arabic on a small phone, with large text.
   - **Commit:** `Final checks before launch`
+  - Done 2026-12-20: screen reader labels on every button (all through `components/ui`), text field capped at 2× text size like Text, tablets keep a narrow column, translation tests pass. Health limits checked again against NHS and FIGO. **Owner chose to skip reviewing the privacy policy and terms drafts for now: review them before M21 (store).**
 
 - [ ] **M21. Store preparation** (owner makes the store accounts)
   - App icon, store texts and pictures, privacy answers for both stores, EAS builds.
