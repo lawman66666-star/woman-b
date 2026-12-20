@@ -188,7 +188,7 @@ woman b/
   - Tested on the iPhone: agreement first, danger message, fake answer with source and warning line, 20 a day count, offline message, delete history with warning. Daily count lives in app_setting (ai_day, ai_count), so deleting history does not reset it. Only the question and the language are sent.
 
 - [ ] **M19. Real AI helper** (ask the owner first)
-  - Server function on Vercel (`api/ask.ts`, logic in `server/`), OpenRouter free models (owner's choice, 2026-12-20), trusted source list (`server/sources.ts`) instead of paid web search, Zero Data Retention. Costs nothing.
+  - Server function on Vercel (`api/ask.ts`, logic in `server/`), OpenRouter free models (owner's choice, 2026-12-20), trusted source list (`server/sources.ts`) instead of paid web search, Zero Data Retention. Costs nothing. On 2026-12-20 only one free chat model (z-ai/glm-5.3:free) had a zero-retention provider, and it is often busy. Owner chose to keep it free and private and accept the "busy" message.
   - **Try it:** ask in Arabic "متى أراجع الطبيبة بسبب ألم الدورة؟". The answer is in Arabic, has source links and the warning line. The server keeps no question.
   - **Commit:** `Connect AI helper to OpenRouter`
 
