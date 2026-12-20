@@ -39,6 +39,7 @@ export default function RemindersScreen() {
   async function testReminder() {
     try {
       await sendTestReminder(t('reminders.notify.periodSoon.title'), t('reminders.notify.periodSoon.body'), channel);
+      if (__DEV__) console.log('[reminders] test reminder set for', new Date(Date.now() + 60000).toLocaleTimeString());
       setTest('sent');
     } catch (e) {
       if (__DEV__) console.warn('[reminders] test failed:', String(e));

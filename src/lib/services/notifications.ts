@@ -51,18 +51,32 @@ export async function askReminderPermission(channelName: string): Promise<Permis
 }
 
 // Replaces every waiting reminder with this list. Called after every change.
-// Returns how many reminders the phone now holds.
-export async function replaceReminders(items: readonly ScheduledReminder[], channelName: string): Promise<number> {
-  if (!remindersSupported) return 0;
-  await setup(channelName);
-  await Notifications.cancelAllScheduledNotificationsAsync();
-  for (const item of items) {
-    await Notifications.scheduleNotificationAsync({
-      content: { title: item.title, body: item.body },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: item.at, channelId },
-    });
-  }
-  return (await Notifications.getAllScheduledNotificationsAsync()).length;
+const planPrefix = 'plan-'; // reminders planned from her settings
+let queue: Promise<unknown> = Promise.resolve(); // one change at a time, so runs never overlap
+let lastPlan = ''; // the plan the phone holds now
+
+// Replaces the planned reminders with this list. The test reminder is left alone.
+// Returns how many planned reminders the phone holds, or null when nothing had changed.
+export function replaceReminders(items: readonly ScheduledReminder[], channelName: string): Promise<number | null> {
+  const run = queue.then(async () => {
+    if (!remindersSupported) return 0;
+    const plan = JSON.stringify(items.map((i) => [i.title, i.body, i.at.getTime()]));
+    const held = (await Notifications.getAllScheduledNotificationsAsync()).filter((n) => n.identifier.startsWith(planPrefix));
+    if (plan === lastPlan && held.length === items.length) return null;
+    await setup(channelName);
+    for (const n of held) await Notifications.cancelScheduledNotificationAsync(n.identifier);
+    for (const [index, item] of items.entries()) {
+      await Notifications.scheduleNotificationAsync({
+        identifier: `${planPrefix}${index}`,
+        content: { title: item.title, body: item.body },
+        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: item.at, channelId },
+      });
+    }
+    lastPlan = plan;
+    return (await Notifications.getAllScheduledNotificationsAsync()).filter((n) => n.identifier.startsWith(planPrefix)).length;
+  });
+  queue = run.catch(() => undefined);
+  return run;
 }
 
 // A test reminder one minute from now, so she can lock the phone and see how it looks.
@@ -70,6 +84,7 @@ export async function sendTestReminder(title: string, body: string, channelName:
   if (!remindersSupported) return;
   await setup(channelName);
   await Notifications.scheduleNotificationAsync({
+    identifier: 'test',
     content: { title, body },
     trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: 60, channelId },
   });
