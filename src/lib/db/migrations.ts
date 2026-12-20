@@ -161,6 +161,29 @@ export const migrations: Migration[] = [
       INSERT INTO reminder_setting (kind, enabled, hour, minute) VALUES ('backup', 1, 9, 0);
     `,
   },
+  {
+    version: 10,
+    name: 'AI helper',
+    sql: `
+      -- Her questions and the helper's answers. Kept on the phone only; she can delete them.
+      CREATE TABLE ai_message (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        asked_at TEXT NOT NULL,
+        question TEXT NOT NULL CHECK (length(question) BETWEEN 1 AND 2000),
+        answer TEXT NOT NULL,
+        sources TEXT NOT NULL DEFAULT '[]' -- JSON list of {title, url}
+      );
+      -- When she agreed that questions leave the phone, and which text she agreed to.
+      CREATE TABLE ai_agreement (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        agreed_at TEXT NOT NULL,
+        version INTEGER NOT NULL
+      );
+      -- Questions asked today. Kept with the phone settings, so deleting the history or restoring a backup does not reset it.
+      ALTER TABLE app_setting ADD COLUMN ai_day TEXT;
+      ALTER TABLE app_setting ADD COLUMN ai_count INTEGER NOT NULL DEFAULT 0 CHECK (ai_count >= 0);
+    `,
+  },
 ];
 
 export const latestVersion = migrations.reduce((max, m) => Math.max(max, m.version), 0);

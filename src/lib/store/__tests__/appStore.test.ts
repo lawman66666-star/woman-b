@@ -2,6 +2,8 @@
 import { migrate, OpenElsewhereError, type SqlDb } from '@/lib/db';
 import { createTestDb, fixedClock } from '@/lib/db/testing/sqljsDb';
 
+import { AiError } from '@/lib/services/aiTypes';
+
 import { createAppStore } from '../appStore';
 
 async function readyDb() {
@@ -365,5 +367,44 @@ describe('delete all data', () => {
       expect(s.settings?.lockEnabled).toBe(false);
       expect(s.reminderSettings.find((r) => r.kind === 'periodSoon')?.enabled).toBe(true); // back to the defaults
     }
+  });
+});
+
+describe('AI helper', () => {
+  const reply = { answer: 'test answer', sources: [{ title: 'WHO', url: 'https://www.who.int' }] };
+
+  it('sends nothing before she agrees, then answers and keeps the history on the phone', async () => {
+    const db = await readyDb();
+    const sent: unknown[] = [];
+    const store = createAppStore({ openDb: async () => db, now: fixedClock(), ai: { ask: async (r) => (sent.push(r), reply) } });
+    await store.getState().load();
+    expect(await store.getState().askAi('When should I see a doctor?', 'en', '2026-12-20')).toEqual({ status: 'notAgreed' });
+    expect(sent).toEqual([]);
+
+    expect(await store.getState().agreeToAi()).toBe(true);
+    expect(await store.getState().askAi('  When should I see a doctor?  ', 'en', '2026-12-20')).toEqual({ status: 'answered' });
+    expect(sent).toEqual([{ question: 'When should I see a doctor?', language: 'en' }]); // only her question
+    expect(store.getState().aiMessages).toMatchObject([{ question: 'When should I see a doctor?', answer: 'test answer', sources: reply.sources }]);
+
+    expect(await store.getState().deleteAiHistory()).toBe(true);
+    const reopened = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await reopened.getState().load();
+    expect(reopened.getState().aiMessages).toEqual([]);
+    expect(reopened.getState().aiUsage).toEqual({ day: '2026-12-20', count: 1 }); // deleting does not reset the count
+  });
+
+  it('refuses question 21 in a day, and does not count offline tries', async () => {
+    const db = await readyDb();
+    let offline = false;
+    const ai = { ask: async () => { if (offline) throw new AiError('offline'); return reply; } };
+    const store = createAppStore({ openDb: async () => db, now: fixedClock(), ai });
+    await store.getState().load();
+    await store.getState().agreeToAi();
+    offline = true;
+    expect(await store.getState().askAi('question?', 'ar', '2026-12-20')).toEqual({ status: 'offline' });
+    offline = false;
+    for (let i = 0; i < 20; i++) expect((await store.getState().askAi(`question ${i}`, 'ar', '2026-12-20')).status).toBe('answered');
+    expect(await store.getState().askAi('question 21', 'ar', '2026-12-20')).toEqual({ status: 'limit' });
+    expect((await store.getState().askAi('next day', 'ar', '2026-12-21')).status).toBe('answered');
   });
 });

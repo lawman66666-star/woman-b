@@ -62,6 +62,7 @@ function Routes() {
           <Stack.Screen name="settings" />
           <Stack.Screen name="policy" />
           <Stack.Screen name="terms" />
+          <Stack.Screen name="helper" />
         </Stack.Protected>
         <Stack.Protected guard={!onboarded}>
           <Stack.Screen name="(onboarding)" />

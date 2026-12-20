@@ -122,7 +122,8 @@
     "report": "Report for your doctor",
     "lock": "App lock",
     "backup": "Backup",
-    "settings": "Settings"
+    "settings": "Settings",
+    "helper": "AI helper"
   },
   "periods": {
     "title": "Periods",
@@ -634,6 +635,55 @@
     "changes": {
       "title": "Changes to these terms",
       "body": "If we change these terms, the new version will show here with its update date."
+    }
+  },
+  "helper": {
+    "title": "AI helper",
+    "agree": {
+      "title": "Before you ask",
+      "sent": "Your question leaves your phone. Only the text you type is sent. Nothing from your log or dates is sent unless you type it yourself.",
+      "where": "The question goes to the AI service OpenRouter, and to an internet search engine to find sources.",
+      "notKept": "We ask OpenRouter not to keep your question, but this does not cover the internet search step. Our server does not save questions or answers.",
+      "record": "Questions and answers are kept on your phone only, and you can delete them at any time.",
+      "notDoctor": "Answers are general information from AI and may be wrong. They are not a doctor's opinion or a fatwa, and they do not diagnose or prescribe medicine.",
+      "danger": "In danger, such as very heavy bleeding, strong pain, fainting or fever: do not wait for an answer. Call emergency services (112) or go to a hospital now.",
+      "yes": "I agree, and I want to ask",
+      "no": "I do not agree, go back"
+    },
+    "question": "Your question",
+    "placeholder": "For example: when should I see a doctor about period pain?",
+    "onlyQuestion": "Only this text is sent.",
+    "left_zero": "No questions left today.",
+    "left_one": "1 question left today.",
+    "left_other": "{{count}} questions left today.",
+    "send": "Send the question",
+    "problem": {
+      "tooShort": "Type your question first (at least {{min}} characters).",
+      "tooLong": "The question is too long: at most {{max}} characters."
+    },
+    "result": {
+      "notAgreed": "Please agree on the agreement page first.",
+      "limit": "You reached today's limit ({{count}} questions). You can ask again tomorrow.",
+      "offline": "The helper needs an internet connection. Connect, then try again. The rest of the app works without internet.",
+      "failed": "Could not get an answer now. Please try again in a little while.",
+      "saveFailed": "The answer came, but could not be saved. Please try again."
+    },
+    "empty": "You have not asked any questions yet.",
+    "sources": "Sources",
+    "warningLine": "General information from AI. Not a doctor's opinion or a fatwa.",
+    "danger": {
+      "title": "Are you in danger now?",
+      "body": "If you have very heavy bleeding, strong pain, fainting or fever, do not wait: call emergency services (112) or go to a hospital now."
+    },
+    "deleteHistory": {
+      "button": "Delete question history",
+      "title": "Delete the question history?",
+      "warning_zero": "There are no saved questions.",
+      "warning_one": "1 question and its answer will be deleted. This cannot be undone.",
+      "warning_other": "{{count}} questions and their answers will be deleted. This cannot be undone.",
+      "kept": "Your agreement stays, and today's question count stays the same. Nothing from your health record is deleted.",
+      "confirm": "Yes, delete the question history",
+      "cancel": "Cancel"
     }
   }
 }

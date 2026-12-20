@@ -96,3 +96,9 @@ export const backupPasswordLength = { min: 8, max: 64 };
 export const backupKdfRounds = 100_000; // slows down anyone guessing the password
 export const backupReminderDays = 30; // monthly reminder after the last backup
 export const backupFirstReminderDays = 7; // first reminder, counted from the first open
+
+// AI helper (PRD "AI helper"). The daily limit is counted on the phone; the hard cost cap is the
+// monthly limit on the OpenRouter key (PLAN). 20 a day is the default, not yet the owner's choice.
+export const aiQuestionsPerDay = 20;
+export const aiQuestionLength = { min: 3, max: 500 };
+export const aiAgreementVersion = 1; // raise when the agreement text changes, so she agrees again

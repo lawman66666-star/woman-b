@@ -2,6 +2,7 @@ import { createStore } from 'zustand/vanilla';
 
 import {
   adviceRepository,
+  aiRepository,
   backupRepository,
   eraseAll,
   latestVersion,
@@ -24,6 +25,9 @@ import {
 } from '@/lib/db';
 import type { Language } from '@/lib/i18n/languages';
 import type { AdviceId, AdviceShown } from '@/lib/rules/advice';
+import { afterQuestion, checkQuestion, hasAgreed, questionsLeft, type AiAgreement, type AiMessage, type AiUsage, type QuestionProblem } from '@/lib/rules/ai';
+import { aiAgreementVersion } from '@/lib/rules/limits';
+import { AiError, type AiService } from '@/lib/services/aiTypes';
 import { BackupError, type BackupPayload } from '@/lib/rules/backupFile';
 import type { IsoDate } from '@/lib/rules/dates';
 import { checkReminderSetting, type ReminderKind, type ReminderProblem, type ReminderSetting } from '@/lib/rules/reminders';
@@ -61,6 +65,9 @@ export type AppState = {
   makeupDays: MakeupDay[]; // newest first
   adviceShown: AdviceShown[]; // the last day each health advice was shown
   reminderSettings: ReminderSetting[];
+  aiMessages: AiMessage[]; // newest first
+  aiAgreement: AiAgreement | null;
+  aiUsage: AiUsage;
 
   // Actions: the only way screens change data.
   load: () => Promise<void>;
@@ -95,6 +102,10 @@ export type AppState = {
   restoreBackup: (payload: BackupPayload) => Promise<boolean>;
   // Deletes her whole record. The app goes back to the welcome screen.
   eraseAllData: () => Promise<boolean>;
+  agreeToAi: () => Promise<boolean>;
+  // Sends only the question she typed. Nothing from her record is added.
+  askAi: (question: string, language: 'ar' | 'en', today: IsoDate) => Promise<AskResult>;
+  deleteAiHistory: () => Promise<boolean>;
   clearSaveError: () => void;
 };
 
@@ -106,11 +117,18 @@ export type MakeupResult = { saved: boolean; problems: MakeupProblem[] };
 export type DailyLogResult = { saved: boolean; problems: DailyLogProblem[] };
 export type ReminderResult = { saved: boolean; problems: ReminderProblem[] };
 
-export type StoreDeps = { openDb: () => Promise<SqlDb>; now?: Clock };
+export type AskResult =
+  | { status: 'answered' }
+  | { status: 'problem'; problem: QuestionProblem }
+  | { status: 'notAgreed' | 'limit' | 'offline' | 'failed' | 'saveFailed' };
+
+const noAiService: AiService = { ask: async () => { throw new AiError('failed'); } };
+
+export type StoreDeps = { openDb: () => Promise<SqlDb>; now?: Clock; ai?: AiService };
 
 // The database is the source of truth. The store keeps a copy for the screens
 // and changes it only after the database has saved.
-export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
+export function createAppStore({ openDb, now = systemClock, ai = noAiService }: StoreDeps) {
   return createStore<AppState>()((set, get) => {
     async function save(task: (db: SqlDb) => Promise<Partial<AppState>>): Promise<boolean> {
       try {
@@ -124,7 +142,7 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
     }
 
     async function readAll(db: SqlDb) {
-      const [profile, settings, periods, dailyLogs, pauses, ramadanYears, makeupDays, adviceShown, reminderSettings] = await Promise.all([
+      const [profile, settings, periods, dailyLogs, pauses, ramadanYears, makeupDays, adviceShown, reminderSettings, aiMessages, aiAgreement, aiUsage] = await Promise.all([
         profileRepository.get(db),
         appSettingsRepository.get(db),
         periodRepository.list(db),
@@ -134,8 +152,11 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
         makeupRepository.listDays(db),
         adviceRepository.list(db),
         reminderRepository.list(db),
+        aiRepository.listMessages(db),
+        aiRepository.agreement(db),
+        aiRepository.usage(db),
       ]);
-      return { profile, settings, periods, dailyLogs, pauses, ramadanYears, makeupDays, adviceShown, reminderSettings };
+      return { profile, settings, periods, dailyLogs, pauses, ramadanYears, makeupDays, adviceShown, reminderSettings, aiMessages, aiAgreement, aiUsage };
     }
 
     return {
@@ -151,6 +172,9 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
       makeupDays: [],
       adviceShown: [],
       reminderSettings: [],
+      aiMessages: [],
+      aiAgreement: null,
+      aiUsage: { day: null, count: 0 },
 
       load: async () => {
         if (get().status === 'loading') return;
@@ -347,6 +371,38 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
         save(async (db) => {
           await eraseAll(db, now);
           return readAll(db);
+        }),
+
+      agreeToAi: () =>
+        save(async (db) => {
+          await aiRepository.agree(db, aiAgreementVersion, now);
+          return { aiAgreement: await aiRepository.agreement(db) };
+        }),
+
+      askAi: async (question, language, today) => {
+        const text = question.trim();
+        const problem = checkQuestion(text);
+        if (problem) return { status: 'problem', problem };
+        if (!hasAgreed(get().aiAgreement)) return { status: 'notAgreed' };
+        if (questionsLeft(get().aiUsage, today) === 0) return { status: 'limit' };
+        let reply;
+        try {
+          reply = await ai.ask({ question: text, language });
+        } catch (error) {
+          return { status: error instanceof AiError && error.reason === 'offline' ? 'offline' : 'failed' };
+        }
+        const usage = afterQuestion(get().aiUsage, today);
+        const saved = await save(async (db) => {
+          await aiRepository.saveAnswer(db, { askedAt: now(), question: text, answer: reply.answer, sources: reply.sources }, usage);
+          return { aiMessages: await aiRepository.listMessages(db), aiUsage: await aiRepository.usage(db) };
+        });
+        return saved ? { status: 'answered' } : { status: 'saveFailed' };
+      },
+
+      deleteAiHistory: () =>
+        save(async (db) => {
+          await aiRepository.deleteHistory(db);
+          return { aiMessages: [] };
         }),
 
       clearSaveError: () => set({ saveError: null }),
