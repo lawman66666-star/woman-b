@@ -12,10 +12,12 @@ type TextFieldProps = {
   maxLength: number;
   multiline?: boolean;
   placeholder?: string;
+  secret?: boolean; // hides what she types, for the lock code
+  digits?: boolean; // shows the number pad
 };
 
 // A labelled box to type in. Follows the reading direction.
-export function TextField({ label, value, onChange, maxLength, multiline, placeholder }: TextFieldProps) {
+export function TextField({ label, value, onChange, maxLength, multiline, placeholder, secret, digits }: TextFieldProps) {
   const { isRTL, direction } = useLanguage();
   return (
     <View style={styles.box}>
@@ -27,6 +29,9 @@ export function TextField({ label, value, onChange, maxLength, multiline, placeh
         maxLength={maxLength}
         multiline={multiline}
         placeholder={placeholder}
+        secureTextEntry={secret}
+        keyboardType={digits ? 'number-pad' : 'default'}
+        autoComplete={secret ? 'off' : undefined}
         placeholderTextColor={colors.text}
         style={[
           styles.input,

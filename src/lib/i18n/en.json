@@ -119,7 +119,8 @@
     "history": "History and charts",
     "makeup": "Ramadan make-up days",
     "reminders": "Reminders",
-    "report": "Report for your doctor"
+    "report": "Report for your doctor",
+    "lock": "App lock"
   },
   "periods": {
     "title": "Periods",
@@ -455,5 +456,45 @@
     "failed": "Could not make or share the file. Please try again.",
     "noLogs": "No days logged in this time span.",
     "periodOngoing": "From {{start}}, still going today: {{days}}"
+  },
+  "lock": {
+    "appName": "Woman B",
+    "title": "The app is locked",
+    "intro": "Enter your code to open the app.",
+    "code": "Code",
+    "open": "Open",
+    "usePhone": "Open with fingerprint, face or phone passcode",
+    "prompt": "Open Woman B",
+    "cancel": "Cancel",
+    "wrong_one": "Wrong code. 1 try left before a wait.",
+    "wrong_other": "Wrong code. {{count}} tries left before a wait.",
+    "wait_one": "Please wait 1 second, then try again.",
+    "wait_other": "Please wait {{count}} seconds, then try again.",
+    "safe": "Your data is safe. A wrong code never deletes anything.",
+    "forgotPhone": "Forgot your code? Open with fingerprint, face or phone passcode, then change the code on the App lock screen.",
+    "forgotNoPhone": "Forgot your code? Set up a phone passcode or fingerprint in the phone settings, then open with it.",
+    "settingsTitle": "App lock",
+    "settingsIntro": "With the lock on, the app opens with your code, fingerprint or face, locks again after 1 minute away, and hides its screen when you switch apps.",
+    "phoneOnly": "App lock works in the phone app only.",
+    "howTo": "Choose a code of {{min}} to {{max}} digits. The code itself is not saved, only a scrambled form of it.",
+    "newCode": "New code",
+    "confirmCode": "Type the code again",
+    "turnOn": "Turn on the lock",
+    "saveChange": "Save the new code",
+    "isOn": "The lock is on",
+    "isOnBody": "The app opens with your code, fingerprint, face or phone passcode.",
+    "change": "Change the code",
+    "turnOff": "Turn off the lock",
+    "problem": {
+      "digitsOnly": "The code is digits only.",
+      "length": "The code has {{min}} to {{max}} digits.",
+      "mismatch": "The two codes are different. Please type it again.",
+      "failed": "Could not save. Please try again."
+    },
+    "done": {
+      "on": "The lock is on.",
+      "changed": "The new code is saved.",
+      "off": "The lock is off."
+    }
   }
 }

@@ -53,6 +53,18 @@
           "enableRemoteNotifications": false,
           "color": "#4A2B45"
         }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": "Woman B uses Face ID only to open the app."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Woman B uses Face ID only to open the app."
+        }
       ]
     ],
     "experiments": {

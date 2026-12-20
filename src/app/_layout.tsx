@@ -5,6 +5,7 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 
 import { AppGate } from "@/components/AppGate";
+import { LockGate } from "@/components/lock/LockGate";
 import { ReminderSync } from "@/components/reminders/ReminderSync";
 import { LanguageProvider } from "@/lib/i18n";
 import { useAppStore } from "@/lib/store";
@@ -26,7 +27,9 @@ export default function RootLayout() {
     <LanguageProvider>
       <StatusBar style="dark" />
       <AppGate>
-        <Routes />
+        <LockGate>
+          <Routes />
+        </LockGate>
       </AppGate>
     </LanguageProvider>
   );
@@ -54,6 +57,7 @@ function Routes() {
           <Stack.Screen name="makeup" />
           <Stack.Screen name="reminders" />
           <Stack.Screen name="report" />
+          <Stack.Screen name="lock" />
         </Stack.Protected>
         <Stack.Protected guard={!onboarded}>
           <Stack.Screen name="(onboarding)" />

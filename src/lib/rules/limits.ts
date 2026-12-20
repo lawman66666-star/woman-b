@@ -83,3 +83,10 @@ export const reminderMinuteStep = 5;
 // Doctor report (PRD "Doctor report").
 export const reportMonths = [3, 6, 12] as const;
 export const reportPage = { width: 595, height: 842 }; // A4 in points (72 per inch)
+
+// App lock (PRD "Privacy and safety").
+export const lockCodeLength = { min: 4, max: 8 };
+export const lockWrongTries = 5; // wrong codes before a wait
+export const lockWaitSeconds = [30, 60, 300, 900]; // each wait is longer, up to 15 minutes
+export const lockAfterBackgroundMs = 60_000; // locks again after 1 minute away
+export const lockHashRounds = 1000; // the code is hashed many times, never stored as plain text
