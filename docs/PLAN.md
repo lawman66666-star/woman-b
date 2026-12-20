@@ -119,7 +119,7 @@ woman b/
   - **Try it:** start a pause: predictions and late messages stop. End it: the long gap does not count as a cycle.
   - **Commit:** `Add pregnancy pause`
 
-- [ ] **M9. History and charts**
+- [x] **M9. History and charts**
   - Cycle lengths, period lengths, common symptoms.
   - **Try it:** with sample data, numbers on the chart match the calendar.
   - **Commit:** `Add history and charts`

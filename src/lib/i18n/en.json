@@ -115,7 +115,8 @@
   },
   "nav": {
     "calendar": "Calendar and periods",
-    "pause": "Pause predictions during pregnancy"
+    "pause": "Pause predictions during pregnancy",
+    "history": "History and charts"
   },
   "periods": {
     "title": "Periods",
@@ -241,5 +242,16 @@
       "overlaps": "These dates overlap an earlier pause.",
       "anotherStillOn": "A pause is on now. End it first."
     }
+  },
+  "history": {
+    "title": "History",
+    "cycles": "Cycle length",
+    "cyclesHint": "From the start of one period to the start of the next. The last 12 cycles.",
+    "cyclesEmpty": "Log at least two periods to see your cycle length here.",
+    "periods": "Period length",
+    "periodsEmpty": "Log the start and end of a period to see its length here.",
+    "symptoms": "Most common symptoms",
+    "symptomsEmpty": "Log your symptoms in the daily log to see them here.",
+    "average": "Average: {{value}}"
   }
 }

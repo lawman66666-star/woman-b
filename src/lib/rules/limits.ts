@@ -33,3 +33,6 @@ export const irregularSpreadDays = 8;
 // Daily log: longest texts she can type.
 export const medicineMaxLength = 200;
 export const notesMaxLength = 1000;
+
+// History screen: how many recent cycles and periods the charts show.
+export const historyItems = 12;

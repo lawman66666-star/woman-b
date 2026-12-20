@@ -85,6 +85,7 @@ export default function Home() {
           onPress={() => router.push({ pathname: '/log/[date]', params: { date: 'today' } })}
         />
         <Button label={t('nav.calendar')} variant="secondary" onPress={() => router.push('/calendar')} />
+        <Button label={t('nav.history')} variant="secondary" onPress={() => router.push('/history')} />
         {next.kind !== 'paused' ? (
           <Button label={t('nav.pause')} variant="secondary" onPress={() => router.push('/pause')} />
         ) : null}
