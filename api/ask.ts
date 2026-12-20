@@ -1,7 +1,7 @@
 import { handleAsk } from '../server/ask';
 
 // POST /api/ask {question, language}. Free models only (owner's choice, M19); the list can change in Vercel settings.
-const models = (process.env.AI_MODELS ?? 'z-ai/glm-5.3:free,google/gemma-4-31b-it:free,nvidia/nemotron-3-ultra-550b-a55b:free')
+const models = (process.env.AI_MODELS ?? 'google/gemma-4-31b-it:free,z-ai/glm-5.3:free,nvidia/nemotron-3-ultra-550b-a55b:free')
   .split(',')
   .map((m) => m.trim())
   .filter(Boolean)

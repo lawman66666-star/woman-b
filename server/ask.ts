@@ -53,33 +53,39 @@ export async function handleAsk(body: unknown, deps: AskDeps): Promise<AskRespon
   }
   if (!deps.apiKey) return { status: 503, body: { error: 'notConfigured' } };
 
-  let res: Response;
-  try {
-    res = await deps.fetch(OPENROUTER, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${deps.apiKey}`, 'Content-Type': 'application/json', 'X-Title': 'Woman B' },
-      body: JSON.stringify({
-        models: deps.models,
-        messages: [
-          { role: 'system', content: systemPrompt(language) },
-          { role: 'user', content: question },
-        ],
-        // Only providers that neither keep nor train on the question.
-        provider: { data_collection: 'deny', zdr: true },
-        temperature: 0.3,
-        max_tokens: 900,
-      }),
-      signal: AbortSignal.timeout(45_000),
-    });
-  } catch {
-    return { status: 502, body: { error: 'failed' } };
-  }
-  if (!res.ok) {
+  // Try each free model in turn: a busy or failing one passes the question to the next.
+  let res: Response | null = null;
+  for (const model of deps.models) {
+    try {
+      res = await deps.fetch(OPENROUTER, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${deps.apiKey}`, 'Content-Type': 'application/json', 'X-Title': 'Woman B' },
+        body: JSON.stringify({
+          model,
+          messages: [
+            { role: 'system', content: systemPrompt(language) },
+            { role: 'user', content: question },
+          ],
+          // Only providers that neither keep nor train on the question.
+          provider: { data_collection: 'deny', zdr: true },
+          temperature: 0.3,
+          max_tokens: 900,
+        }),
+        signal: AbortSignal.timeout(25_000),
+      });
+    } catch {
+      res = null;
+      continue;
+    }
+    if (res.ok) break;
     // Only the service's own error text, never the question.
     const detail = await res.text().catch(() => '');
-    console.warn('openrouter', res.status, detail.slice(0, 300));
-    return res.status === 429 ? { status: 429, body: { error: 'busy' } } : { status: 502, body: { error: 'failed' } };
+    console.warn('openrouter', model, res.status, detail.slice(0, 300));
+    if (res.status !== 429 && res.status < 500) break;
   }
+  if (!res) return { status: 502, body: { error: 'failed' } };
+  if (res.status === 429) return { status: 429, body: { error: 'busy' } };
+  if (!res.ok) return { status: 502, body: { error: 'failed' } };
 
   try {
     const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };

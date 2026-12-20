@@ -33,7 +33,7 @@ export const aiHelperService: AiService = {
     if (!(await online())) throw new AiError('offline');
     let res: Response;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 60_000); // AbortSignal.timeout is not on every phone
+    const timer = setTimeout(() => controller.abort(), 80_000); // AbortSignal.timeout is not on every phone
     try {
       res = await fetch(helperUrl, {
         method: 'POST',
