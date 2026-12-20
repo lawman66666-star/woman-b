@@ -244,3 +244,17 @@ describe('Ramadan make-up days in the store', () => {
     ]);
   });
 });
+
+describe('health advice in the store', () => {
+  it('remembers the day an advice was shown, after the app is opened again', async () => {
+    const db = await readyDb();
+    const store = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await store.getState().load();
+    await store.getState().markAdviceShown(['longBleeding'], '2026-12-20');
+    await store.getState().markAdviceShown(['longBleeding'], '2027-01-25');
+
+    const reopened = createAppStore({ openDb: async () => db, now: fixedClock() });
+    await reopened.getState().load();
+    expect(reopened.getState().adviceShown).toEqual([{ id: 'longBleeding', date: '2027-01-25' }]);
+  });
+});

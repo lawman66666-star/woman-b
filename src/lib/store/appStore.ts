@@ -1,6 +1,7 @@
 import { createStore } from 'zustand/vanilla';
 
 import {
+  adviceRepository,
   appSettingsRepository,
   dailyLogRepository,
   makeupRepository,
@@ -18,6 +19,7 @@ import {
   type SqlDb,
 } from '@/lib/db';
 import type { Language } from '@/lib/i18n/languages';
+import type { AdviceId, AdviceShown } from '@/lib/rules/advice';
 import type { IsoDate } from '@/lib/rules/dates';
 import { checkDailyLog, isEmptyLog, tidyLog, type DailyLog, type DailyLogProblem } from '@/lib/rules/dailyLog';
 import {
@@ -51,6 +53,7 @@ export type AppState = {
   pauses: Pause[]; // pregnancy pauses, newest first
   ramadanYears: RamadanYear[]; // only years she changed something for
   makeupDays: MakeupDay[]; // newest first
+  adviceShown: AdviceShown[]; // the last day each health advice was shown
 
   // Actions: the only way screens change data.
   load: () => Promise<void>;
@@ -72,6 +75,7 @@ export type AppState = {
   // "I made up a day": pays back the oldest year first. Never below zero.
   addMakeupDay: (date: IsoDate, today: IsoDate) => Promise<MakeupResult>;
   undoMakeupDay: (id: number) => Promise<boolean>;
+  markAdviceShown: (ids: readonly AdviceId[], today: IsoDate) => Promise<boolean>;
   clearSaveError: () => void;
 };
 
@@ -110,13 +114,14 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
       pauses: [],
       ramadanYears: [],
       makeupDays: [],
+      adviceShown: [],
 
       load: async () => {
         if (get().status === 'loading') return;
         set({ status: 'loading', loadError: null });
         try {
           const db = await openDb();
-          const [profile, settings, periods, dailyLogs, pauses, ramadanYears, makeupDays] = await Promise.all([
+          const [profile, settings, periods, dailyLogs, pauses, ramadanYears, makeupDays, adviceShown] = await Promise.all([
             profileRepository.get(db),
             appSettingsRepository.get(db),
             periodRepository.list(db),
@@ -124,8 +129,9 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
             pauseRepository.list(db),
             makeupRepository.listYears(db),
             makeupRepository.listDays(db),
+            adviceRepository.list(db),
           ]);
-          set({ status: 'ready', profile, settings, periods, dailyLogs, pauses, ramadanYears, makeupDays });
+          set({ status: 'ready', profile, settings, periods, dailyLogs, pauses, ramadanYears, makeupDays, adviceShown });
         } catch (error) {
           set({
             status: 'error',
@@ -265,6 +271,12 @@ export function createAppStore({ openDb, now = systemClock }: StoreDeps) {
         save(async (db) => {
           await makeupRepository.removeDay(db, id);
           return { makeupDays: await makeupRepository.listDays(db) };
+        }),
+
+      markAdviceShown: (ids, today) =>
+        save(async (db) => {
+          await adviceRepository.markShown(db, ids, today);
+          return { adviceShown: await adviceRepository.list(db) };
         }),
 
       clearSaveError: () => set({ saveError: null }),

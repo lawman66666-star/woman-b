@@ -132,7 +132,7 @@ woman b/
   - **Try it:** a period from Ramadan day 10 to 16, started before Maghrib, ended after Fajr, gives 7. Bleeding for 12 days stops and asks her. "I made up a day" never goes below zero. Tests cover each PRD case.
   - **Commit:** `Add Ramadan make-up days counter`
 
-- [ ] **M11. Health advice**
+- [x] **M11. Health advice**
   - Health limit rules, calm messages, 30-day pause between the same advice. Claude checks each limit against medical sources and writes them in `limits.ts`.
   - Tables: `advice_shown`
   - **Try it:** sample data with an 8-day period shows the advice once, and not again the next day.

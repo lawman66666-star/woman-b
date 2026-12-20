@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 
 import { LanguageSwitch } from '@/components/LanguageSwitch';
+import { AdviceCard } from '@/components/home/AdviceCard';
 import { PredictionCard } from '@/components/home/PredictionCard';
 import { ProblemList } from '@/components/periods/ProblemList';
 import { usePeriodMark } from '@/components/periods/usePeriodMark';
@@ -75,6 +76,7 @@ export default function Home() {
           onPress={() => mark(today)}
           loading={busy}
         />
+        <AdviceCard today={today} />
         <ProblemList problems={problems} />
         {saved ? <Text accessibilityLiveRegion="polite">{t('periods.saved')}</Text> : null}
         <SaveErrorNotice />

@@ -317,5 +317,14 @@
       "yearInvalid": "This year is not valid."
     },
     "useSuggestion": "Go back to the log's suggestion: {{value}}"
+  },
+  "advice": {
+    "title": "A note for your peace of mind",
+    "longBleeding": "Your period lasted more than 7 days. It is a good idea to talk to a doctor, especially if the bleeding is heavy or you feel tired.",
+    "noPeriod": "It has been 90 days or more without a logged period. If it came and you did not log it, add it in the calendar. If it did not come, it is a good idea to see a doctor.",
+    "shortCycles": "Your period has often come less than 21 days after the last one. It is a good idea to mention this to a doctor.",
+    "longCycles": "Your period has often come more than {{max}} days after the last one. It is a good idea to mention this to a doctor.",
+    "notDiagnosis": "This is general advice, not a diagnosis.",
+    "ok": "OK"
   }
 }

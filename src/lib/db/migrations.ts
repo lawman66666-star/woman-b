@@ -111,6 +111,17 @@ export const migrations: Migration[] = [
       );
     `,
   },
+  {
+    version: 7,
+    name: 'health advice shown',
+    sql: `
+      -- The last day each health advice was shown, so it waits 30 days before showing again.
+      CREATE TABLE advice_shown (
+        advice_id TEXT PRIMARY KEY CHECK (advice_id IN ('longBleeding', 'noPeriod', 'shortCycles', 'longCycles')),
+        shown_on TEXT NOT NULL CHECK (shown_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')
+      );
+    `,
+  },
 ];
 
 export const latestVersion = migrations.reduce((max, m) => Math.max(max, m.version), 0);

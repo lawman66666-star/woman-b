@@ -8,3 +8,4 @@ export { periodRepository, type Period } from './repositories/period';
 export { dailyLogRepository } from './repositories/dailyLog';
 export { pauseRepository, type Pause } from './repositories/pause';
 export { makeupRepository } from './repositories/makeup';
+export { adviceRepository } from './repositories/advice';

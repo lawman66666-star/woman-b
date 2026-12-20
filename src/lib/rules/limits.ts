@@ -47,3 +47,23 @@ export const ramadanMaxDays = 30;
 export const ramadanShiftMax = 1;
 // How many older years she can add days for by hand.
 export const makeupOlderYears = 15;
+
+// Health advice (PRD "Health advice"). Gentle advice to see a doctor, never a diagnosis.
+// No doctor on the team: checked 2026-12-20 against these sources, to check again before launch.
+// - ACOG Committee Opinion 651, "Menstruation in Girls and Adolescents: Using the Menstrual Cycle
+//   as a Vital Sign" (pubmed.ncbi.nlm.nih.gov/26595586): teen cycles 21–45 days, bleeding over
+//   7 days, and no period for 3 months need a check.
+// - NHS, Periods (nhs.uk/conditions/periods): cycles 21–35 days; bleeding usually 2–7 days.
+// - FIGO definitions used in NHS guidance (rightdecisions.scot.nhs.uk, abnormal uterine bleeding):
+//   normal frequency 24–38 days, prolonged bleeding over 8 days. We use the PRD's stricter 7 days.
+export const adviceBleedingDays = 7; // advice when a period lasts more than this
+export const adviceNoPeriodDays = 90; // advice after this many days without a period, outside a pause
+export const adviceCycleRange = {
+  adult: { min: 21, max: 35 },
+  teen: { min: 21, max: 45 },
+} as const;
+// "Repeated" short or long cycles: at least this many of her last few full cycles. Our assumption.
+export const adviceCyclesChecked = 3;
+export const adviceCyclesNeeded = 2;
+// The same advice is not shown again for this many days (PRD).
+export const adviceQuietDays = 30;
