@@ -180,11 +180,12 @@ woman b/
 
 ### Phase F — AI helper
 
-- [ ] **M18. AI helper screens with a fake service**
+- [x] **M18. AI helper screens with a fake service**
   - Agreement page, questions and answers, sources, warning line, danger-sign message, 20 a day limit, offline message, delete history.
   - Tables: `ai_message`, `ai_agreement`
   - **Try it:** without agreeing, no question can be sent. Question 21 in a day is refused. With flight mode on, the helper says it needs internet.
   - **Commit:** `Add AI helper screens with fake answers`
+  - Tested on the iPhone: agreement first, danger message, fake answer with source and warning line, 20 a day count, offline message, delete history with warning. Daily count lives in app_setting (ai_day, ai_count), so deleting history does not reset it. Only the question and the language are sent.
 
 - [ ] **M19. Real AI helper** (ask the owner first)
   - Server function on Vercel, OpenRouter with Claude Haiku 5.5, web search, Zero Data Retention, monthly spending limit on the key.
