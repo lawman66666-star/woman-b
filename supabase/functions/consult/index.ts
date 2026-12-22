@@ -38,10 +38,11 @@ const ctx: Ctx = {
     allowedReturns: [
       'https://woman-b.vercel.app/consultation',
       'http://localhost:8081/consultation',
+      'http://127.0.0.1:8081/consultation', // the same computer, another name
       'womanb://consultation',
       'exp://', // Expo Go while developing
     ],
-    allowedOrigins: ['https://woman-b.vercel.app', 'http://localhost:8081'],
+    allowedOrigins: ['https://woman-b.vercel.app', 'http://localhost:8081', 'http://127.0.0.1:8081'],
     fils: 5000, // 5 KWD, the same as amount_fils in the booking table
     adminCode,
   },

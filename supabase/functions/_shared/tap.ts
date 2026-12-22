@@ -22,8 +22,13 @@ export const currencyDecimals: Record<string, number> = { KWD: 3, BHD: 3, OMR: 3
 export const filsToKwd = (fils: number) => fils / 1000;
 export const kwdToFils = (kwd: number) => Math.round(kwd * 1000);
 
-// Tap's statuses: only CAPTURED is money received. These mean the payment did not happen.
-const failed = new Set(['ABANDONED', 'CANCELLED', 'FAILED', 'DECLINED', 'RESTRICTED', 'VOID', 'TIMEDOUT']);
+// Tap's statuses: only CAPTURED is money received. Tap's docs list all of these as "Payment failed".
+const failed = new Set(['ABANDONED', 'CANCELLED', 'FAILED', 'DECLINED', 'RESTRICTED', 'VOID', 'TIMEDOUT', 'UNKNOWN']);
+
+// Tap's payment page stays open 30 minutes unless told otherwise. We hold the time for 15 minutes
+// (booking.held_until), so the page closes a minute earlier and she cannot pay for a time she no longer holds.
+export const pageMinutes = 14;
+
 export function chargeOutcome(status: string): 'captured' | 'failed' | 'pending' {
   const s = status.toUpperCase();
   if (s === 'CAPTURED') return 'captured';
@@ -110,5 +115,6 @@ export function chargeRequest(o: { bookingId: string; fils: number; input: Booki
     source: { id: 'src_all' },
     post: { url: o.webhookUrl },
     redirect: { url: input.returnUrl },
+    transaction: { expiry: { period: pageMinutes, type: 'MINUTE' } },
   };
 }

@@ -11,6 +11,7 @@ import { useAppStore } from '@/lib/store';
 // A paid consultation with a doctor or a sharia specialist.
 // Booking pays on Tap's page through our Supabase function. Until booking opens (M25),
 // the booking form shows only while developing, so the published app takes no money and no data.
+// While developing, a visitor who has not finished setup (or is under 18) is told why there is no form.
 export default function ConsultationScreen() {
   const { t } = useTranslation();
   const onboarded = useAppStore((s) => Boolean(s.profile?.onboardedAt));
@@ -39,11 +40,25 @@ export default function ConsultationScreen() {
         <Text variant="heading">{t('consultation.scholar.title')}</Text>
         <Text>{t('consultation.scholar.body')}</Text>
       </Card>
-      <Card tone="surface">
-        <Text variant="heading">{t('consultation.closed.title')}</Text>
-        <Text>{t('consultation.closed.body')}</Text>
-      </Card>
+      {!__DEV__ ? (
+        <Card tone="surface">
+          <Text variant="heading">{t('consultation.closed.title')}</Text>
+          <Text>{t('consultation.closed.body')}</Text>
+        </Card>
+      ) : null}
       {__DEV__ && adult ? <ConsultBooking /> : null}
+      {__DEV__ && !onboarded ? (
+        <Card tone="accent">
+          <Text variant="heading">{t('consultation.setup.title')}</Text>
+          <Text>{t('consultation.setup.body')}</Text>
+          <Button label={t('consultation.setup.button')} onPress={() => router.push('/welcome')} />
+        </Card>
+      ) : null}
+      {__DEV__ && onboarded && !adult ? (
+        <Card tone="accent">
+          <Text>{t('consultation.adultOnly')}</Text>
+        </Card>
+      ) : null}
       <Text>{t('consultation.notes', consultation)}</Text>
       <Button label={t('terms.title')} variant="secondary" onPress={() => router.push('/terms')} />
     </Screen>

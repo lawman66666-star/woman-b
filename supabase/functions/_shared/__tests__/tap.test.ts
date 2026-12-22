@@ -34,10 +34,9 @@ test('money: 5000 fils is 5 KWD and back', () => {
 test('only CAPTURED counts as paid', () => {
   expect(chargeOutcome('CAPTURED')).toBe('captured');
   expect(chargeOutcome('captured')).toBe('captured');
-  for (const s of ['DECLINED', 'FAILED', 'CANCELLED', 'ABANDONED', 'TIMEDOUT', 'VOID', 'RESTRICTED'])
+  for (const s of ['DECLINED', 'FAILED', 'CANCELLED', 'ABANDONED', 'TIMEDOUT', 'VOID', 'RESTRICTED', 'UNKNOWN'])
     expect(chargeOutcome(s)).toBe('failed');
   expect(chargeOutcome('INITIATED')).toBe('pending');
-  expect(chargeOutcome('UNKNOWN')).toBe('pending');
 });
 
 test('the signature matches one made independently (Node crypto)', async () => {
@@ -105,6 +104,8 @@ test('the payment request carries only name, one contact, amount and booking id'
   expect(body.post.url).toMatch(/\/consult\/webhook$/);
   expect(body.redirect.url).toBe(returns[0]);
   expect(body.save_card).toBe(false);
+  // Tap's page closes before our 15-minute hold ends
+  expect(body.transaction.expiry).toEqual({ period: 14, type: 'MINUTE' });
 
   const phone = chargeRequest({ bookingId: 'b1', fils: 5000, input: { ...input, contact: { kind: 'phone', number: '55551234' } }, webhookUrl: 'w' });
   expect(phone.customer).toEqual({ first_name: 'Sara', phone: { country_code: '965', number: '55551234' } });

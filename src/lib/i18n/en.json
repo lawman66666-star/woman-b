@@ -761,7 +761,13 @@
         "refund": "The payment arrived, but the time is no longer free. Your money will be refunded.",
         "refunded": "Your money has been refunded."
       }
-    }
+    },
+    "setup": {
+      "title": "To book, finish setting up the app first",
+      "body": "Choose the language, then \"18 or older\" in the age step, then press \"Talk to a specialist\" on the home page. The consultation is for ages 18 and over.",
+      "button": "Start setup"
+    },
+    "adultOnly": "Booking is only for ages 18 and over. You can still read the information on this page."
   },
   "admin": {
     "title": "Consultation bookings",
