@@ -212,12 +212,13 @@ woman b/
 
 ### Phase — Paid consultation (added 2026-12-22, owner's choice)
 
-- [ ] **M23. Booking database**
-  - Supabase tables for specialists, times and bookings. Only our server can reach them. The database refuses two bookings for one time.
-  - Tables: `specialist`, `slot`, `booking` (on Supabase)
+- [x] **M23. Booking database**
+  - Supabase tables for specialists, times, bookings and payments. Only our server can reach them. The database refuses two bookings for one time.
+  - The `payment` table is the record of money (owner's choice): every attempt with Tap, its amount and status. A booking is paid only when its payment is captured.
+  - Tables: `specialist`, `slot`, `booking`, `payment` (on Supabase)
   - **Try it:** two people try the last time. Only one gets it.
   - **Commit:** `Add consultation booking database`
-  - The migration is written and tested on a temporary local database (24 checks). Not applied yet: the free Supabase plan allows 2 active projects, and both are in use.
+  - Done 2026-12-22 on Supabase project `woman-b` (free plan; `gym-tracker` paused to make room, owner's choice). Tested: 24 booking checks and 26 payment checks on a temporary local database, plus one full hold → pay run on the real database that was rolled back. Visitors cannot read any table or call any function.
 
 - [ ] **M24. Payment with Tap (test keys)**
   - Server functions on Vercel: list free times, hold a time, open Tap's payment page, receive Tap's webhook and check it is genuine. Replaces the stand-in payment page.
@@ -265,6 +266,7 @@ All tables have `id`, `created_at` and `updated_at`. Dates are `YYYY-MM-DD` text
 | `specialist` | Doctor or sharia specialist, name, licence, active or not |
 | `slot` | One bookable time |
 | `booking` | Name, contact, amount, status, payment number. No health data |
+| `payment` | Every payment attempt with Tap: reference, amount, status, dates. The record of money. No card numbers |
 
 The lock code hash and the database key are kept in expo-secure-store, not in a table.
 
@@ -276,7 +278,7 @@ The lock code hash and the database key are kept in expo-secure-store, not in a 
 | M19 | Done: owner chose free models with Zero Data Retention (no cost, no spending limit needed). |
 | M20 | Logo. Is the name free to use (PRD question 6) |
 | M21 | Store accounts, who pays the fees, support address, first countries (PRD questions 9–12) |
-| M23 | A free place on Supabase |
+| M23 | Done: `gym-tracker` paused to free a place |
 | M24 | Tap Payments merchant account (test keys first) |
 | M25 | Specialists, licences, Kuwait's rules, refund terms, call method (PRD questions 15–21) |
 

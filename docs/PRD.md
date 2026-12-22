@@ -186,6 +186,7 @@ Items marked "(Default — see Open questions)" were not chosen by the owner. Th
 - 30 minutes with a licensed doctor or a certified sharia specialist for 5 KWD. She pays for the consultation only. No subscription. Every other feature stays free.
 - She picks the specialist and a time, goes to the payment page (Tap Payments), and gets a confirmation.
 - A time is held for 15 minutes while she pays (Default — see Open questions). It is booked only after Tap confirms the money to our server (webhook). Two people can never book the same time.
+- Every payment attempt is saved in a payments table, the single record of money. A booking is paid only when its payment there is captured. Card numbers are never stored; Tap keeps them.
 - If the money arrives after the time was lost, the booking is marked for refund.
 - The server keeps only her name, one contact, the time and the payment number. Her health record is never sent. She can share the PDF report herself.
 - Not for emergencies.
@@ -235,6 +236,7 @@ Items marked "(Default — see Open questions)" were not chosen by the owner. Th
 | Specialist (server) | doctor or sharia specialist, name, licence number, date the licence was checked, active or not |
 | Time slot (server) | specialist, start time |
 | Booking (server) | time slot, name, contact, amount, status, payment number |
+| Payment (server) | booking, Tap reference, amount in fils, KWD, status (started, captured, failed, refunded), failure reason, dates. The record of money. No card numbers |
 
 **Sensitive data**
 - Almost everything here is private health data. It must never appear in error logs.
