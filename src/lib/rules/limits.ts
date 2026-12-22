@@ -107,3 +107,11 @@ export const aiAgreementVersion = 2; // raise when the agreement text changes, s
 // Paid consultation (owner's choice, 2026-12-22): one paid session, no automatic renewal.
 // The 18+ limit is a default, not yet the owner's choice.
 export const consultation = { price: 5, minutes: 30, minAge: 18 };
+
+// Trial booking times (made up until the specialists give theirs). Kuwait time, Sunday to Thursday.
+export const consultationTimes = {
+  weekdays: [0, 1, 2, 3, 4], // 0 = Sunday
+  fromHour: 17,
+  toHour: 20,
+  daysShown: 5,
+};

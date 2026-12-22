@@ -728,6 +728,24 @@
       "title": "Booking is not open yet",
       "body": "We are working on this service. You cannot pay or book now, and this page collects no data."
     },
-    "notes": "For people aged {{minAge}} and over. A consultation is not for emergencies: if you are in danger, call emergency services at once."
+    "notes": "For people aged {{minAge}} and over. A consultation is not for emergencies: if you are in danger, call emergency services at once.",
+    "booking": {
+      "start": "Book a time (trial)",
+      "trial": "This is a trial: the times are not real, and no money is taken.",
+      "who": "Who would you like to talk to?",
+      "day": "Choose a day",
+      "time": "Choose a time (Kuwait time)",
+      "toPay": "Go to payment",
+      "payTitle": "Payment page (trial)",
+      "summary": "{{who}}, {{date}}, at {{time}}",
+      "amount": "Amount: {{price}} Kuwaiti dinars",
+      "paySuccess": "Try a successful payment",
+      "payFail": "Try a failed payment",
+      "cancel": "Cancel",
+      "failed": "The payment did not go through, and the time is not booked. You can try again.",
+      "doneTitle": "Your time is booked (trial)",
+      "doneBody": "In the real service, the time is booked after the payment company confirms the money arrived.",
+      "another": "New booking"
+    }
   }
 }
