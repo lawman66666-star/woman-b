@@ -92,7 +92,7 @@ export default function Home() {
         <Button label={t('nav.helper')} variant="secondary" onPress={() => router.push('/helper')} />
         {/* Website only until booking opens: the stores refuse features that do not work yet. */}
         {Platform.OS === 'web' && profile?.ageGroup !== 'teen' ? (
-          <Button label={t('nav.pro')} onPress={() => router.push('/pro')} />
+          <Button label={t('nav.consultation')} onPress={() => router.push('/consultation')} />
         ) : null}
         <Button label={t('nav.report')} variant="secondary" onPress={() => router.push('/report')} />
         <Button label={t('nav.makeup')} variant="secondary" onPress={() => router.push('/makeup')} />

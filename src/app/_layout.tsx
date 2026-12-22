@@ -68,7 +68,7 @@ function Routes() {
         {/* Open to everyone: the stores link to these pages on the website. */}
         <Stack.Screen name="policy" />
         <Stack.Screen name="terms" />
-        <Stack.Screen name="pro" />
+        <Stack.Screen name="consultation" />
       </Stack>
     </>
   );

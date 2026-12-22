@@ -104,6 +104,6 @@ export const aiQuestionsPerDay = 20;
 export const aiQuestionLength = { min: 3, max: 500 };
 export const aiAgreementVersion = 2; // raise when the agreement text changes, so she agrees again
 
-// PRO consultation (owner's choice, 2026-12-22): one paid session, no automatic renewal.
+// Paid consultation (owner's choice, 2026-12-22): one paid session, no automatic renewal.
 // The 18+ limit is a default, not yet the owner's choice.
-export const proConsultation = { price: 5, minutes: 30, minAge: 18 };
+export const consultation = { price: 5, minutes: 30, minAge: 18 };

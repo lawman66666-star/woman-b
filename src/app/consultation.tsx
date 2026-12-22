@@ -3,12 +3,12 @@ import { router } from 'expo-router';
 import { goBack } from '@/components/goBack';
 import { Button, Card, Screen, Text } from '@/components/ui';
 import { useTranslation } from '@/lib/i18n';
-import { proConsultation } from '@/lib/rules/limits';
+import { consultation } from '@/lib/rules/limits';
 import { useAppStore } from '@/lib/store';
 
-// PRO: a paid consultation with a doctor or a sharia specialist.
+// A paid consultation with a doctor or a sharia specialist.
 // Booking and payment are not connected yet, so this page takes no money and no data.
-export default function ProScreen() {
+export default function ConsultationScreen() {
   const { t } = useTranslation();
   const onboarded = useAppStore((s) => Boolean(s.profile?.onboardedAt));
   return (
@@ -18,26 +18,26 @@ export default function ProScreen() {
         variant="secondary"
         onPress={() => goBack(onboarded ? '/' : '/welcome')}
       />
-      <Text variant="title">{t('pro.title')}</Text>
+      <Text variant="title">{t('consultation.title')}</Text>
       <Card tone="surface">
         <Text variant="heading" center>
-          {t('pro.price', proConsultation)}
+          {t('consultation.price', consultation)}
         </Text>
-        <Text center>{t('pro.once')}</Text>
+        <Text center>{t('consultation.once')}</Text>
       </Card>
       <Card tone="surfaceSoft">
-        <Text variant="heading">{t('pro.doctor.title')}</Text>
-        <Text>{t('pro.doctor.body')}</Text>
+        <Text variant="heading">{t('consultation.doctor.title')}</Text>
+        <Text>{t('consultation.doctor.body')}</Text>
       </Card>
       <Card tone="surfaceSoft">
-        <Text variant="heading">{t('pro.scholar.title')}</Text>
-        <Text>{t('pro.scholar.body')}</Text>
+        <Text variant="heading">{t('consultation.scholar.title')}</Text>
+        <Text>{t('consultation.scholar.body')}</Text>
       </Card>
       <Card tone="surface">
-        <Text variant="heading">{t('pro.closed.title')}</Text>
-        <Text>{t('pro.closed.body')}</Text>
+        <Text variant="heading">{t('consultation.closed.title')}</Text>
+        <Text>{t('consultation.closed.body')}</Text>
       </Card>
-      <Text>{t('pro.notes', proConsultation)}</Text>
+      <Text>{t('consultation.notes', consultation)}</Text>
       <Button label={t('terms.title')} variant="secondary" onPress={() => router.push('/terms')} />
     </Screen>
   );

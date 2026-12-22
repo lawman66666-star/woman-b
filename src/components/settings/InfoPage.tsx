@@ -1,7 +1,7 @@
 import { goBack } from '@/components/goBack';
 import { Button, Card, Screen, Text } from '@/components/ui';
 import { useTranslation } from '@/lib/i18n';
-import { proConsultation } from '@/lib/rules/limits';
+import { consultation } from '@/lib/rules/limits';
 import { useAppStore } from '@/lib/store';
 
 type Props = { page: 'policy' | 'terms'; sections: readonly string[] };
@@ -23,7 +23,7 @@ export function InfoPage({ page, sections }: Props) {
       {sections.map((key, i) => (
         <Card key={key} tone={i % 2 === 0 ? 'surface' : 'surfaceSoft'}>
           <Text variant="heading">{t(`${page}.${key}.title`)}</Text>
-          <Text>{t(`${page}.${key}.body`, proConsultation)}</Text>
+          <Text>{t(`${page}.${key}.body`, consultation)}</Text>
         </Card>
       ))}
     </Screen>
