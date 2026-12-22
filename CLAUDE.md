@@ -1,6 +1,6 @@
 # Woman B (ومن بي)
 
-A free, private period tracker for phones, in Arabic and English. The health record stays on the phone.
+A free, private period tracker for phones, in Arabic and English. The health record stays on the phone. Optional paid consultation (5 KWD, 30 minutes) with a doctor or a sharia specialist.
 
 ## Read first
 - [docs/PRD.md](docs/PRD.md): what we are building and why.
@@ -12,7 +12,8 @@ All app code is in `src/` (`@/` = `src/`), so the paths below are inside it.
 - `components/ui/`: reusable parts. Screens are built only from these.
 - `lib/rules/`: prediction, make-up days and health limits, with Jest tests
 - `lib/db/`, `lib/store/`: SQLite on the phone, one Zustand store
-- `server/`: the AI helper function on Vercel (OpenRouter, Claude Haiku 5.5)
+- `server/`: server functions on Vercel: the AI helper (OpenRouter, free models) and, from M24, booking and Tap payments
+- `supabase/migrations/`: the consultation database on Supabase project `woman-b` (bookings and payments only)
 - Expo changes often: read docs.expo.dev before using an Expo API.
 
 ## How to work
@@ -24,7 +25,7 @@ All app code is in `src/` (`@/` = `src/`), so the paths below are inside it.
    - Commit to local Git without asking. Ask before every push to GitHub.
    - Tick the milestone's box in PLAN.md.
 4. **Never change docs/PRD.md without asking the owner first.**
-5. Ask before connecting Vercel or OpenRouter, and before using any key.
+5. Ask before connecting Vercel, OpenRouter, Supabase or Tap, and before using any key.
 
 ## Rules from the plan
 - The health record never leaves the phone. Never put health data in logs or crash reports. The AI helper sends only the question she typed.
@@ -33,3 +34,7 @@ All app code is in `src/` (`@/` = `src/`), so the paths below are inside it.
 - Colours only from `lib/theme`: #F8D7E0, #E6DDF5, #FDE3D3, #DDF2EA, #FFF8F0, text #4A2B45.
 - Rules in `lib/rules` are pure functions with tests. Numbers live in `lib/rules/limits.ts`.
 - Screens change data only through store actions, and show loading, empty and error states with `StateView`.
+- Consultations: the `payment` table is the only record of money. A booking is `paid` only through `confirm_payment`, after Tap's webhook is checked as genuine. Never mark a booking paid from the app or the browser.
+- Never store card numbers. Keep only Tap's reference, the amount in fils and the status.
+- Supabase tables have RLS and no policies: only the server (service_role) reaches them. The Supabase secret key and Tap keys live only in `.env.local` and Vercel settings. Test keys first.
+- Bookings hold a name and one contact, never health data. The trial booking page shows only in development (`__DEV__`) until M25.
