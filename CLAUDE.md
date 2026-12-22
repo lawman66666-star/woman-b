@@ -12,8 +12,8 @@ All app code is in `src/` (`@/` = `src/`), so the paths below are inside it.
 - `components/ui/`: reusable parts. Screens are built only from these.
 - `lib/rules/`: prediction, make-up days and health limits, with Jest tests
 - `lib/db/`, `lib/store/`: SQLite on the phone, one Zustand store
-- `server/`: server functions on Vercel: the AI helper (OpenRouter, free models) and, from M24, booking and Tap payments
-- `supabase/migrations/`: the consultation database on Supabase project `woman-b` (bookings and payments only)
+- `server/`: the AI helper function on Vercel (OpenRouter, free models)
+- `supabase/`: consultations on Supabase project `woman-b`. `migrations/` holds bookings and payments; `functions/consult` is the booking and Tap server (logic and tests in `functions/_shared`)
 - Expo changes often: read docs.expo.dev before using an Expo API.
 
 ## How to work
@@ -34,7 +34,7 @@ All app code is in `src/` (`@/` = `src/`), so the paths below are inside it.
 - Colours only from `lib/theme`: #F8D7E0, #E6DDF5, #FDE3D3, #DDF2EA, #FFF8F0, text #4A2B45.
 - Rules in `lib/rules` are pure functions with tests. Numbers live in `lib/rules/limits.ts`.
 - Screens change data only through store actions, and show loading, empty and error states with `StateView`.
-- Consultations: the `payment` table is the only record of money. A booking is `paid` only through `confirm_payment`, after Tap's webhook is checked as genuine. Never mark a booking paid from the app or the browser.
+- Consultations: the `payment` table is the only record of money. A booking is `paid` only through `confirm_payment`, called by our server after it reads the charge from Tap itself (webhook signature checked first). Never mark a booking paid from the app or the browser.
 - Never store card numbers. Keep only Tap's reference, the amount in fils and the status.
-- Supabase tables have RLS and no policies: only the server (service_role) reaches them. The Supabase secret key and Tap keys live only in `.env.local` and Vercel settings. Test keys first.
+- Supabase tables have RLS and no policies: only the server (service_role) reaches them. `TAP_SECRET_KEY` lives only in Supabase Edge Function secrets (owner's choice). Never in code, git or chat. Test keys first.
 - Bookings hold a name and one contact, never health data. The trial booking page shows only in development (`__DEV__`) until M25.

@@ -108,10 +108,6 @@ export const aiAgreementVersion = 2; // raise when the agreement text changes, s
 // The 18+ limit is a default, not yet the owner's choice.
 export const consultation = { price: 5, minutes: 30, minAge: 18 };
 
-// Trial booking times (made up until the specialists give theirs). Kuwait time, Sunday to Thursday.
-export const consultationTimes = {
-  weekdays: [0, 1, 2, 3, 4], // 0 = Sunday
-  fromHour: 17,
-  toHour: 20,
-  daysShown: 5,
-};
+// Times come from the booking server. They are shown in Kuwait time, which has no daylight saving.
+export const kuwaitUtcOffsetMinutes = 180;
+export const bookingRequestTimeoutMs = 30_000;

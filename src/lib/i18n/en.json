@@ -730,22 +730,37 @@
     },
     "notes": "For people aged {{minAge}} and over. A consultation is not for emergencies: if you are in danger, call emergency services at once.",
     "booking": {
-      "start": "Book a time (trial)",
-      "trial": "This is a trial: the times are not real, and no money is taken.",
-      "who": "Who would you like to talk to?",
-      "day": "Choose a day",
-      "time": "Choose a time (Kuwait time)",
-      "toPay": "Go to payment",
-      "payTitle": "Payment page (trial)",
+      "start": "Book an appointment",
+      "trial": "Trial with Tap test keys: no real money is taken.",
+      "none": "No free times right now. Please try later.",
+      "who": "Who would you like to consult?",
+      "day": "Choose the day",
+      "time": "Choose the time (Kuwait time)",
+      "name": "Your name",
+      "contact": "Your Kuwait phone number or email",
+      "contactHint": "Used only to contact you about the appointment.",
       "summary": "{{who}}, {{date}}, at {{time}}",
       "amount": "Amount: {{price}} Kuwaiti dinars",
-      "paySuccess": "Try a successful payment",
-      "payFail": "Try a failed payment",
-      "cancel": "Cancel",
-      "failed": "The payment did not go through, and the time is not booked. You can try again.",
-      "doneTitle": "Your time is booked (trial)",
-      "doneBody": "In the real service, the time is booked after the payment company confirms the money arrived.",
-      "another": "New booking"
+      "privacy": "The payment company (Tap) receives only your name, your contact and the amount. Nothing from your health record is sent.",
+      "pay": "Pay {{price}} dinars on the payment page",
+      "sending": "Opening the payment page…",
+      "errors": {
+        "taken": "Someone booked this time first. Please choose another.",
+        "invalid": "Please check your name and your phone number or email.",
+        "closed": "Payment is not switched on yet.",
+        "offline": "Could not connect. Check your internet and try again.",
+        "server": "Something went wrong. Please try again shortly."
+      },
+      "result": {
+        "title": "Payment result",
+        "paid": "Your appointment is booked",
+        "paidBody": "The payment arrived and the time is yours. We will contact you through the contact you gave.",
+        "pending": "We have not received the payment confirmation yet.",
+        "check": "Check again",
+        "failed": "The payment did not go through, and nothing was booked. You can choose a time and try again.",
+        "refund": "The payment arrived, but the time is no longer free. Your money will be refunded.",
+        "refunded": "Your money has been refunded."
+      }
     }
   }
 }

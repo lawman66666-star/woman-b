@@ -1,18 +1,33 @@
-import { bookingDays, bookingTimes } from '../booking';
+import { kindsWithSlots, kuwaitDay, kuwaitTime, slotsByDay, type FreeSlot } from '../booking';
 
-describe('booking times', () => {
-  it('starts tomorrow and skips Friday and Saturday', () => {
-    // 2026-12-23 is a Wednesday.
-    expect(bookingDays('2026-12-23')).toEqual([
-      '2026-12-24',
-      '2026-12-27',
-      '2026-12-28',
-      '2026-12-29',
-      '2026-12-30',
-    ]);
+const slot = (id: string, kind: FreeSlot['kind'], startsAt: string): FreeSlot => ({ id, kind, nameAr: 'م', nameEn: 'S', startsAt });
+
+describe('booking times in Kuwait time', () => {
+  it('turns UTC into Kuwait day and time (UTC+3)', () => {
+    expect(kuwaitDay('2026-12-24T14:00:00Z')).toBe('2026-12-24');
+    expect(kuwaitTime('2026-12-24T14:00:00Z')).toBe('17:00');
+    // 22:30 UTC is already the next day in Kuwait
+    expect(kuwaitDay('2026-12-24T22:30:00.000Z')).toBe('2026-12-25');
+    expect(kuwaitTime('2026-12-24T22:30:00+00:00')).toBe('01:30');
   });
 
-  it('gives 30-minute times that end by the closing hour', () => {
-    expect(bookingTimes()).toEqual(['17:00', '17:30', '18:00', '18:30', '19:00', '19:30']);
+  it('groups one kind by day, earliest first', () => {
+    const slots = [
+      slot('c', 'doctor', '2026-12-25T15:00:00Z'),
+      slot('a', 'doctor', '2026-12-24T14:30:00Z'),
+      slot('b', 'doctor', '2026-12-24T14:00:00Z'),
+      slot('s', 'scholar', '2026-12-24T14:00:00Z'),
+    ];
+    expect(slotsByDay(slots, 'doctor').map((d) => [d.day, d.slots.map((s) => s.id)])).toEqual([
+      ['2026-12-24', ['b', 'a']],
+      ['2026-12-25', ['c']],
+    ]);
+    expect(slotsByDay(slots, 'scholar')).toHaveLength(1);
+    expect(slotsByDay([], 'doctor')).toEqual([]);
+  });
+
+  it('lists only specialists who have free times', () => {
+    expect(kindsWithSlots([slot('a', 'scholar', '2026-12-24T14:00:00Z')])).toEqual(['scholar']);
+    expect(kindsWithSlots([])).toEqual([]);
   });
 });

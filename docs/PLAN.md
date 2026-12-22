@@ -221,7 +221,8 @@ woman b/
   - Done 2026-12-22 on Supabase project `woman-b` (free plan; `gym-tracker` paused to make room, owner's choice). Tested: 24 booking checks and 26 payment checks on a temporary local database, plus one full hold → pay run on the real database that was rolled back. Visitors cannot read any table or call any function.
 
 - [ ] **M24. Payment with Tap (test keys)**
-  - Server functions on Vercel: list free times, hold a time, open Tap's payment page, receive Tap's webhook and check it is genuine. Replaces the stand-in payment page.
+  - Supabase Edge Function `consult` (owner's choice: the Tap key lives in Supabase secrets): list free times, hold a time, open Tap's payment page, receive Tap's webhook and check it is genuine, then read the charge from Tap again. Replaces the stand-in payment page.
+  - Built 2026-12-22: function deployed, database functions `free_slots`, `release_hold`, `booking_status`, 19 server tests and 15 database checks. Waiting for the owner to add `TAP_SECRET_KEY` (Tap's test key) in Supabase; until then booking answers "payment is not switched on".
   - **Try it:** pay with a Tap test card and see the booking. A failed payment books nothing. A fake webhook changes nothing.
   - **Commit:** `Connect test payments`
 
@@ -279,7 +280,7 @@ The lock code hash and the database key are kept in expo-secure-store, not in a 
 | M20 | Logo. Is the name free to use (PRD question 6) |
 | M21 | Store accounts, who pays the fees, support address, first countries (PRD questions 9–12) |
 | M23 | Done: `gym-tracker` paused to free a place |
-| M24 | Tap Payments merchant account (test keys first) |
+| M24 | Tap test key in Supabase secrets (Tap's shared test key works for trying; own account keys before going live) |
 | M25 | Specialists, licences, Kuwait's rules, refund terms, call method (PRD questions 15–21) |
 
 **Assumptions**
