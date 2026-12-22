@@ -123,7 +123,8 @@
     "lock": "App lock",
     "backup": "Backup",
     "settings": "Settings",
-    "helper": "AI helper"
+    "helper": "AI helper",
+    "pro": "PRO: talk to a specialist"
   },
   "periods": {
     "title": "Periods",
@@ -571,7 +572,7 @@
   },
   "policy": {
     "title": "Privacy policy",
-    "updated": "20 December 2026",
+    "updated": "22 December 2026",
     "stored": {
       "title": "What do we keep?",
       "body": "Only what you enter yourself: period dates, symptoms, mood, medicine, notes, make-up days and your settings. We do not ask for your name, email or phone number."
@@ -604,6 +605,10 @@
       "title": "The AI helper server",
       "body": "When you send a question to the helper, it passes through our server on Vercel. The server sees your phone's internet address (IP) for a short time, as any website does, and keeps neither the question nor the answer."
     },
+    "pro": {
+      "title": "PRO consultation",
+      "body": "Booking is not open yet, and the PRO page collects no data. Before it opens, we will update this policy to explain which data booking and payment need and who sees it. Your health record will not be sent to the specialist automatically."
+    },
     "contact": {
       "title": "Contact us",
       "body": "For any question about your privacy or the app, email us at: lawman6666@hotmail.com"
@@ -615,10 +620,10 @@
   },
   "terms": {
     "title": "Terms of use",
-    "updated": "20 December 2026",
+    "updated": "22 December 2026",
     "use": {
       "title": "Using the app",
-      "body": "WOMAN B is a free app for personal use, for people aged 13 and over."
+      "body": "WOMAN B is a free app for personal use, for people aged 13 and over. A PRO consultation is an optional paid service, and every other feature stays free."
     },
     "medical": {
       "title": "Not a replacement for a doctor",
@@ -631,6 +636,10 @@
     "ai": {
       "title": "AI helper",
       "body": "The helper's answers are general information from AI and may be wrong. They are not a doctor's opinion or a fatwa."
+    },
+    "pro": {
+      "title": "PRO consultation",
+      "body": "Booking is not open yet, and no payment is asked for now. When it opens, a consultation will cost {{price}} Kuwaiti dinars for {{minutes}} minutes, with a specialist doctor or a certified sharia specialist, for people aged {{minAge}} and over. You pay for each consultation on its own, and nothing renews by itself. We will show the name and role of the specialist, and the cancellation and refund terms, before you pay. A consultation is not for emergencies."
     },
     "yours": {
       "title": "Your part",
@@ -702,5 +711,23 @@
       "confirm": "Yes, delete the question history",
       "cancel": "Cancel"
     }
+  },
+  "pro": {
+    "title": "PRO",
+    "price": "{{price}} Kuwaiti dinars for a {{minutes}}-minute consultation",
+    "once": "You pay for each consultation on its own. Nothing renews by itself.",
+    "doctor": {
+      "title": "Specialist doctor",
+      "body": "Talk about your period and its symptoms with a licensed doctor."
+    },
+    "scholar": {
+      "title": "Certified sharia specialist",
+      "body": "Questions about purity, prayer and make-up fasting with a certified sharia specialist."
+    },
+    "closed": {
+      "title": "Booking is not open yet",
+      "body": "We are working on this service. You cannot pay or book now, and this page collects no data."
+    },
+    "notes": "For people aged {{minAge}} and over. A consultation is not for emergencies: if you are in danger, call emergency services at once."
   }
 }

@@ -9,7 +9,7 @@ Owner fills the items marked **(owner)**.
 |---|---|
 | App ID (both stores) | `com.womanb.app` (cannot change after the first upload) |
 | Category | Health & Fitness (both stores) |
-| Price | Free, no ads, no in-app purchases |
+| Price | Free, no ads. PRO consultation (5 KWD, 30 minutes) is planned, see section 6 |
 | Languages | Arabic (main), English |
 | Privacy policy link | https://woman-b.vercel.app/policy |
 | Terms link | https://woman-b.vercel.app/terms |
@@ -119,3 +119,31 @@ Other Google forms:
 3. Google: open a Play Console account (one-time fee; check the price on the official site).
 4. Apple: join the Apple Developer Program (yearly fee; check the price on the official site).
 5. Tell Claude when each account is ready. Claude then runs `eas build` and you sign in yourself when asked. Never paste a password in the chat.
+
+## 6. PRO consultation (add only when booking works)
+
+The stores refuse a listing that promises a feature that does not work. The PRO button shows on the website only for now. When booking opens, add these lines to the long descriptions.
+
+**Arabic**
+
+استشارة PRO (اختيارية ومدفوعة)
+• 30 دقيقة مع طبيب مختص أو مختص شرعي موثّق مقابل 5 دنانير كويتية.
+• الدفع لكل استشارة وحدها، دون تجديد تلقائي. لمن عمرها 18 سنة فأكثر.
+
+ثم غيّر سطر التنبيه إلى: التطبيق ليس وسيلة لمنع الحمل، ومعلوماته العامة لا تغني عن الطبيبة وليست فتوى.
+
+**English**
+
+PRO consultation (optional, paid)
+• 30 minutes with a specialist doctor or a certified sharia specialist for 5 Kuwaiti dinars.
+• You pay for each consultation on its own. Nothing renews by itself. For ages 18 and over.
+
+Then change the note to: the app is not birth control, and its general information does not replace a doctor or a religious ruling.
+
+**Before opening, the owner needs**
+1. Signed agreements with the doctor and the sharia specialist, with proof of their licences.
+2. A check of Kuwait's rules for remote medical consultations.
+3. Cancellation and refund terms.
+4. A Tap Payments merchant account. Test keys first.
+5. New privacy answers for both stores (sections 3 and 4): booking and payment collect data, so "Data Not Collected" will no longer be true.
+6. A check of both stores' payment rules for live one-to-one consultations.

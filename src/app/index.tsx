@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
+import { Platform } from 'react-native';
 
 import { LanguageSwitch } from '@/components/LanguageSwitch';
 import { AdviceCard } from '@/components/home/AdviceCard';
@@ -89,6 +90,10 @@ export default function Home() {
         <Button label={t('nav.calendar')} variant="secondary" onPress={() => router.push('/calendar')} />
         <Button label={t('nav.history')} variant="secondary" onPress={() => router.push('/history')} />
         <Button label={t('nav.helper')} variant="secondary" onPress={() => router.push('/helper')} />
+        {/* Website only until booking opens: the stores refuse features that do not work yet. */}
+        {Platform.OS === 'web' && profile?.ageGroup !== 'teen' ? (
+          <Button label={t('nav.pro')} onPress={() => router.push('/pro')} />
+        ) : null}
         <Button label={t('nav.report')} variant="secondary" onPress={() => router.push('/report')} />
         <Button label={t('nav.makeup')} variant="secondary" onPress={() => router.push('/makeup')} />
         <Button label={t('nav.reminders')} variant="secondary" onPress={() => router.push('/reminders')} />
