@@ -220,13 +220,15 @@ woman b/
   - **Commit:** `Add consultation booking database`
   - Done 2026-12-22 on Supabase project `woman-b` (free plan; `gym-tracker` paused to make room, owner's choice). Tested: 24 booking checks and 26 payment checks on a temporary local database, plus one full hold → pay run on the real database that was rolled back. Visitors cannot read any table or call any function.
 
-- [ ] **M24. Payment with Tap (test keys)**
+- [x] **M24. Payment with Tap (test keys)**
   - Supabase Edge Function `consult` (owner's choice: the Tap key lives in Supabase secrets): list free times, hold a time, open Tap's payment page, receive Tap's webhook and check it is genuine, then read the charge from Tap again. Replaces the stand-in payment page.
   - Built 2026-12-22: function deployed, database functions `free_slots`, `release_hold`, `booking_status`, 19 server tests and 15 database checks. Waiting for the owner to add `TAP_SECRET_KEY` (Tap's test key) in Supabase; until then booking answers "payment is not switched on".
   - Tap test key added 2026-12-22. Tried live: the payment page opens with the amount set by the server (5.000 KD), a second booking of the same time is refused, and a declined payment shows "not paid" and frees the time at once.
   - Owner's page `/admin` (added 2026-12-22): every booking with a coloured state (waiting, paid, failed, time ran out, refund due, refunded), refreshed every 15 seconds. Read only. Opened with the `ADMIN_CODE` secret (16+ characters) that the owner sets in Supabase; off until then. Database function `admin_bookings`.
   - Abandoned holds: database job `expire-booking-holds` (pg_cron, every 10 minutes) runs `expire_holds`, so a hold that passed its 15 minutes becomes "expired". A late capture is still recorded.
-  - Still to try: a successful card payment in Chrome (the built-in browser blocks Tap's card check page).
+  - Done 2026-12-22: the owner paid with Tap's 3-D Secure test card in Chrome. The booking became paid and the payment captured (5000 fils), and the time left the free list. A fake webhook was refused (401). Tap's page now closes after 14 minutes, before the 15-minute hold ends.
+  - Known: with Tap's shared test key, KNET and non-3-D Secure cards are declined. Use the owner's own test keys from os.tap.company before going live.
+  - Test data to remove later: the two specialists named "تجربة مؤقتة" with their times, and the test bookings and payments.
   - **Try it:** pay with a Tap test card and see the booking. A failed payment books nothing. A fake webhook changes nothing.
   - **Commit:** `Connect test payments`
 
