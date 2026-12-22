@@ -111,3 +111,5 @@ export const consultation = { price: 5, minutes: 30, minAge: 18 };
 // Times come from the booking server. They are shown in Kuwait time, which has no daylight saving.
 export const kuwaitUtcOffsetMinutes = 180;
 export const bookingRequestTimeoutMs = 30_000;
+// The owner's bookings page asks the server again this often while it is open.
+export const adminRefreshMs = 15_000;

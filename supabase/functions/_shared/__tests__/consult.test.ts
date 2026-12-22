@@ -8,7 +8,7 @@ const base = 'https://x.supabase.co/functions/v1/consult';
 const okBody = { slotId, name: 'Sara', contact: '55551234', lang: 'ar', returnUrl: 'http://localhost:8081/consultation' };
 
 // An in-memory stand-in for the database functions, enough to follow one booking.
-function makeCtx(opts: { tapStatus?: string; tapFails?: boolean; taken?: boolean; secret?: string } = {}) {
+function makeCtx(opts: { tapStatus?: string; tapFails?: boolean; taken?: boolean; secret?: string; adminCode?: string } = {}) {
   const calls: string[] = [];
   let row: StatusRow | null = null;
   const db: Db = {
@@ -30,6 +30,23 @@ function makeCtx(opts: { tapStatus?: string; tapFails?: boolean; taken?: boolean
       return 'failed';
     },
     status: async (ref) => (ref === 'chg_TEST123456' ? row : null),
+    adminBookings: async () => {
+      calls.push('admin list');
+      return [
+        {
+          booking_id: 'booking-1',
+          created_at: '2026-12-22T16:00:00Z',
+          kind: 'doctor',
+          starts_at: '2026-12-24T14:00:00Z',
+          contact_name: 'Sara',
+          contact: '+96555551234',
+          booking_status: 'paid',
+          payment_status: 'captured',
+          amount_fils: 5000,
+          failure_reason: null,
+        },
+      ];
+    },
   };
   const tap: Tap = {
     createCharge: async (body) => {
@@ -54,6 +71,7 @@ function makeCtx(opts: { tapStatus?: string; tapFails?: boolean; taken?: boolean
       allowedReturns: ['http://localhost:8081/consultation'],
       allowedOrigins: ['http://localhost:8081'],
       fils: 5000,
+      adminCode: opts.adminCode ?? 'owner-code-long-enough-1234',
     },
   };
   return { ctx, calls };
@@ -133,6 +151,7 @@ test('Tap itself is asked again: a signed "CAPTURED" that Tap reports as decline
   await handleRequest(post('webhook', tapPost, await signed(tapPost)), ctx);
   expect(calls.some((c) => c.startsWith('confirm'))).toBe(false);
   expect(calls).toContain('fail chg_TEST123456 Declined');
+  expect(calls).toContain('release booking-1'); // the time is free again at once
 });
 
 test('the return page checks with Tap when the webhook has not arrived yet', async () => {
@@ -171,4 +190,25 @@ test('server errors give a plain 500 with no details', async () => {
   expect(r).toEqual({ status: 500, body: { error: 'server' } });
   spy.mockRestore();
   expect((await handleRequest(get('nothing'), ctx)).status).toBe(404);
+});
+
+test('the owner list needs the right code, and is off when the code is short or missing', async () => {
+  const { ctx, calls } = makeCtx();
+  const ok = await json(await handleRequest(get('admin', { 'x-admin-code': 'owner-code-long-enough-1234' }), ctx));
+  expect(ok.status).toBe(200);
+  expect(ok.body.bookings[0]).toMatchObject({ name: 'Sara', booking: 'paid', payment: 'captured', fils: 5000 });
+  expect((await handleRequest(get('admin', { 'x-admin-code': 'owner-code-long-enough-123X' }), ctx)).status).toBe(401);
+  expect((await handleRequest(get('admin'), ctx)).status).toBe(401);
+  expect(calls.filter((c) => c === 'admin list')).toHaveLength(1); // wrong codes never reach the database
+  const short = makeCtx({ adminCode: 'short' });
+  expect((await handleRequest(get('admin', { 'x-admin-code': 'short' }), short.ctx)).status).toBe(503);
+  const none = makeCtx({ adminCode: '' });
+  expect((await handleRequest(get('admin', { 'x-admin-code': '' }), none.ctx)).status).toBe(503);
+});
+
+test('the owner list works before the Tap key is added, and only reads', async () => {
+  const { ctx, calls } = makeCtx({ secret: '' });
+  expect((await handleRequest(get('admin', { 'x-admin-code': 'owner-code-long-enough-1234' }), ctx)).status).toBe(200);
+  expect((await handleRequest(post('admin', {}, { 'x-admin-code': 'owner-code-long-enough-1234' }), ctx)).status).toBe(503);
+  expect(calls).toEqual(['admin list']);
 });

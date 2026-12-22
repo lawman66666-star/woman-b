@@ -762,5 +762,28 @@
         "refunded": "Your money has been refunded."
       }
     }
+  },
+  "admin": {
+    "title": "Consultation bookings",
+    "intro": "For the app owner only. Type the admin code you set in Supabase settings. The code is not saved and is asked for each time.",
+    "code": "Admin code",
+    "open": "Open the list",
+    "wrongCode": "The code is wrong. Type it again.",
+    "off": "The admin page is not on yet. Add the admin code (at least 16 characters) in Supabase settings.",
+    "empty": "No bookings yet.",
+    "live": "The list refreshes by itself every {{seconds}} seconds. Last update: {{time}} Kuwait time.",
+    "person": "{{name}} · {{contact}}",
+    "amount": "Amount: {{amount}} KWD",
+    "created": "Booked on {{date}} at {{time}}",
+    "reason": "Failure reason from Tap: {{reason}}",
+    "states": {
+      "awaiting": "Waiting for payment",
+      "paid": "Paid",
+      "failed": "Payment failed",
+      "expired": "Time ran out, not paid",
+      "refundDue": "Refund due",
+      "refunded": "Refunded",
+      "cancelled": "Cancelled"
+    }
   }
 }

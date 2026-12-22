@@ -8,7 +8,7 @@ import { bookingRequestTimeoutMs } from '@/lib/rules/limits';
 // the Tap key stays on the server. Only the name, one contact and the chosen time are sent, never health data.
 const consultUrl = 'https://lynredlijvvilvfxqczp.supabase.co/functions/v1/consult';
 
-export type BookingErrorCode = 'taken' | 'invalid' | 'closed' | 'offline' | 'server';
+export type BookingErrorCode = 'taken' | 'invalid' | 'closed' | 'offline' | 'server' | 'code';
 export class BookingError extends Error {
   constructor(public code: BookingErrorCode) {
     super(code);
@@ -23,7 +23,7 @@ export type BookingResult = {
 };
 
 const codeFor = (status: number): BookingErrorCode =>
-  status === 409 ? 'taken' : status === 400 || status === 404 ? 'invalid' : status === 503 ? 'closed' : 'server';
+  status === 401 ? 'code' : status === 409 ? 'taken' : status === 400 || status === 404 ? 'invalid' : status === 503 ? 'closed' : 'server';
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const controller = new AbortController();
@@ -65,3 +65,20 @@ export async function openPaymentPage(url: string) {
   if (Platform.OS === 'web' && typeof window !== 'undefined') window.location.assign(url);
   else await Linking.openURL(url);
 }
+
+export type AdminBooking = {
+  id: string;
+  createdAt: string;
+  kind: FreeSlot['kind'];
+  startsAt: string;
+  name: string;
+  contact: string;
+  booking: BookingResult['booking'];
+  payment: BookingResult['payment'] | null;
+  fils: number;
+  reason: string | null;
+};
+
+// The owner's list. The code is the ADMIN_CODE secret she set in Supabase; it is kept only in memory.
+export const fetchAdminBookings = async (code: string) =>
+  (await call<{ bookings: AdminBooking[] }>('admin', { headers: { 'x-admin-code': code } })).bookings;

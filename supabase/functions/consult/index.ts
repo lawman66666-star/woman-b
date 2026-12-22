@@ -3,13 +3,14 @@
 // eslint-disable-next-line import/no-unresolved -- Deno loads npm: packages itself
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 
-import { handleRequest, type Ctx, type StatusRow } from '../_shared/consult.ts';
+import { handleRequest, type AdminRow, type Ctx, type StatusRow } from '../_shared/consult.ts';
 import type { TapCharge } from '../_shared/tap.ts';
 
 const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
 const secretKeys = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}') as Record<string, string>;
 const serverKey = secretKeys.default ?? Object.values(secretKeys)[0] ?? Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const tapKey = Deno.env.get('TAP_SECRET_KEY') ?? '';
+const adminCode = Deno.env.get('ADMIN_CODE') ?? ''; // set by the owner in Supabase secrets, never in code
 
 const sb = createClient(supabaseUrl, serverKey, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -42,6 +43,7 @@ const ctx: Ctx = {
     ],
     allowedOrigins: ['https://woman-b.vercel.app', 'http://localhost:8081'],
     fils: 5000, // 5 KWD, the same as amount_fils in the booking table
+    adminCode,
   },
   db: {
     freeSlots: () => rpc('free_slots'),
@@ -51,6 +53,7 @@ const ctx: Ctx = {
     confirmPayment: (bookingId, chargeId, fils) =>
       rpc('confirm_payment', { p_booking_id: bookingId, p_payment_ref: chargeId, p_amount_fils: fils }),
     failPayment: (chargeId, reason) => rpc('fail_payment', { p_provider_ref: chargeId, p_reason: reason }),
+    adminBookings: () => rpc<AdminRow[]>('admin_bookings', { p_limit: 100 }),
     status: async (chargeId) => (await rpc<StatusRow[]>('booking_status', { p_provider_ref: chargeId }))[0] ?? null,
   },
   tap: {

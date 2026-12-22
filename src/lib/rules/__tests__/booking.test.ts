@@ -1,4 +1,4 @@
-import { kindsWithSlots, kuwaitDay, kuwaitTime, slotsByDay, type FreeSlot } from '../booking';
+import { adminState, adminTone, kindsWithSlots, kuwaitDay, kuwaitTime, slotsByDay, type FreeSlot } from '../booking';
 
 const slot = (id: string, kind: FreeSlot['kind'], startsAt: string): FreeSlot => ({ id, kind, nameAr: 'م', nameEn: 'S', startsAt });
 
@@ -29,5 +29,24 @@ describe('booking times in Kuwait time', () => {
   it('lists only specialists who have free times', () => {
     expect(kindsWithSlots([slot('a', 'scholar', '2026-12-24T14:00:00Z')])).toEqual(['scholar']);
     expect(kindsWithSlots([])).toEqual([]);
+  });
+});
+
+describe('adminState', () => {
+  it('names each booking state for the owner', () => {
+    expect(adminState('held', null)).toBe('awaiting');
+    expect(adminState('held', 'initiated')).toBe('awaiting');
+    expect(adminState('paid', 'captured')).toBe('paid');
+    expect(adminState('cancelled', 'failed')).toBe('failed');
+    expect(adminState('held', 'failed')).toBe('failed');
+    expect(adminState('expired', 'initiated')).toBe('expired');
+    expect(adminState('refund_due', 'captured')).toBe('refundDue');
+    expect(adminState('refunded', 'refunded')).toBe('refunded');
+    expect(adminState('cancelled', null)).toBe('cancelled');
+  });
+
+  it('gives paid and failed different colours', () => {
+    expect(adminTone.paid).not.toBe(adminTone.failed);
+    expect(adminTone.awaiting).not.toBe(adminTone.paid);
   });
 });

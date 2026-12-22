@@ -24,3 +24,27 @@ export function slotsByDay(slots: FreeSlot[], kind: FreeSlot['kind']): { day: Is
 // Which kinds of specialist have at least one free time.
 export const kindsWithSlots = (slots: FreeSlot[]) =>
   (['doctor', 'scholar'] as const).filter((kind) => slots.some((s) => s.kind === kind));
+
+// One state per booking for the owner's list, from the booking and its latest payment.
+export type AdminState = 'awaiting' | 'paid' | 'failed' | 'expired' | 'refundDue' | 'refunded' | 'cancelled';
+
+export function adminState(booking: string, payment: string | null): AdminState {
+  if (booking === 'paid') return 'paid';
+  if (booking === 'refund_due') return 'refundDue';
+  if (booking === 'refunded') return 'refunded';
+  if (booking === 'expired') return 'expired';
+  if (payment === 'failed') return 'failed';
+  if (booking === 'held') return 'awaiting';
+  return 'cancelled';
+}
+
+// The badge colour of each state. The label always says the state too, so colour is never the only sign.
+export const adminTone = {
+  awaiting: 'surfaceSoft',
+  paid: 'success',
+  failed: 'surface',
+  expired: 'accent',
+  refundDue: 'accent',
+  refunded: 'surfaceSoft',
+  cancelled: 'surface',
+} as const satisfies Record<AdminState, 'surface' | 'surfaceSoft' | 'accent' | 'success'>;
