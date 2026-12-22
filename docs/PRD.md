@@ -1,8 +1,8 @@
 # Woman B (ومن بي): Product Requirements (PRD)
 
-Version 1 · 2026-12-17 · Updated 2026-12-20
+Version 1 · 2026-12-17 · Updated 2026-12-22
 
-A free, private period tracker for phones, in Arabic and English. Her health record stays on her device. Only questions she types into the AI helper leave the phone.
+A free, private period tracker for phones, in Arabic and English. Her health record stays on her device. Only two things leave the phone, and only if she chooses: questions she types into the AI helper, and booking details for a paid consultation.
 
 Items marked "(Default — see Open questions)" were not chosen by the owner. They can change.
 
@@ -26,7 +26,8 @@ Items marked "(Default — see Open questions)" were not chosen by the owner. Th
 **Not included**
 - Girls under 13.
 - Partners, parents and doctors. They have no login. A doctor sees only a report that the user chooses to share.
-- There is no admin user and no admin page. The owner cannot see any user data.
+- The specialists who give paid consultations have no login in the app.
+- There is no admin user and no admin page. The owner cannot see any health record. The owner can see bookings (name, contact, time, payment) in Supabase.
 
 ## 3. What each user can do
 
@@ -45,7 +46,9 @@ Items marked "(Default — see Open questions)" were not chosen by the owner. Th
 - Delete all data.
 - Switch between Arabic and English.
 
-**Teens (13–17)** can do the same. Text must suit their age.
+**Adults (18+)** can also book and pay for a consultation. (18+ is a default — see Open questions)
+
+**Teens (13–17)** can do everything except book a consultation. Text must suit their age.
 
 **Owner (no access to user data)**
 - Publishes app updates, including new Ramadan dates and reviewed texts.
@@ -179,6 +182,15 @@ Items marked "(Default — see Open questions)" were not chosen by the owner. Th
 - Proper state handling: one source of truth. Every screen has clear loading, empty, error and success states.
 - Easy to grow and maintain: prediction and counting rules are separate from screens and have automatic tests.
 
+**Paid consultation** (owner's choice, 2026-12-22)
+- 30 minutes with a licensed doctor or a certified sharia specialist for 5 KWD. She pays for the consultation only. No subscription. Every other feature stays free.
+- She picks the specialist and a time, goes to the payment page (Tap Payments), and gets a confirmation.
+- A time is held for 15 minutes while she pays (Default — see Open questions). It is booked only after Tap confirms the money to our server (webhook). Two people can never book the same time.
+- If the money arrives after the time was lost, the booking is marked for refund.
+- The server keeps only her name, one contact, the time and the payment number. Her health record is never sent. She can share the PDF report herself.
+- Not for emergencies.
+- The public app says "Booking is not open yet" until real specialists, their licences, refund terms and the payment account are ready.
+
 ### Later versions
 - Fertile days and pregnancy planning (18+).
 - Optional encrypted cloud backup.
@@ -203,6 +215,7 @@ Items marked "(Default — see Open questions)" were not chosen by the owner. Th
 12. Backup and restore
 13. Settings: language, lock, pregnancy pause, delete data, privacy policy, terms
 14. AI helper: agreement page, questions and answers, sources
+15. Consultation: specialist, time, payment, confirmation
 
 ## 6. Data
 
@@ -219,21 +232,24 @@ Items marked "(Default — see Open questions)" were not chosen by the owner. Th
 | AI message | date, question, answer, source links |
 | AI agreement | date she agreed, version of the agreement text |
 | App setting | lock on or off, last backup date, data version |
+| Specialist (server) | doctor or sharia specialist, name, licence number, date the licence was checked, active or not |
+| Time slot (server) | specialist, start time |
+| Booking (server) | time slot, name, contact, amount, status, payment number |
 
 **Sensitive data**
 - Almost everything here is private health data. It must never appear in error logs.
-- The app does not ask for a name, phone number, email or location.
+- The app does not ask for a name, phone number, email or location, except a name and one contact when she books a consultation.
 - Dates are calendar days without a time zone, so travel does not move them.
 - The lock code is never stored as plain text.
 - The data version lets an app update upgrade old records without losing them.
 
 ## 7. Out of scope for the first version
 
-- Accounts, cloud storage and sync. The only server is the one for the AI helper.
+- Accounts, cloud storage and sync of the health record. The servers are only for the AI helper and for consultation bookings.
 - Fertile days, ovulation, and birth control advice.
 - Diagnosis. The AI reading her log.
-- Religious rulings.
-- Payments, ads and tracking.
+- Religious rulings from the app itself.
+- Ads and tracking. Payments for anything except a consultation.
 - Website version.
 
 ## 8. Success
@@ -251,7 +267,7 @@ Store numbers and the OpenRouter bill only. The app sends no usage data. All tar
 ## 9. Open questions
 
 **Safety and trust**
-1. Decided: no doctor and no scholar. Claude checks health limits and make-up rules against web sources, and the AI helper answers questions. Every answer and limit says it is not a doctor's opinion or a fatwa.
+1. Decided: no doctor and no scholar check the app's own content. (Specialists only give paid consultations, decided 2026-12-22.) Claude checks health limits and make-up rules against web sources, and the AI helper answers questions. Every answer and limit says it is not a doctor's opinion or a fatwa.
 2. Is 20 AI questions a day per phone the right limit? What monthly OpenRouter spending limit should be set? (Default: 20 USD)
 3. Ages 13–17 are allowed (decided). Before adding each new country, check its rules for minors and health data, and the age rules of both stores.
 4. Is it right to keep app data out of automatic phone cloud backups? It is more private, but only the backup file can then save her record. (Default: yes)
@@ -268,6 +284,16 @@ Store numbers and the OpenRouter bill only. The app sends no usage data. All tar
 9. Who pays the yearly Apple developer fee, the one-time Google fee and the OpenRouter bill?
 13. Claude Haiku 5.5's price must be checked on openrouter.ai before the AI helper is connected.
 14. The AI helper's server will run on Vercel. Connecting it needs the owner's OK at that milestone.
+
+**Paid consultation**
+
+15. Who are the doctor and the sharia specialist? Proof of licence, agreements and real working times.
+16. What do Kuwait's rules say about remote medical consultations?
+17. Is 18+ the right age? Is a 15-minute hold right? (Defaults)
+18. What are the cancellation and refund terms?
+19. How does the consultation take place: phone or video?
+20. How long are bookings kept before they are deleted?
+21. Do both stores allow Tap for live one-to-one consultations?
 
 **Launch**
 

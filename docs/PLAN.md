@@ -210,6 +210,25 @@ woman b/
   - **Try it:** each tester logs one full period and one reminder works for her.
   - **Commit:** `Fixes from pilot`
 
+### Phase — Paid consultation (added 2026-12-22, owner's choice)
+
+- [ ] **M23. Booking database**
+  - Supabase tables for specialists, times and bookings. Only our server can reach them. The database refuses two bookings for one time.
+  - Tables: `specialist`, `slot`, `booking` (on Supabase)
+  - **Try it:** two people try the last time. Only one gets it.
+  - **Commit:** `Add consultation booking database`
+  - The migration is written and tested on a temporary local database (24 checks). Not applied yet: the free Supabase plan allows 2 active projects, and both are in use.
+
+- [ ] **M24. Payment with Tap (test keys)**
+  - Server functions on Vercel: list free times, hold a time, open Tap's payment page, receive Tap's webhook and check it is genuine. Replaces the stand-in payment page.
+  - **Try it:** pay with a Tap test card and see the booking. A failed payment books nothing. A fake webhook changes nothing.
+  - **Commit:** `Connect test payments`
+
+- [ ] **M25. Open booking**
+  - Real specialists and times, refund terms, privacy policy, store texts and store privacy answers, live keys.
+  - **Try it:** the owner books and pays for one real consultation, then refunds it.
+  - **Commit:** `Open consultation booking`
+
 ## 3. Tables (on the phone, SQLite)
 All tables have `id`, `created_at` and `updated_at`. Dates are `YYYY-MM-DD` text.
 
@@ -240,6 +259,13 @@ All tables have `id`, `created_at` and `updated_at`. Dates are `YYYY-MM-DD` text
 | `ai_message` | Question, answer, source links, date |
 | `ai_agreement` | Date she agreed and the text version |
 
+### Consultation (on Supabase, not on the phone)
+| Table | What it stores |
+|---|---|
+| `specialist` | Doctor or sharia specialist, name, licence, active or not |
+| `slot` | One bookable time |
+| `booking` | Name, contact, amount, status, payment number. No health data |
+
 The lock code hash and the database key are kept in expo-secure-store, not in a table.
 
 ## 4. Decisions needed before certain milestones
@@ -250,6 +276,9 @@ The lock code hash and the database key are kept in expo-secure-store, not in a 
 | M19 | Done: owner chose free models with Zero Data Retention (no cost, no spending limit needed). |
 | M20 | Logo. Is the name free to use (PRD question 6) |
 | M21 | Store accounts, who pays the fees, support address, first countries (PRD questions 9–12) |
+| M23 | A free place on Supabase |
+| M24 | Tap Payments merchant account (test keys first) |
+| M25 | Specialists, licences, Kuwait's rules, refund terms, call method (PRD questions 15–21) |
 
 **Assumptions**
 - The owner's phone can run Expo Go during Phases A to D.
